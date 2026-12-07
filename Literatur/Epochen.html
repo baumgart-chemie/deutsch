@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Literarische Epochen</title>
+<style>
+:root{
+  --bg:#14171a; --panel:#1b1f23; --panel-alt:#20252a; --raise:#262c32;
+  --line:#31383e; --line-soft:#262c31;
+  --text:#e7e4dd; --text-dim:#9aa2a9; --text-faint:#5f6870;
+  --amber:#ffb454; --amber-dim:#8a6535;
+  --teal:#4fd1c5; --teal-dim:#2c5b56;
+  --good:#7fd68a;
+  --danger:#e4785b; --danger-dim:#6b3a2d;
+  --screen:#0e1113;
+  --radius:3px;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  --g1:#9fb3c8; --g2:#4fd1c5; --g3:#ffb454; --g4:#e4785b; --g5:#b79cf2;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html,body{height:100%;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; -webkit-font-smoothing:antialiased;}
+.mono{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-variant-numeric:tabular-nums;}
+h1,h2,h3{font-weight:600; margin:0;}
+
+header{padding:22px 28px 18px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+header h1{font-size:20px; letter-spacing:.2px;}
+header .tag{color:var(--text-dim); font-size:13.5px;}
+header .status{margin-left:auto; font-size:12.5px; padding:4px 10px; border:1px solid var(--line); border-radius:20px; color:var(--text-dim); display:flex; align-items:center; gap:7px;}
+header .status .dot{width:7px;height:7px;border-radius:50%;background:var(--text-faint);}
+header .status.running .dot{background:var(--amber); box-shadow:0 0 6px var(--amber);}
+header .status.running{color:var(--amber); border-color:var(--amber-dim);}
+header .status.done .dot{background:var(--teal); box-shadow:0 0 6px var(--teal);}
+header .status.done{color:var(--teal); border-color:var(--teal-dim);}
+.back-btn{display:inline-flex; align-items:center; gap:6px; align-self:center; color:var(--text-dim); font-size:13px; text-decoration:none; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel-alt); padding:5px 11px 5px 9px; white-space:nowrap;}
+.back-btn:hover{color:var(--text); border-color:var(--text-faint);}
+.back-btn:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+.back-btn .ar{color:var(--teal); font-size:14px; line-height:1;}
+.guide-link{color:var(--teal); font-size:13.5px; text-decoration:none; border-bottom:1px solid var(--teal-dim); padding-bottom:1px;}
+.guide-link:hover{border-bottom-color:var(--teal);}
+@media (max-width:600px){ header{padding:18px 16px 14px;} }
+
+/* Rubriken */
+.viewnav{position:sticky; top:0; z-index:20; background:var(--bg); display:flex; flex-wrap:wrap; padding:0 28px; border-bottom:1px solid var(--line);}
+.viewnav a{color:var(--text-dim); font-size:13.5px; padding:11px 4px; margin-right:24px; text-decoration:none; border-bottom:2px solid transparent; font-weight:500;}
+.viewnav a:hover{color:var(--text);}
+.viewnav a.active{color:var(--text); border-bottom-color:var(--amber);}
+@media (max-width:600px){ .viewnav{padding:0 16px;} .viewnav a{margin-right:16px;} }
+
+.modal-backdrop{display:none; position:fixed; inset:0; background:rgba(8,10,12,.7); z-index:100; align-items:center; justify-content:center; padding:24px 16px;}
+.modal-backdrop.open{display:flex;}
+.modal-box{background:var(--panel); border:1px solid var(--line); border-radius:5px; width:100%; max-width:640px; max-height:82vh; overflow-y:auto; padding:22px 26px 26px;}
+.modal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+.modal-head h2{font-size:17px;}
+.modal-close{background:none; border:none; color:var(--text-dim); font-size:22px; line-height:1; cursor:pointer; padding:2px 6px;}
+.modal-close:hover{color:var(--text);}
+.modal-body h3{font-size:13.5px; color:var(--amber); margin:18px 0 6px; font-weight:600;}
+.modal-body h3:first-child{margin-top:0;}
+.modal-body p, .modal-body li{font-size:13.5px; line-height:1.6; color:var(--text-dim); margin:0 0 6px;}
+.modal-body ul{padding-left:18px; margin:0 0 6px;}
+.modal-body strong{color:var(--text); font-weight:600;}
+.cl-ver{display:flex; align-items:baseline; gap:10px; margin:18px 0 6px;}
+.cl-ver:first-child{margin-top:0;}
+.cl-ver .v{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:13px; color:var(--amber); border:1px solid var(--amber-dim); border-radius:var(--radius); padding:1px 7px;}
+.cl-ver .d{font-size:12px; color:var(--text-faint);}
+
+section.block{margin-bottom:26px;}
+.block h2{font-size:12.5px; color:var(--text-dim); font-weight:600; padding-bottom:8px; border-bottom:1px solid var(--line-soft); margin-bottom:14px; letter-spacing:.2px;}
+.sub-label{font-size:13px; color:var(--text-dim); margin:0 0 6px;}
+
+.btn{border-radius:var(--radius); border:1px solid var(--line); background:var(--panel-alt); color:var(--text); font-size:13px; padding:8px 14px; cursor:pointer; font-family:inherit; font-weight:500;}
+.btn:hover{border-color:var(--text-faint);}
+.btn.primary{background:var(--teal); border-color:var(--teal); color:#0d1614;}
+.btn.primary:hover{filter:brightness(1.08);}
+.btn.ghost{background:transparent;}
+.btn.small{padding:5px 10px; font-size:12.5px;}
+.btn:disabled{opacity:.4; cursor:not-allowed;}
+.btn:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+
+.mode-toggle{display:flex; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:16px;}
+.mode-toggle button{flex:1; background:var(--panel-alt); color:var(--text-dim); border:none; padding:8px 4px; font-size:12.5px; cursor:pointer; font-family:inherit; min-width:0;}
+.mode-toggle button + button{border-left:1px solid var(--line);}
+.mode-toggle button.active{background:var(--teal-dim); color:var(--text);}
+.mode-toggle button:focus-visible{outline:2px solid var(--teal); outline-offset:-2px;}
+.cls-grid{display:grid; grid-template-columns:1fr; gap:6px; margin-bottom:16px;}
+.cls-grid button{display:flex; align-items:center; gap:9px; background:var(--panel-alt); border:1px solid var(--line); border-radius:var(--radius); color:var(--text-dim); padding:9px 10px; font-size:13px; font-weight:500; font-family:inherit; cursor:pointer; text-align:left; line-height:1.3;}
+.cls-grid button:hover{border-color:var(--text-faint);}
+.cls-grid button:focus-visible{outline:2px solid var(--teal); outline-offset:1px;}
+.cls-grid .box{width:16px; height:16px; flex:none; border:1.5px solid var(--text-faint); border-radius:3px; display:inline-flex; align-items:center; justify-content:center; font-size:11px; line-height:1; color:transparent;}
+.cls-grid button.active{background:var(--teal-dim); border-color:var(--teal-dim); color:var(--text);}
+.cls-grid button.active .box{background:var(--teal); border-color:var(--teal); color:#0d1614; font-weight:700;}
+.cls-grid small{display:block; font-weight:400; color:var(--text-faint); font-size:11.5px;}
+.cls-grid button.active small{color:var(--text-dim);}
+.cls-all{display:flex; gap:8px; margin:-8px 0 16px;}
+.cls-all button{background:none; border:none; color:var(--teal); font:inherit; font-size:12px; padding:2px 0; cursor:pointer; border-bottom:1px solid var(--teal-dim);}
+select.sel{width:100%; background:var(--panel-alt); color:var(--text); border:1px solid var(--line); border-radius:var(--radius); padding:8px 10px; font:inherit; font-size:13px; margin-bottom:16px;}
+select.sel:focus-visible{outline:2px solid var(--teal); outline-offset:1px;}
+
+/* ===== Zeitstrahl ===== */
+.zs-wrap{padding:20px 28px 40px;}
+@media (max-width:600px){ .zs-wrap{padding:16px 16px 36px;} }
+.tl-tools{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-bottom:12px;}
+.tl-tools select.sel{width:auto; min-width:240px; margin:0;}
+.sw{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--text-dim); cursor:pointer; user-select:none;}
+.sw input{width:16px; height:16px; accent-color:var(--teal); margin:0;}
+.tl-legend{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; color:var(--text-dim); margin-left:auto;}
+.tl-legend span{display:inline-flex; align-items:center; gap:6px;}
+.tl-legend i{width:12px; height:12px; border-radius:2px; display:inline-block;}
+.tl-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:4px; background:var(--screen); -webkit-overflow-scrolling:touch;}
+.tl{position:relative; min-width:100%;}
+.tl-band{position:absolute; top:0; bottom:0; background:repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 6px, transparent 6px 12px); border-right:1px dashed var(--line);}
+.tl-band span{position:absolute; left:6px; bottom:30px; font-size:10px; color:var(--text-faint); white-space:nowrap;}
+.tl-axis{position:absolute; left:0; right:0; height:1px; background:var(--line);}
+.tl-tick{position:absolute; width:1px; background:var(--line); height:6px;}
+.tl-tick.minor{height:4px; background:var(--line-soft);}
+.tl-tl{position:absolute; font-size:10.5px; color:var(--text-faint); transform:translateX(-50%); white-space:nowrap; font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;}
+.tl-grid{position:absolute; width:1px; background:rgba(255,255,255,.035);}
+.tl-ev{position:absolute; top:0; width:0; border-left:1px dashed rgba(255,180,84,.35); pointer-events:none;}
+.tl-evband{position:absolute; background:rgba(255,180,84,.06); border-left:1px dashed rgba(255,180,84,.35); border-right:1px dashed rgba(255,180,84,.35); pointer-events:none;}
+.tl-evl{position:absolute; font-size:10.5px; color:var(--amber); white-space:nowrap; line-height:14px; padding:0 4px; background:var(--screen); border-radius:2px;}
+.tl-evl b{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-weight:500; color:var(--amber-dim); margin-right:4px;}
+.tl-bar{position:absolute; height:44px; border-radius:3px; border:1px solid color-mix(in srgb, var(--c) 55%, transparent); border-left:3px solid var(--c);
+  background:color-mix(in srgb, var(--c) 16%, var(--panel)); color:var(--text); font:inherit; font-size:12px; font-weight:600; line-height:1.15; text-align:left;
+  padding:3px 6px; cursor:pointer; overflow:hidden; display:flex; flex-direction:column; justify-content:center; hyphens:manual; -webkit-hyphens:manual; transition:background .12s, transform .12s;}
+.tl-bar.nar{font-size:11px; padding:3px 4px 3px 5px;}
+.tl-bar small{font-weight:400; font-size:10.5px; color:var(--text-dim); font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; margin-top:2px; white-space:nowrap;}
+.tl-bar:hover{background:color-mix(in srgb, var(--c) 30%, var(--panel)); z-index:2;}
+.tl-bar:focus-visible{outline:2px solid var(--text); outline-offset:2px; z-index:3;}
+.tl-bar.sel{background:var(--c); color:#0e1113; z-index:2;}
+.tl-bar.sel small{color:#1b1f23;}
+.tl-bar.openL{border-top-left-radius:0; border-bottom-left-radius:0; border-left-style:dashed;}
+.tl-bar.openR{border-top-right-radius:0; border-bottom-right-radius:0; border-right:2px dashed var(--c);}
+.tl-note{font-size:12px; color:var(--text-faint); margin:8px 0 0; line-height:1.5;}
+
+/* Epochen-Detail */
+.ep-panel{margin-top:22px; scroll-margin-top:60px;}
+.ep-intro{border:1px dashed var(--line); border-radius:4px; padding:16px 18px; color:var(--text-dim); font-size:13.5px; line-height:1.6;}
+.ep-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+.ep-chip{background:var(--panel-alt); border:1px solid var(--line); border-left:3px solid var(--c); border-radius:3px; color:var(--text); font:inherit; font-size:12.5px; padding:5px 9px; cursor:pointer;}
+.ep-chip:hover{border-color:var(--c);}
+.ep-head{display:grid; grid-template-columns:1fr auto; gap:6px 18px; align-items:start; border:1px solid var(--line); border-left:4px solid var(--c); border-radius:4px; background:var(--panel); padding:16px 18px;}
+.ep-head h2{font-size:21px; letter-spacing:.2px;}
+.ep-zr{display:inline-block; margin-top:6px; font-size:12.5px; color:var(--amber); border:1px solid var(--amber-dim); border-radius:var(--radius); padding:2px 8px; font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;}
+.ep-lead{grid-column:1 / -1; font-family:var(--serif); font-size:16.5px; line-height:1.6; color:var(--text); margin:6px 0 0; max-width:85ch;}
+.ep-tags{grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
+.ep-tags span{font-size:11.5px; color:var(--text-dim); border:1px solid var(--line); border-radius:20px; padding:2px 9px;}
+.ep-nav{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
+.ep-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;}
+@media (max-width:860px){ .ep-grid{grid-template-columns:1fr;} .ep-head{grid-template-columns:1fr;} .ep-nav{justify-content:flex-start;} }
+.ep-card{border:1px solid var(--line-soft); border-radius:4px; background:var(--panel); padding:13px 16px 12px;}
+.ep-card.full{grid-column:1 / -1;}
+.ep-card h3{font-size:12.5px; color:var(--amber); font-weight:600; margin:0 0 8px; letter-spacing:.2px; display:flex; align-items:center; gap:8px;}
+.ep-card h3 .ic{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; color:var(--text-faint); font-weight:400;}
+.ep-card ul{margin:0; padding-left:18px;}
+.ep-card li{font-size:13.5px; line-height:1.6; color:var(--text-dim); margin-bottom:4px;}
+.ep-card li strong{color:var(--text); font-weight:600;}
+.ep-card li em{font-style:italic; color:var(--text);}
+.ep-card.crit{border-left:3px solid var(--danger);}
+.ep-auth{width:100%; border-collapse:collapse; font-size:13px;}
+.ep-auth td{padding:7px 8px; border-bottom:1px solid var(--line-soft); vertical-align:top; line-height:1.5;}
+.ep-auth tr:last-child td{border-bottom:none;}
+.ep-auth td.a{color:var(--text); font-weight:600; width:32%;}
+.ep-auth td.w{color:var(--text-dim);}
+.ep-auth .wk{display:inline-block; margin:0 10px 2px 0;}
+.ep-auth .wk i{font-family:var(--serif); font-style:italic; color:var(--text); font-size:14px;}
+.ep-auth .wk span{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:11px; color:var(--text-faint); margin-left:4px;}
+@media (max-width:600px){ .ep-auth td{display:block; width:auto !important; border:none; padding:2px 0;} .ep-auth tr{display:block; padding:7px 0; border-bottom:1px solid var(--line-soft);} }
+.ep-note{grid-column:1 / -1; border:1px solid var(--line-soft); border-left:3px solid var(--teal); background:var(--panel-alt); border-radius:3px; padding:9px 12px; font-size:13px; line-height:1.6; color:var(--text-dim);}
+.ep-note b{color:var(--teal); font-weight:600;}
+.ep-foot{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+
+/* ===== Übung ===== */
+.wrap{display:grid; grid-template-columns:320px 1fr; gap:0; align-items:start;}
+@media (max-width:920px){ .wrap{grid-template-columns:1fr;} }
+.sidebar{border-right:1px solid var(--line); padding:20px 20px 60px;}
+@media (max-width:920px){ .sidebar{border-right:none; border-bottom:1px solid var(--line); padding-bottom:24px;} }
+.main{padding:20px 24px 60px; min-width:0;}
+@media (max-width:600px){ .sidebar{padding:18px 16px 24px;} .main{padding:18px 16px 50px;} }
+@media (min-width:921px){
+  .sidebar{position:sticky; top:var(--nav,44px); align-self:start; max-height:calc(100vh - var(--nav,44px)); max-height:calc(100dvh - var(--nav,44px)); overflow-y:auto; overscroll-behavior:contain;}
+}
+.lib-wrap{border:1px solid var(--line-soft); border-radius:4px; overflow:hidden;}
+.lib-table{width:100%; border-collapse:collapse; font-size:12.5px;}
+.lib-table td{padding:6px 8px; border-bottom:1px solid var(--line-soft); color:var(--text-dim); vertical-align:top; line-height:1.45;}
+.lib-table td.k{color:var(--amber); white-space:nowrap; font-weight:500;}
+.lib-table tr:last-child td{border-bottom:none;}
+.note{font-size:12px; color:var(--text-faint); line-height:1.5; margin-top:10px;}
+
+.screen-card{border:1px solid var(--line); background:var(--screen); border-radius:4px; padding:14px 14px 6px;}
+.screen-top{display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+.task-meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;}
+.task-num{font-size:11.5px; color:var(--text-faint);}
+.chip{font-size:11px; padding:2px 8px; border-radius:20px; border:1px solid var(--line); color:var(--text-dim);}
+.chip.l1{color:var(--good); border-color:#35573a;}
+.chip.l2{color:var(--amber); border-color:var(--amber-dim);}
+.chip.l3{color:var(--danger); border-color:var(--danger-dim);}
+.chip.tp{color:var(--teal); border-color:var(--teal-dim);}
+.task-box{border:1px solid var(--line-soft); border-radius:4px; background:var(--panel); margin:10px 0 12px; padding:16px 18px;}
+.task-q{font-size:15.5px; line-height:1.55; color:var(--text); margin:0 0 12px;}
+.task-q.desc{font-family:var(--serif); font-size:17px; line-height:1.65;}
+.quote{font-family:var(--serif); font-size:18px; line-height:1.7; color:var(--text); border-left:3px solid var(--amber-dim); padding:4px 0 4px 14px; margin:0 0 14px;}
+.mc{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+@media (max-width:640px){ .mc{grid-template-columns:1fr;} }
+.mc button{display:flex; align-items:flex-start; gap:10px; text-align:left; background:var(--panel-alt); border:1px solid var(--line); border-radius:4px; color:var(--text); font:inherit; font-size:14px; line-height:1.45; padding:10px 12px; cursor:pointer; touch-action:manipulation;}
+.mc button .k{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:11.5px; color:var(--text-faint); border:1px solid var(--line); border-radius:3px; padding:0 5px; margin-top:2px; flex:none;}
+.mc button:hover{border-color:var(--text-faint);}
+.mc button:focus-visible{outline:2px solid var(--teal); outline-offset:1px;}
+.mc button.sel{background:var(--teal-dim); border-color:var(--teal);}
+.mc button.bad{border-color:var(--danger); background:var(--danger-dim); color:var(--text-dim); text-decoration:line-through; text-decoration-color:var(--danger);}
+.mc button.ok{border-color:var(--good); background:#22382a; color:var(--text);}
+.mc button.gone{opacity:.28; pointer-events:none;}
+.mc button:disabled{cursor:default;}
+
+/* Einsortieren */
+.st-help{font-size:13px; color:var(--text-dim); margin:0 0 10px; line-height:1.5;}
+.st-scroll{overflow-x:auto; border:1px solid var(--line-soft); border-radius:4px; background:var(--screen); -webkit-overflow-scrolling:touch;}
+.st{position:relative;}
+.st-slot{position:absolute; height:46px; border:1.5px dashed var(--text-faint); border-radius:4px; background:rgba(255,255,255,.02); color:var(--text); font:inherit; font-size:12px; font-weight:600; line-height:1.15; padding:3px 6px; cursor:pointer; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; text-align:left; overflow:hidden; hyphens:manual; -webkit-hyphens:manual; touch-action:manipulation;}
+.st-slot small{font-weight:400; font-size:10.5px; color:var(--amber); font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; white-space:nowrap;}
+.st-slot .q{color:var(--text-faint); font-weight:400; font-size:15px;}
+.st-slot:hover{border-color:var(--teal); background:rgba(79,209,197,.07);}
+.st-slot.drop{border-color:var(--teal); background:rgba(79,209,197,.14);}
+.st-slot:focus-visible{outline:2px solid var(--teal); outline-offset:1px;}
+.st-slot.full{border-style:solid; border-color:var(--line); border-left:3px solid var(--c); background:color-mix(in srgb, var(--c) 16%, var(--panel));}
+.st-slot.pick{outline:2px solid var(--amber); outline-offset:1px;}
+.st-slot.bad{border-color:var(--danger) !important; background:var(--danger-dim) !important;}
+.st-slot.ok{border-color:var(--good) !important;}
+.st-pool{display:flex; flex-wrap:wrap; gap:8px; min-height:48px; margin-top:12px; padding:10px; border:1px dashed var(--line); border-radius:4px;}
+.st-pool.drop{border-color:var(--teal);}
+.st-pool .empty{font-size:12.5px; color:var(--text-faint); align-self:center;}
+.st-card{background:var(--panel-alt); border:1px solid var(--line); border-radius:4px; color:var(--text); font:inherit; font-size:13.5px; font-weight:500; padding:8px 12px; cursor:grab; touch-action:manipulation;}
+.st-card:hover{border-color:var(--text-faint);}
+.st-card.pick{border-color:var(--amber); background:#2b2418; box-shadow:0 0 0 1px var(--amber-dim);}
+.st-card:focus-visible{outline:2px solid var(--teal); outline-offset:1px;}
+
+.feedback{display:flex; flex-direction:column; gap:6px; margin:14px 0 4px;}
+.fb{font-size:13px; line-height:1.5; padding:8px 11px; border-radius:4px; border:1px solid var(--line-soft); background:var(--panel);}
+.fb.good{color:var(--good); border-color:#35573a;}
+.fb.bad{color:var(--danger); border-color:var(--danger-dim);}
+.fb.hint{color:var(--amber); border-color:var(--amber-dim);}
+.fb.info{color:var(--text-dim);}
+.readout-bar{display:flex; gap:26px; padding:12px 4px 12px; flex-wrap:wrap; border-top:1px solid var(--line-soft); margin-top:12px;}
+.readout{display:flex; flex-direction:column; gap:2px;}
+.readout .k{font-size:10.5px; color:var(--text-faint);}
+.readout .v{font-size:15px; color:var(--amber);}
+
+.tabs{display:flex; gap:2px; margin:26px 0 0; border-bottom:1px solid var(--line); overflow-x:auto;}
+.tabs button{background:none; border:none; color:var(--text-dim); font-size:13px; padding:9px 4px; margin-right:22px; cursor:pointer; font-family:inherit; border-bottom:2px solid transparent; font-weight:500; white-space:nowrap;}
+.tabs button.active{color:var(--text); border-bottom-color:var(--amber);}
+.tabpanel{display:none; padding-top:18px;}
+.tabpanel.active{display:block;}
+.empty-hint{color:var(--text-faint); font-size:13px; padding:22px 4px;}
+.ex-sol{border:1px solid var(--line-soft); border-radius:4px; background:var(--panel); padding:12px 14px; margin-bottom:12px;}
+.ex-sol .lab{font-size:11px; color:var(--text-faint); letter-spacing:.3px; margin-bottom:4px;}
+.ex-sol .ans{font-size:15px; color:var(--teal); font-weight:600;}
+.ex-sol p{font-size:13.5px; line-height:1.6; color:var(--text-dim); margin:8px 0 0;}
+.ex-ep{display:flex; gap:12px; align-items:flex-start; border:1px solid var(--line-soft); border-left:3px solid var(--c); border-radius:4px; background:var(--screen); padding:10px 12px; margin-bottom:8px;}
+.ex-ep .t{flex:1; min-width:0;}
+.ex-ep b{color:var(--text); font-size:13.5px;}
+.ex-ep .z{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:11.5px; color:var(--amber); margin-left:6px;}
+.ex-ep p{margin:3px 0 0; font-size:13px; color:var(--text-dim); line-height:1.5;}
+.ex-ep .n{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; color:var(--text-faint); font-size:12px; min-width:18px; padding-top:2px;}
+.linkbtn{background:none; border:none; color:var(--teal); font:inherit; font-size:12.5px; padding:0; cursor:pointer; border-bottom:1px solid var(--teal-dim); white-space:nowrap;}
+.linkbtn:hover{border-bottom-color:var(--teal);}
+.table-wrap{overflow-x:auto; border:1px solid var(--line-soft); border-radius:4px;}
+table.hist{width:100%; border-collapse:collapse; font-size:12.8px;}
+table.hist thead th{text-align:left; font-weight:500; color:var(--text-faint); font-size:11px; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap;}
+table.hist td{padding:7px 8px; border-bottom:1px solid var(--line-soft); vertical-align:top; color:var(--text-dim);}
+table.hist td.st{white-space:nowrap;}
+.s-first{color:var(--good);} .s-ok{color:var(--teal);} .s-help{color:var(--amber);} .s-shown{color:var(--danger);} .s-open{color:var(--text-faint); font-style:italic;}
+
+footer{padding:16px 28px 30px; color:var(--text-faint); font-size:11.5px; border-top:1px solid var(--line-soft); margin-top:10px;}
+footer p{margin:0;}
+footer a{color:var(--text-dim); text-decoration:none; border-bottom:1px solid var(--line);}
+footer a:hover{color:var(--text); border-bottom-color:var(--text-dim);}
+footer .footer-credit{margin-top:8px; color:var(--text-dim);}
+@media (max-width:600px){ footer{padding:16px 16px 30px;} }
+::-webkit-scrollbar{width:9px; height:9px;}
+::-webkit-scrollbar-thumb{background:var(--line); border-radius:5px;}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important;} }
+
+/* Steckbrief-Ausdruck */
+.ep-print{display:none;}
+@media print{
+  @page{size:A4; margin:12mm 14mm}
+  body.ep-pr{background:#fff !important; color:#000 !important;}
+  body.ep-pr > *:not(.ep-print){display:none !important;}
+  body.ep-pr .ep-print{display:block !important;}
+}
+.ep-print{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif; font-size:9.8pt; line-height:1.34; color:#000; background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+.ep-print .pp + .pp{break-before:page; page-break-before:always;}
+.ep-print .kick{font-size:9pt; text-transform:uppercase; letter-spacing:.06em; color:#555;}
+.ep-print h1{font-size:17pt; margin:0 0 1pt; font-weight:700;}
+.ep-print .zr{font-size:10.5pt; color:#7a4a00; font-weight:600; margin-bottom:6pt;}
+.ep-print .lead{font-family:'Palatino Linotype',Palatino,Georgia,serif; font-size:10.8pt; margin:0 0 4pt; border-left:3pt solid #999; padding-left:8pt;}
+.ep-print .tags{font-size:8.5pt; color:#333; margin-bottom:4pt;}
+.ep-print h2{font-size:10.8pt; margin:7pt 0 2pt; padding-bottom:2pt; border-bottom:1px solid #999; break-after:avoid; page-break-after:avoid;}
+.ep-print ul{margin:0 0 4pt; padding-left:14pt;}
+.ep-print li{margin-bottom:1pt;}
+.ep-print table{border-collapse:collapse; width:100%; font-size:9pt;}
+.ep-print td{border:1px solid #999; padding:2pt 5pt; vertical-align:top;}
+.ep-print td:first-child{font-weight:700; width:30%;}
+.ep-print .nt{font-size:9pt; color:#333; margin-top:6pt; font-style:italic;}
+.ep-print .foot{margin-top:8pt; border-top:1px solid #888; padding-top:4pt; font-size:8.5pt; color:#444; text-align:center;}
+.ep-print .ov td{font-weight:400; width:auto;}
+.ep-print .ov td:first-child{font-weight:700; width:34%;}
+</style>
+<style id="bk-style">
+/* ===== Baustein QR-Code + Auswertung als PDF (einheitlich nach Leitfaden) ===== */
+.bk-qr{display:flex;align-items:center;gap:7px;background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:4px;padding:2px 8px 2px 2px;color:var(--text-dim,#9aa2a9);font:inherit;font-size:10px;line-height:1.2;text-align:left;cursor:pointer;min-height:0;touch-action:manipulation}
+.bk-qr:hover{border-color:var(--teal,#4fd1c5);color:var(--text,#e7e4dd)}
+.bk-qr b{display:block;color:var(--text,#e7e4dd);font-weight:600;font-size:10.5px}
+.bk-qr svg{width:30px;height:30px;display:block;border-radius:2px}
+.bk-hr{display:flex;align-items:center;gap:12px;margin-left:auto;align-self:center;flex-wrap:wrap;justify-content:flex-end}
+header .back-btn{align-self:baseline}
+header>.tag{flex:1 1 160px;min-width:0}
+.bk-hr .status,.bk-hr #statusBadge,.bk-hr #status{margin-left:0!important}
+.bk-ov{display:none;position:fixed;inset:0;z-index:1000;background:rgba(8,10,12,.82);align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.bk-ov.open{display:flex}
+.bk-qrbox{background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:6px;padding:22px 24px 20px;text-align:center;max-width:94vw}
+.bk-qrbox svg{width:min(62vh,80vw,520px);height:auto;display:block;margin:0 auto;border-radius:4px}
+.bk-qrbox .bk-url{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;font-size:clamp(14px,2.2vw,22px);color:var(--text,#e7e4dd);margin:16px 0 4px;word-break:break-all}
+.bk-qrbox .bk-qhint{font-size:13px;color:var(--text-dim,#9aa2a9);margin:0 0 14px}
+.bk-b{font:inherit;font-size:14px;color:var(--text,#e7e4dd);background:var(--panel-alt,#20252a);border:1px solid var(--line,#31383e);border-radius:8px;padding:8px 18px;min-height:44px;cursor:pointer;touch-action:manipulation}
+.bk-b:hover{border-color:var(--text-faint,#5f6870)}
+.bk-b.pri{background:var(--teal,#4fd1c5);border-color:var(--teal,#4fd1c5);color:#0e1113;font-weight:650}
+.bk-b:disabled{opacity:.4;cursor:default}
+.bk-dlg{background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:6px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:18px 22px 20px;color:var(--text,#e7e4dd);font-size:14px;line-height:1.5}
+.bk-dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bk-dhead h2{font-size:18px;margin:0;font-weight:650;color:var(--text,#e7e4dd)}
+.bk-x{background:none;border:0;color:var(--text-dim,#9aa2a9);font-size:24px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.bk-x:hover{color:var(--text,#e7e4dd)}
+.bk-dh{color:var(--amber,#ffb454);font-weight:650;font-size:15px;margin:14px 0 8px}
+.bk-dh:first-of-type{margin-top:2px}
+.bk-runs label{display:flex;align-items:center;gap:12px;border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--panel-alt,#20252a);min-height:48px;cursor:pointer}
+.bk-runs input{width:22px;height:22px;accent-color:var(--teal,#4fd1c5);flex:none;margin:0}
+.bk-runs i{width:16px;height:4px;border-radius:2px;flex:none}
+.bk-none{color:var(--text-dim,#9aa2a9);font-size:13.5px;margin:0}
+.bk-stat{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;background:var(--panel-alt,#20252a);font-size:14px}
+.bk-stat span:nth-child(even){font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;color:var(--amber,#ffb454);text-align:right}
+.bk-row{display:flex;gap:10px}
+.bk-row input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--text,#e7e4dd);background:var(--screen,#0e1113);border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;min-height:44px}
+.bk-row input::placeholder{color:var(--text-faint,#5f6870)}
+.bk-hint{color:var(--text-dim,#9aa2a9);font-size:13.5px;margin:14px 0 0}
+.bk-hint b{color:var(--text,#e7e4dd)}
+.bk-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.bk-pdfrow{display:flex;justify-content:flex-end;gap:10px;margin-top:10px;flex-wrap:wrap}
+.bk-print-host{display:none}
+@media (max-width:600px){.bk-qr span:last-child{display:none}.bk-qr{padding:4px}.bk-row{flex-direction:column}}
+@media print{
+  @page{size:A4;margin:14mm}
+  :root,html,body.bk-pr{background:#fff!important;color:#000!important;color-scheme:light!important}
+  body.bk-pr > *:not(.bk-print-host){display:none!important}
+  body.bk-pr .bk-print-host{display:block!important;position:static!important}
+}
+.bk-sheet{--text:#111;--text-dim:#333;--text-faint:#555;--amber:#9a5b00;--teal:#0f766e;--good:#2e7d32;--danger:#b23c17;--line:#999;--line-soft:#bbb;--bg:#fff;--panel:#fff;--panel-alt:#fff;--screen:#fff;color:#000;background:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}
+.bk-sheet *{color:inherit;text-shadow:none!important;box-shadow:none!important}
+.bk-sheet h1.bk-h1{font-size:17pt;margin:0 0 6pt;font-weight:700;color:#000}
+.bk-sheet .bk-kick{font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#555}
+.bk-sheet table.bk-meta{border-collapse:collapse;width:100%;margin:2pt 0 10pt}
+.bk-sheet table.bk-meta td{border:0!important;padding:3pt 10pt 3pt 0!important;font-size:11pt;background:none!important}
+.bk-sheet .bk-line{border-bottom:1px solid #000;min-width:120pt;display:inline-block}
+.bk-sheet .bk-run + .bk-run{break-before:page;page-break-before:always}
+.bk-sheet .bk-sec{margin:0 0 10pt;break-inside:avoid;page-break-inside:avoid}
+.bk-sheet .bk-sec.bk-long{break-inside:auto;page-break-inside:auto}
+.bk-sheet h2.bk-h2{font-size:12.5pt;margin:12pt 0 4pt;padding-bottom:2pt;border-bottom:1px solid #999;font-weight:700;color:#000;break-after:avoid;page-break-after:avoid}
+.bk-sheet h3.bk-h3{font-size:11pt;margin:8pt 0 3pt;font-weight:700;color:#000;break-after:avoid;page-break-after:avoid}
+.bk-sheet table.bk-t{border-collapse:collapse;width:100%;margin:3pt 0 6pt;break-inside:avoid;page-break-inside:avoid}
+/* Tabellen nie mitten durchtrennen: passt sie nicht mehr auf die Seite, beginnt sie auf der nächsten; nur eine Tabelle, die länger als eine Seite ist, bricht zwischen den Zeilen um */
+.bk-sheet table.bk-t tr{break-inside:avoid;page-break-inside:avoid}
+.bk-sheet table.bk-t th,.bk-sheet table.bk-t td{border:1px solid #888!important;padding:3pt 6pt!important;text-align:left;vertical-align:middle;font-size:9.5pt;white-space:normal!important;background:#fff!important;color:#000!important}
+.bk-sheet table.bk-t th{background:#eee!important;font-weight:700}
+.bk-sheet table.bk-t td *{color:#000!important}
+.bk-sheet table.bk-sum{border-collapse:collapse;margin:2pt 0 4pt}
+.bk-sheet table.bk-sum td{border:0!important;padding:2pt 14pt 2pt 0!important;font-size:10.5pt;background:none!important}
+.bk-sheet .bk-small{font-size:8.5pt;color:#333}
+.bk-sheet .bk-img{display:block;max-width:100%;max-height:120mm;margin:4pt auto;border:1px solid #bbb}
+.bk-sheet .bk-leg{display:flex;flex-wrap:wrap;gap:4pt 14pt;font-size:9pt;margin:2pt 0 4pt}
+.bk-sheet .bk-leg i{display:inline-block;width:16pt;height:3pt;margin-right:5pt;vertical-align:middle;border-radius:1pt}
+.bk-sheet .bk-cond{margin:2pt 0 4pt}
+.bk-sheet svg{color:#000;max-width:100%}
+.bk-sheet{--oxy:#c0392b;--nitro:#1f5fbf;--hal:#2e7d32;--bond:#222;--amber-dim:#9a5b00;--teal-dim:#0f766e;--good-dim:#2e7d32}
+.bk-sheet .bk-task{border:1px solid #aaa;border-left:4pt solid #888;border-radius:3px;padding:5pt 8pt 6pt;margin:0 0 7pt}
+.bk-sheet .bk-task-ok{border-left-color:#2e7d32}.bk-sheet .bk-task-bad{border-left-color:#b23c17}.bk-sheet .bk-task-open{border-left-color:#999}
+.bk-sheet .bk-tk{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;flex-wrap:wrap;font-size:10.5pt;margin-bottom:3pt}
+.bk-sheet .bk-v{font-weight:700;font-size:9.5pt;white-space:nowrap}
+.bk-sheet .bk-v-ok{color:#2e7d32}.bk-sheet .bk-v-bad{color:#b23c17}.bk-sheet .bk-v-open{color:#666}
+.bk-sheet .bk-tq{font-size:10pt;margin:0 0 4pt}
+.bk-sheet .bk-sol{background:#f4f6f5;border-radius:2px;padding:4pt 6pt;font-size:10pt}
+.bk-sheet .bk-sl{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#555;margin-bottom:2pt}
+.bk-sheet .bk-sb svg,.bk-sheet .bk-tq svg{max-width:100%;height:auto;max-height:60mm}
+.bk-sheet .bk-sb .figure,.bk-sheet .bk-tq .figure{max-width:100%!important;margin:2pt 0;background:none;border:0;padding:0}
+.bk-sheet .bk-sb p{margin:2pt 0}.bk-sheet .bk-sb ul{margin:2pt 0 2pt 14pt;padding:0}
+.bk-sheet .bk-eq{display:flex;flex-wrap:wrap;align-items:center;gap:3pt 8pt}
+.bk-sheet .bk-eq .co{font-weight:700;margin-right:2pt}
+.bk-sheet .bk-eq .sp{display:inline-flex;align-items:center;gap:2pt}
+.bk-sheet .bk-eq svg{max-height:32mm;width:auto}
+.bk-sheet .bk-tnote{font-size:9pt;color:#333;margin-top:3pt}
+.bk-sheet .bk-foot{margin-top:14pt;border-top:1px solid #888;padding-top:4pt;font-size:8.5pt;color:#444;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html" class="back-btn" title="Zur Übersicht aller Übungen"><span class="ar" aria-hidden="true">←</span>Zur Übersicht</a>
+  <h1>Literarische Epochen</h1>
+  <span class="tag">Zeitstrahl mit Epochen-Steckbriefen und Übung – vom Mittelalter bis zur Gegenwart</span>
+  <a href="#" class="guide-link" id="btnGuide">Anleitung</a>
+  <span class="status" id="statusBadge"><span class="dot"></span><span id="statusText">Zeitstrahl</span></span>
+</header>
+
+<div class="modal-backdrop" id="guideBackdrop">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-head"><h2 id="guideTitle">Anleitung</h2><button class="modal-close" id="closeGuide" aria-label="Schließen">×</button></div>
+    <div class="modal-body">
+      <h3>Zeitstrahl</h3>
+      <p>Der Zeitstrahl zeigt <strong>20 literarische Epochen</strong> vom Mittelalter bis zur Gegenwart. Epochen, die sich zeitlich überschneiden, stehen untereinander. Tippe eine Epoche an oder wähle sie oben aus: Darunter öffnet sich ihr <strong>Steckbrief</strong> mit Zeitraum, gesellschaftlichem und politischem Kontext, Themen, Merkmalen, Kritik an der Gesellschaft sowie wichtigen Autorinnen, Autoren und Werken.</p>
+      <p>Mit „Historische Ereignisse“ blendest du Daten wie die Französische Revolution oder die Märzrevolution ein. Die gestreiften Abschnitte vor 1720 sind <strong>gestaucht</strong> dargestellt, damit die dicht besetzte Zeit danach genug Platz hat. Auf schmalen Bildschirmen lässt sich der Zeitstrahl seitlich wischen.</p>
+      <p>„Steckbrief als PDF“ druckt die gewählte Epoche, „Alle Steckbriefe als PDF“ erstellt ein Heft mit allen Epochen und einer Übersichtstabelle.</p>
+      <h3>Übung</h3>
+      <p>Links wählst du eine oder mehrere Aufgabenformen:</p>
+      <ul>
+        <li><strong>Epochen einsortieren:</strong> Die Epochennamen werden an die richtige Stelle eines leeren Zeitstrahls gesetzt. Tippe zuerst einen Namen an und dann das Feld. Am Computer kannst du die Namen auch ziehen. Ein Tipp auf ein belegtes Feld nimmt den Namen auf, ein zweiter Tipp legt ihn zurück.</li>
+        <li><strong>Texte und Merkmale zuordnen:</strong> Zu einer Inhaltsangabe, einem kurzen Textauszug oder einem Programm wird die passende Epoche gewählt.</li>
+        <li><strong>Epochenwissen:</strong> Fragen zu Zeiträumen, Autoren, Werken, Merkmalen, Begriffen und historischem Hintergrund.</li>
+      </ul>
+      <p>Mit „Epochen“ lässt sich die Übung auf einen Abschnitt eingrenzen, etwa auf die Epochen, die gerade im Unterricht dran sind.</p>
+      <h3>Prüfen, Tipp, Lösung</h3>
+      <p>„Prüfen“ zeigt, ob die Antwort stimmt. Falsche Felder bzw. Antworten werden rot markiert, du kannst weiter verbessern. „Tipp“ hilft in zwei Stufen. Mit Tipp gelöste Aufgaben zählen nicht als „im 1. Versuch“. „Lösung zeigen“ beendet die Aufgabe ohne Wertung. Der Tab <strong>Erklärung</strong> begründet die Lösung und führt per Klick zum Steckbrief der Epoche; der <strong>Verlauf</strong> listet alle Aufgaben dieser Sitzung. „Zusammenfassung als PDF“ erstellt daraus eine Auswertung.</p>
+      <h3>Zu den Epochengrenzen</h3>
+      <p>Epochen sind nachträgliche Ordnungsbegriffe. Ihre Grenzen werden in Lehrwerken teils unterschiedlich angegeben, und viele Autoren schrieben in mehreren Epochen. Die Jahreszahlen sind daher als ungefähre Orientierung zu verstehen.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="clBackdrop">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="clTitle">
+    <div class="modal-head"><h2 id="clTitle">Versionshinweise</h2><button class="modal-close" id="closeCl" aria-label="Schließen">×</button></div>
+    <div class="modal-body">
+      <div class="cl-ver"><span class="v">V1.0</span><span class="d">07.12.2026</span></div>
+      <ul>
+        <li>Zeitstrahl mit 20 Epochen vom Mittelalter bis zur Gegenwart, Überschneidungen in eigenen Zeilen, historische Ereignisse zuschaltbar.</li>
+        <li>Steckbrief zu jeder Epoche: Zeitraum, Kontext, Themen, Merkmale, Gesellschaftskritik, Autorinnen und Autoren mit Werken; als PDF druckbar.</li>
+        <li>Übung mit drei Aufgabenformen (Einsortieren, Zuordnen, Epochenwissen), drei Stufen, Eingrenzung auf Epochenabschnitte, Erklärung, Verlauf und Auswertung als PDF.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<nav class="viewnav" id="viewnav">
+  <a href="#zeitstrahl" data-view="zs" class="active">Zeitstrahl</a>
+  <a href="#uebung" data-view="ub">Übung</a>
+</nav>
+
+<!-- ===================== ZEITSTRAHL ===================== -->
+<section id="view-zs">
+  <div class="zs-wrap">
+    <div class="tl-tools">
+      <select class="sel" id="epSel" aria-label="Epoche wählen"></select>
+      <label class="sw"><input type="checkbox" id="evToggle" checked> Historische Ereignisse</label>
+      <div class="tl-legend" id="tlLegend"></div>
+    </div>
+    <div class="tl-scroll" id="tlScroll"><div class="tl" id="tl"></div></div>
+    <p class="tl-note">Epoche antippen, um den Steckbrief zu öffnen. Ist der Zeitstrahl breiter als der Bildschirm, seitlich wischen oder scrollen. Gestreift: Maßstab gestaucht. Gestrichelte Enden: Die Epoche beginnt früher bzw. dauert an. Die Grenzen sind Richtwerte.</p>
+    <div class="ep-panel" id="epPanel"></div>
+  </div>
+</section>
+
+<!-- ===================== ÜBUNG ===================== -->
+<section id="view-ub" hidden>
+<div class="wrap">
+  <div class="sidebar">
+    <section class="block">
+      <h2>Aufgabe</h2>
+      <p class="sub-label">Aufgabenformen <span style="color:var(--text-faint)">(mehrere anklickbar)</span></p>
+      <div class="cls-grid" id="typeToggle">
+        <button data-tp="sort" class="active" aria-pressed="true"><span class="box" aria-hidden="true">✓</span><span>Epochen einsortieren<small>auf einem leeren Zeitstrahl</small></span></button>
+        <button data-tp="zu" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span>Texte und Merkmale zuordnen<small>Inhalt, Textauszug oder Programm</small></span></button>
+        <button data-tp="wi" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span>Epochenwissen<small>Zeiträume, Autoren, Werke, Begriffe</small></span></button>
+      </div>
+      <div class="cls-all"><button type="button" id="btnAll">alle auswählen</button></div>
+      <p class="sub-label">Schwierigkeit</p>
+      <div class="mode-toggle" id="levelToggle">
+        <button data-level="1">Leicht</button>
+        <button data-level="2" class="active">Mittel</button>
+        <button data-level="3">Schwer</button>
+        <button data-level="0">Gemischt</button>
+      </div>
+      <p class="sub-label"><label for="rangeSel">Epochen</label></p>
+      <select class="sel" id="rangeSel"></select>
+    </section>
+    <section class="block">
+      <h2>Epochen im Kontrast</h2>
+      <div class="lib-wrap">
+        <table class="lib-table"><tbody>
+          <tr><td class="k">Aufklärung</td><td>Vernunft, Belehrung, Regeln</td></tr>
+          <tr><td class="k">Sturm u. Drang</td><td>Gefühl, Genie, Regelbruch</td></tr>
+          <tr><td class="k">Klassik</td><td>Maß, Harmonie, geschlossene Form</td></tr>
+          <tr><td class="k">Romantik</td><td>Sehnsucht, Unendlichkeit, offene Form</td></tr>
+          <tr><td class="k">Biedermeier</td><td>Rückzug ins Private</td></tr>
+          <tr><td class="k">Vormärz</td><td>politischer Protest</td></tr>
+          <tr><td class="k">Realismus</td><td>Wirklichkeit, aber verklärt</td></tr>
+          <tr><td class="k">Naturalismus</td><td>Wirklichkeit ungeschönt, Milieu</td></tr>
+          <tr><td class="k">Jahrhundertw.</td><td>Innenwelt, Stimmung, Sprachkrise</td></tr>
+          <tr><td class="k">Expressionismus</td><td>Schrei, Pathos, Ich-Zerfall</td></tr>
+          <tr><td class="k">Neue Sachlichk.</td><td>nüchtern, distanziert, Reportage</td></tr>
+        </tbody></table>
+      </div>
+      <p class="note">Viele Epochen lassen sich als Gegenbewegung zu ihrer Vorgängerin verstehen.</p>
+    </section>
+  </div>
+
+  <div class="main">
+    <div class="screen-card">
+      <div class="screen-top">
+        <button class="btn primary" id="btnNew">Neue Aufgabe</button>
+        <button class="btn" id="btnCheck">Prüfen</button>
+        <button class="btn ghost" id="btnHint">Tipp</button>
+        <button class="btn ghost" id="btnSolve">Lösung zeigen</button>
+      </div>
+      <div class="task-meta">
+        <span class="task-num mono" id="taskNum">Aufgabe 1</span>
+        <span class="chip" id="taskLevel">mittel</span>
+        <span class="chip tp" id="taskType"></span>
+      </div>
+      <div class="task-box" id="taskBox"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="readout-bar">
+        <div class="readout"><span class="k">gelöst</span><span class="v mono" id="roSolved">0</span></div>
+        <div class="readout"><span class="k">davon im 1. Versuch</span><span class="v mono" id="roFirst">0</span></div>
+        <div class="readout"><span class="k">Serie</span><span class="v mono" id="roStreak">0</span></div>
+        <div class="readout"><span class="k">Lösung angesehen</span><span class="v mono" id="roShown">0</span></div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tabbtn active" data-tab="way">Erklärung</button>
+      <button class="tabbtn" data-tab="hist">Verlauf</button>
+    </div>
+    <div class="tabpanel active" id="tab-way">
+      <div id="wayBox"><div class="empty-hint">Die Erklärung erscheint, sobald die Aufgabe gelöst oder die Lösung angezeigt wurde.</div></div>
+    </div>
+    <div class="tabpanel" id="tab-hist">
+      <div class="table-wrap">
+        <table class="hist">
+          <thead><tr><th>#</th><th>Aufgabenform</th><th>Aufgabe</th><th>Status</th></tr></thead>
+          <tbody id="histBody"><tr><td colspan="4" class="empty-hint">Noch keine Aufgaben bearbeitet.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <p class="footer-note">Epochengrenzen sind Richtwerte nach gängigen Lehrwerken. Inhaltsangaben und Aufgaben sind selbst formuliert; zitiert werden nur kurze Auszüge aus gemeinfreien Texten.</p>
+  <p class="footer-credit">Bastian Baumgart · Literarische Epochen V1.0 · <a href="#" id="btnCl">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+</footer>
+<div class="ep-print" id="epPrint" aria-hidden="true"></div>
+<script>
+/* ============================================================
+   EPOCHEN-DATEN
+   Jede Epoche: id, name, kurz (Beschriftung im Zeitstrahl),
+   von/bis (Lage im Zeitstrahl), zr (angezeigter Zeitraum),
+   grp (Farbgruppe 1–5), core (für Stufe „Leicht“),
+   lead, tags, kontext, themen, merkmale, kritik,
+   autoren: ["Name", "Werk|Jahr", …], note, kern (Merkmale für
+   Quizfragen, eindeutig), ev (historischer Hintergrund für Quiz)
+   ============================================================ */
+const EP = [
+{ id:"ma", name:"Mittelalter (höfische Dichtung)", kurz:"Mittelalter", von:1150, bis:1450, openL:true, grp:1,
+  zr:"ca. 750–1450 · Blüte der höfischen Dichtung um 1170–1250", zrq:"ca. 1150–1450 (Blütezeit um 1200)",
+  lead:"Am Fürstenhof entsteht eine Dichtung in mittelhochdeutscher Sprache, die das Ideal des christlichen Ritters und die verehrende „hohe Minne“ feiert.",
+  tags:["Minne","êre und triuwe","mâze","Aventiure","Gral"],
+  kontext:[
+    "Feudalgesellschaft mit fester <strong>Ständeordnung</strong>: Klerus, Adel, Bauern; Lehnswesen bindet Vasallen an ihre Herren.",
+    "Die <strong>Kirche</strong> prägt das Weltbild: Das Leben auf Erden gilt als Vorbereitung auf das Jenseits.",
+    "<strong>Kreuzzüge</strong> und die Herrschaft der Staufer-Kaiser; Blütezeit der Burgen- und Hofkultur.",
+    "Literatur entsteht für den Hof, wird mündlich vorgetragen und in kostbaren Handschriften überliefert (z. B. Codex Manesse)."],
+  themen:[
+    "Das Ideal des Ritters zwischen <strong>Gottesdienst und Weltdienst</strong>",
+    "Höfische Tugenden: <em>êre</em> (Ansehen), <em>triuwe</em> (Treue), <em>mâze</em> (rechtes Maß), <em>staete</em> (Beständigkeit)",
+    "<strong>Hohe Minne</strong>: Verehrung einer unerreichbaren, sozial höherstehenden Dame",
+    "<em>Aventiure</em>: Bewährung des Ritters in Abenteuern; Suche nach dem Gral",
+    "Heldentum, Rache und Untergang im Heldenepos"],
+  merkmale:[
+    "<strong>Minnesang</strong>: Liebeslyrik in kunstvollen Strophen, vorgetragen mit Musik; Gegenform Tagelied",
+    "<strong>Höfischer Roman</strong> (Artusepik) in Reimpaarversen, oft nach französischen Vorbildern",
+    "<strong>Heldenepos</strong> in Strophenform (Nibelungenlied), Stoffe aus germanischer Sage",
+    "<strong>Spruchdichtung</strong> mit politischen und moralischen Inhalten",
+    "Mittelhochdeutsche Sprache; Dichter verstehen sich als Vermittler überlieferter Stoffe"],
+  kritik:[
+    "Walther von der Vogelweide greift in seiner Spruchdichtung den Papst und die Zerrissenheit des Reiches an.",
+    "Hartmann von Aue zeigt Ritter, die durch Maßlosigkeit scheitern (Erec „verliegt“ sich bei seiner Frau, Iwein vergisst sie über den Turnieren).",
+    "Neidhart verlegt die Minne parodistisch in die Welt der Bauern und entlarvt damit die höfischen Ideale."],
+  autoren:[
+    ["Walther von der Vogelweide","Under der linden|um 1200","Reichston (Ich saz ûf eime steine)|um 1200"],
+    ["Hartmann von Aue","Erec|um 1185","Der arme Heinrich|um 1195","Iwein|um 1200"],
+    ["Wolfram von Eschenbach","Parzival|um 1205"],
+    ["Gottfried von Straßburg","Tristan|um 1210"],
+    ["Anonym","Nibelungenlied|um 1200"],
+    ["Neidhart","Sommer- und Winterlieder|um 1220"]],
+  note:"Die Epochenbezeichnung fasst einen sehr langen Zeitraum zusammen. Im Unterricht steht meist die höfische Dichtung um 1200 im Mittelpunkt.",
+  kern:["Minnesang und höfischer Versroman in mittelhochdeutscher Sprache","ritterliche Tugenden wie êre, triuwe und mâze"],
+  ev:"Kreuzzüge und Stauferzeit" },
+
+{ id:"hum", name:"Humanismus und Reformation", kurz:"Huma|nismus", von:1450, bis:1600, grp:1,
+  zr:"ca. 1450–1600",
+  lead:"Buchdruck, Wiederentdeckung der Antike und Reformation verändern das Denken: Der Mensch tritt als lernendes, selbstverantwortliches Individuum in den Blick.",
+  tags:["ad fontes","Buchdruck","Lutherbibel","Narrenliteratur"],
+  kontext:[
+    "<strong>Buchdruck</strong> mit beweglichen Lettern (Gutenberg, um 1450): Texte werden billig und massenhaft verbreitet.",
+    "Entdeckungsfahrten (1492) und neues naturwissenschaftliches Weltbild (Kopernikus).",
+    "<strong>Reformation</strong>: Luthers Thesen 1517, Spaltung der Kirche, Bauernkrieg 1524/25.",
+    "Aufstieg der Städte, des Handels und eines selbstbewussten Bürgertums; Gründung von Universitäten."],
+  themen:[
+    "Bildung und Würde des Menschen; Rückkehr zu den Quellen der Antike und der Bibel (<em>ad fontes</em>)",
+    "Glaube, Gnade und Kritik an der Kirche",
+    "Torheit, Laster und Moral",
+    "Tod und Vergänglichkeit (Streitgespräch mit dem Tod)"],
+  merkmale:[
+    "Latein bleibt Gelehrtensprache; daneben gewinnt das Deutsche durch die <strong>Lutherbibel</strong> an Gewicht und prägt die neuhochdeutsche Schriftsprache.",
+    "<strong>Narrenliteratur</strong> und Ständesatire, oft mit Holzschnitten",
+    "Flugschriften, Streitschriften und Dialoge als Kampfmittel der Reformation",
+    "Volksbücher (Faustbuch, Till Eulenspiegel), Schwänke und Fastnachtspiele",
+    "Meistersang der städtischen Handwerker"],
+  kritik:[
+    "Kritik an Ablasshandel, Reichtum und Machtmissbrauch der Kirche.",
+    "Satirische Bloßstellung menschlicher Torheiten in allen Ständen (Brant, Erasmus).",
+    "Eulenspiegel entlarvt durch wörtlich genommene Redensarten die Selbstgefälligkeit von Handwerkern, Bürgern und Geistlichen."],
+  autoren:[
+    ["Johannes von Tepl","Der Ackermann aus Böhmen|um 1400"],
+    ["Sebastian Brant","Das Narrenschiff|1494"],
+    ["Erasmus von Rotterdam","Lob der Torheit|1511"],
+    ["Martin Luther","Übersetzung des Neuen Testaments|1522","Sendbrief vom Dolmetschen|1530"],
+    ["Hans Sachs","Die Wittenbergisch Nachtigall|1523","Fastnachtspiele|ab 1517"],
+    ["Anonym","Till Eulenspiegel|1510/11","Historia von D. Johann Fausten|1587"]],
+  note:"Der „Ackermann aus Böhmen“ steht am Übergang vom Mittelalter zum Frühhumanismus.",
+  kern:["Narrenliteratur und Ständesatire","Rückbesinnung auf antike Quellen (ad fontes)"],
+  ev:"Erfindung des Buchdrucks und Reformation" },
+
+{ id:"barock", name:"Barock", kurz:"Barock", von:1600, bis:1720, grp:1, core:true,
+  zr:"ca. 1600–1720",
+  lead:"Unter dem Eindruck des Dreißigjährigen Krieges kreist die Dichtung um Vergänglichkeit und Jenseits – in einer prachtvollen, streng geregelten Sprache.",
+  tags:["Vanitas","Memento mori","Carpe diem","Antithetik","Theatrum mundi"],
+  kontext:[
+    "<strong>Dreißigjähriger Krieg</strong> (1618–1648): Verwüstung, Hunger, Pest; ganze Landstriche verlieren einen großen Teil ihrer Bevölkerung.",
+    "<strong>Absolutismus</strong>: Der Fürst regiert unbeschränkt, der Hof (Vorbild Versailles) wird zum Zentrum von Macht und Kultur.",
+    "Gegenreformation und konfessionelle Spannungen; Westfälischer Friede 1648.",
+    "Sprachgesellschaften (Fruchtbringende Gesellschaft, 1617) wollen das Deutsche zur Literatursprache erheben."],
+  themen:[
+    "<strong>Vanitas</strong>: Nichtigkeit und Vergänglichkeit alles Irdischen",
+    "<strong>Memento mori</strong> („Bedenke, dass du sterben musst“) und <strong>Carpe diem</strong> („Nutze den Tag“)",
+    "Fortuna: Unbeständigkeit des Glücks",
+    "Spannung zwischen Diesseits und Jenseits, Lebensgier und Weltentsagung",
+    "Die Welt als Bühne (<em>Theatrum mundi</em>), Krieg und Leid"],
+  merkmale:[
+    "<strong>Sonett</strong> im <strong>Alexandriner</strong> (sechshebiger Jambus mit Zäsur), antithetischer Aufbau",
+    "Rhetorische Fülle: Häufungen, Antithesen, Metaphern, Allegorien, Embleme",
+    "<strong>Regelpoetik</strong>: Martin Opitz legt 1624 Regeln für deutsche Verse fest (Übereinstimmung von Wort- und Versbetonung).",
+    "Schelmenroman (pikaresker Roman), Schäferdichtung, Trauerspiel mit Märtyrerhelden",
+    "Ständeklausel: Tragödie für hohe Personen, Komödie für niedere"],
+  kritik:[
+    "Gryphius klagt über die Gräuel des Krieges und den Verlust des „Seelenschatzes“.",
+    "Grimmelshausens „Simplicissimus“ zeigt Gewalt, Plünderung und Verrohung aus der Sicht eines naiven Erzählers – eine satirische Anklage des Krieges.",
+    "Kritik an höfischer Eitelkeit, Weltlust und Verstellung."],
+  autoren:[
+    ["Andreas Gryphius","Es ist alles eitel|1637","Tränen des Vaterlandes, anno 1636|1637","Catharina von Georgien|1657"],
+    ["Hans Jakob Christoffel von Grimmelshausen","Der abenteuerliche Simplicissimus Teutsch|1668"],
+    ["Martin Opitz","Buch von der Deutschen Poeterey|1624"],
+    ["Paul Fleming","An sich|1641"],
+    ["Christian Hoffmann von Hoffmannswaldau","Vergänglichkeit der Schönheit|um 1695"],
+    ["Angelus Silesius","Cherubinischer Wandersmann|1675"]],
+  kern:["Vanitas-Motiv und Memento mori","Sonett im Alexandriner mit antithetischem Aufbau","Regelpoetik nach Martin Opitz"],
+  ev:"Dreißigjähriger Krieg (1618–1648)" },
+
+{ id:"aufkl", name:"Aufklärung", kurz:"Aufklä|rung", von:1720, bis:1800, grp:2, core:true,
+  zr:"ca. 1720–1800",
+  lead:"Vernunft wird zum Maßstab: Die Literatur will erziehen, Vorurteile abbauen und das Bürgertum zu Tugend, Toleranz und Mündigkeit führen.",
+  tags:["Vernunft","Mündigkeit","Toleranz","Tugend","prodesse et delectare"],
+  kontext:[
+    "Absolutismus, teils als <strong>aufgeklärter Absolutismus</strong> (Friedrich II. von Preußen).",
+    "Das <strong>Bürgertum</strong> gewinnt wirtschaftlich an Bedeutung, bleibt aber politisch ohne Einfluss.",
+    "Rationalismus (Descartes, Leibniz) und Naturwissenschaften (Newton) stellen alte Gewissheiten infrage.",
+    "Kant (1784): Aufklärung ist der „Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit“.",
+    "Zeitschriften, Lesegesellschaften und Leihbibliotheken schaffen eine bürgerliche Öffentlichkeit; 1789 Französische Revolution."],
+  themen:[
+    "Vernunft, Mündigkeit und selbstständiges Denken",
+    "<strong>Toleranz</strong>, besonders religiöse Toleranz; Humanität",
+    "Tugend, Erziehung und moralische Besserung",
+    "Kritik an Aberglauben, Vorurteilen und Standesdünkel",
+    "Konflikt zwischen bürgerlicher Moral und adliger Willkür"],
+  merkmale:[
+    "Ziel: belehren und unterhalten (<em>prodesse et delectare</em>)",
+    "<strong>Fabel</strong>, Lehrgedicht, Epigramm, Aphorismus",
+    "<strong>Bürgerliches Trauerspiel</strong>: Bürger werden tragische Helden, die Ständeklausel wird aufgehoben.",
+    "Lessings Mitleidstheorie: Das Theater soll durch Mitleid zu besseren Menschen machen.",
+    "Klare, verständliche, logisch aufgebaute Sprache; Gottscheds Regelpoetik wird von Lessing überwunden (Vorbild Shakespeare)."],
+  kritik:[
+    "Willkür und Sittenlosigkeit des Adels („Emilia Galotti“).",
+    "Religiöser Fanatismus und Intoleranz („Nathan der Weise“).",
+    "Aberglaube, blinder Autoritätsglaube und Standesvorurteile."],
+  autoren:[
+    ["Gotthold Ephraim Lessing","Miß Sara Sampson|1755","Minna von Barnhelm|1767","Emilia Galotti|1772","Nathan der Weise|1779"],
+    ["Johann Christoph Gottsched","Versuch einer Critischen Dichtkunst|1730"],
+    ["Christian Fürchtegott Gellert","Fabeln und Erzählungen|1746"],
+    ["Immanuel Kant","Beantwortung der Frage: Was ist Aufklärung?|1784"],
+    ["Christoph Martin Wieland","Geschichte des Agathon|1766"],
+    ["Georg Christoph Lichtenberg","Sudelbücher (Aphorismen)|ab 1765"]],
+  note:"Empfindsamkeit und Sturm und Drang entstehen innerhalb der Aufklärung – als Ergänzung und als Protest gegen eine rein verstandesbetonte Haltung.",
+  kern:["Fabel und Lehrgedicht zur moralischen Belehrung","Toleranzidee und Vertrauen in die Vernunft","bürgerliches Trauerspiel ohne Ständeklausel"],
+  ev:"Aufstieg des Bürgertums im aufgeklärten Absolutismus" },
+
+{ id:"empf", name:"Empfindsamkeit", kurz:"Empfind|samkeit", von:1740, bis:1790, grp:2,
+  zr:"ca. 1740–1790",
+  lead:"Neben die Vernunft tritt das Herz: Gefühl, Freundschaft und Rührung werden zur Quelle von Tugend und wahrer Menschlichkeit.",
+  tags:["Gefühl","Freundschaft","Rührung","Pietismus","Seele"],
+  kontext:[
+    "Der <strong>Pietismus</strong> fordert eine innige, persönliche Frömmigkeit und genaue Selbstbeobachtung.",
+    "Bürgerliche Familie und Freundeskreise als Orte der Gefühlskultur; Blüte der Briefkultur.",
+    "Einfluss englischer Romane (Richardson, Sterne)."],
+  themen:[
+    "Gefühl, Seele und innere Regungen",
+    "<strong>Freundschaft</strong> und tugendhafte Liebe",
+    "Natur als Spiegel der Seele und Zeichen Gottes",
+    "Tränen, Mitgefühl und Rührung als Ausdruck von Tugend",
+    "Religiosität und Andacht"],
+  merkmale:[
+    "<strong>Briefroman</strong>, Tagebuch und Briefwechsel",
+    "<strong>Ode</strong> und Hymne, Klopstocks <strong>freie Rhythmen</strong>",
+    "Gefühlsbetonte Sprache mit Ausrufen, Seufzern und Anrufungen",
+    "Identifikation der Leserinnen und Leser mit tugendhaften Figuren"],
+  kritik:[
+    "Eher wenig offene Gesellschaftskritik; indirekt richtet sich die Empfindsamkeit gegen höfische Kälte, Verstellung und Konvention.",
+    "Sophie von La Roche zeigt eine tugendhafte Frau, die sich gegen höfische Intrigen behauptet."],
+  autoren:[
+    ["Friedrich Gottlieb Klopstock","Der Messias|1748–1773","Die Frühlingsfeier|1759"],
+    ["Sophie von La Roche","Geschichte des Fräuleins von Sternheim|1771"],
+    ["Christian Fürchtegott Gellert","Leben der schwedischen Gräfin von G***|1747/48"],
+    ["Matthias Claudius","Abendlied|1779"],
+    ["Ludwig Christoph Heinrich Hölty","Gedichte des Göttinger Hainbunds|um 1775"]],
+  kern:["Gefühlskult unter dem Einfluss des Pietismus","Freundschaftskult und Briefkultur","Oden in freien Rhythmen nach Klopstock"],
+  ev:"Pietismus und bürgerliche Briefkultur" },
+
+{ id:"sud", name:"Sturm und Drang", kurz:"Sturm und Drang", von:1767, bis:1785, grp:2, core:true,
+  zr:"ca. 1767–1785",
+  lead:"Junge Autoren rebellieren gegen Regeln, Väter und Fürsten: Das schöpferische Genie, das leidenschaftliche Gefühl und die Freiheit des Einzelnen stehen im Mittelpunkt.",
+  tags:["Genie","Freiheit","Leidenschaft","Natur","Rebellion"],
+  kontext:[
+    "Absolutistische <strong>Kleinstaaterei</strong>: Willkür der Fürsten, Soldatenhandel, Leibeigenschaft.",
+    "Junge bürgerliche Autoren ohne politische Mitsprache, oft Studenten und Hofmeister.",
+    "Anregungen durch Rousseau („Zurück zur Natur“), Herder (Volkspoesie) und Shakespeare.",
+    "Der Name geht auf Klingers Drama „Sturm und Drang“ (1776) zurück."],
+  themen:[
+    "<strong>Originalgenie</strong>: Der schöpferische Mensch als „zweiter Schöpfer“",
+    "Freiheit, Selbstverwirklichung und Auflehnung gegen Autoritäten (Väter, Fürsten, Götter)",
+    "Gefühl und Leidenschaft statt kühler Vernunft",
+    "Natur als belebte, göttliche Kraft",
+    "Liebe über Standesgrenzen hinweg; Kindsmord und Bruderzwist"],
+  merkmale:[
+    "<strong>Drama in Prosa</strong> mit <strong>offener Form</strong>: Bruch mit den drei Einheiten, viele Schauplätze",
+    "Kraftvolle, emotionale Sprache: Ausrufe, Ellipsen, Kraftausdrücke, Gedankenstriche",
+    "Hymnen in freien Rhythmen (Goethes „Prometheus“)",
+    "Briefroman („Werther“), Volkslied und Ballade",
+    "Shakespeare als Vorbild statt der französischen Regeldramen"],
+  kritik:[
+    "Willkür der Fürsten und Starrheit der Ständegesellschaft („Kabale und Liebe“).",
+    "Tyrannei und Ungerechtigkeit („Die Räuber“).",
+    "Doppelmoral und Not unverheirateter Mütter (Kindsmord-Motiv, Gretchen-Tragödie).",
+    "Erniedrigung der Hauslehrer und Soldaten (Lenz)."],
+  autoren:[
+    ["Johann Wolfgang Goethe","Götz von Berlichingen|1773","Die Leiden des jungen Werthers|1774","Prometheus|1774","Willkommen und Abschied|1775"],
+    ["Friedrich Schiller","Die Räuber|1781","Kabale und Liebe|1784"],
+    ["Johann Gottfried Herder","Von deutscher Art und Kunst|1773"],
+    ["Jakob Michael Reinhold Lenz","Der Hofmeister|1774","Die Soldaten|1776"],
+    ["Friedrich Maximilian Klinger","Sturm und Drang|1776"],
+    ["Gottfried August Bürger","Lenore|1773"]],
+  kern:["Geniekult und Auflehnung gegen Autoritäten","Drama in Prosa mit offener Form nach dem Vorbild Shakespeares"],
+  ev:"Fürstenwillkür in der Kleinstaaterei" },
+
+{ id:"klassik", name:"Weimarer Klassik", kurz:"Klassik", von:1786, bis:1805, grp:2, core:true,
+  zr:"1786–1805 (im weiteren Sinn bis 1832)",
+  lead:"Goethe und Schiller suchen nach dem Ideal des harmonischen, edlen Menschen: Vernunft und Gefühl, Pflicht und Neigung sollen im Gleichgewicht stehen.",
+  tags:["Humanität","Harmonie","Maß","Antike","ästhetische Erziehung"],
+  kontext:[
+    "Die <strong>Französische Revolution</strong> (1789) weckt Hoffnungen – ihre Schreckensherrschaft (1793/94) führt zur Ablehnung gewaltsamer Umbrüche.",
+    "Napoleonische Kriege; das Heilige Römische Reich zerfällt.",
+    "Weimar als kleiner Musenhof (Herzog Carl August, Anna Amalia); Freundschaft Goethe–Schiller ab 1794.",
+    "Begeisterung für die Antike: Winckelmann preist „edle Einfalt und stille Größe“.",
+    "Beginn mit Goethes Italienreise (1786), Ende im engeren Sinn mit Schillers Tod (1805)."],
+  themen:[
+    "<strong>Humanität</strong>: Ideal des edlen, guten, selbstbestimmten Menschen",
+    "<strong>Harmonie</strong> von Vernunft und Gefühl, Pflicht und Neigung (schöne Seele)",
+    "Ästhetische Erziehung: Kunst bildet den Menschen und bereitet so die Freiheit vor.",
+    "Maß, Ordnung und Wahrhaftigkeit",
+    "Antike Stoffe und Formen; Freiheit und Schuld in der Geschichte"],
+  merkmale:[
+    "<strong>Geschlossene Form</strong> des Dramas, <strong>Blankvers</strong> (reimloser fünfhebiger Jambus)",
+    "Ideendrama mit typisierten, allgemeingültigen Figuren",
+    "<strong>Bildungsroman</strong> („Wilhelm Meisters Lehrjahre“)",
+    "<strong>Ballade</strong> (Balladenjahr 1797), antike Versmaße wie Distichon und Hexameter",
+    "Ausgewogene, gehobene Sprache; Streben nach Zeitlosigkeit"],
+  kritik:[
+    "Ablehnung revolutionärer Gewalt: Veränderung soll durch Bildung und ästhetische Erziehung geschehen, nicht durch Umsturz.",
+    "Kritik an Tyrannei und Despotie in historischem Gewand („Don Karlos“, „Wilhelm Tell“).",
+    "Gesellschaftskritik bleibt meist indirekt und ins Allgemein-Menschliche gewendet."],
+  autoren:[
+    ["Johann Wolfgang Goethe","Iphigenie auf Tauris|1787","Torquato Tasso|1790","Wilhelm Meisters Lehrjahre|1795/96","Der Zauberlehrling|1797","Faust. Der Tragödie erster Teil|1808"],
+    ["Friedrich Schiller","Don Karlos|1787","Über die ästhetische Erziehung des Menschen|1795","Die Bürgschaft|1798","Wallenstein|1799","Maria Stuart|1800","Wilhelm Tell|1804"],
+    ["Johann Gottfried Herder","Briefe zu Beförderung der Humanität|1793–1797"],
+    ["Christoph Martin Wieland","Oberon|1780"]],
+  note:"Friedrich Hölderlin („Hyperion“, 1797/99) und Heinrich von Kleist („Michael Kohlhaas“, 1810) stehen zwischen Klassik und Romantik und lassen sich keiner Epoche eindeutig zuordnen.",
+  kern:["Humanitätsideal und Harmonie von Vernunft und Gefühl","Ideendrama im Blankvers mit geschlossener Form","Orientierung an der Antike („edle Einfalt, stille Größe“)"],
+  ev:"Französische Revolution und ihre Schreckensherrschaft" },
+
+{ id:"romantik", name:"Romantik", kurz:"Romantik", von:1795, bis:1835, grp:3, core:true,
+  zr:"ca. 1795–1835 (Früh-, Hoch- und Spätromantik)",
+  lead:"Die Romantik sucht das Unendliche, Wunderbare und Geheimnisvolle – in Traum, Nacht, Natur und Mittelalter, oft als Gegenwelt zu einer nüchternen, nützlichen Gegenwart.",
+  tags:["Sehnsucht","blaue Blume","Nacht","Traum","Wanderschaft","das Unheimliche"],
+  kontext:[
+    "<strong>Napoleonische Kriege</strong>, Ende des Heiligen Römischen Reiches (1806), Befreiungskriege (1813–1815).",
+    "Wiener Kongress (1815) und Restauration; wachsendes Nationalbewusstsein.",
+    "Beginnende Industrialisierung, Rationalisierung und Verlust religiöser Bindungen.",
+    "Zentren: Frühromantik in Jena (Schlegel, Novalis), Hochromantik in Heidelberg, Spätromantik in Berlin und Wien."],
+  themen:[
+    "<strong>Sehnsucht</strong> nach dem Unendlichen, Symbol der <strong>blauen Blume</strong> (Novalis)",
+    "Nacht, Traum, das Unbewusste, Wahnsinn und Doppelgänger",
+    "Beseelte Natur, Wanderschaft und Fernweh",
+    "Verklärung des Mittelalters, Volkspoesie und Märchen",
+    "Künstler gegen Philister; Religion und Mystik"],
+  merkmale:[
+    "<strong>Progressive Universalpoesie</strong> (F. Schlegel): Vermischung von Gattungen, Poesie und Philosophie",
+    "<strong>Kunstmärchen</strong>, Fragment, Nachtstück, Schauerliteratur",
+    "<strong>Romantische Ironie</strong>: Der Autor durchbricht die Illusion seines Werkes.",
+    "Volksliedton, Musikalität der Sprache, Synästhesie, Naturbilder als Seelenlandschaften",
+    "Offene Form, Einschübe von Gedichten in Prosa"],
+  kritik:[
+    "Kritik am <strong>Philister</strong>, dem engstirnigen, nur auf Nutzen bedachten Bürger.",
+    "Kritik an Rationalismus, Materialismus und Arbeitsethos („Aus dem Leben eines Taugenichts“).",
+    "Unbehagen an Industrialisierung und Entfremdung; die Flucht in Traum- und Gegenwelten wird von späteren Autoren selbst als Weltflucht kritisiert."],
+  autoren:[
+    ["Novalis","Hymnen an die Nacht|1800","Heinrich von Ofterdingen|1802"],
+    ["Ludwig Tieck","Der blonde Eckbert|1797"],
+    ["Friedrich Schlegel","Athenäums-Fragmente|1798"],
+    ["Clemens Brentano / Achim von Arnim","Des Knaben Wunderhorn|1805–1808"],
+    ["Jacob und Wilhelm Grimm","Kinder- und Hausmärchen|1812/15"],
+    ["E. T. A. Hoffmann","Der goldne Topf|1814","Der Sandmann|1816"],
+    ["Joseph von Eichendorff","Aus dem Leben eines Taugenichts|1826","Mondnacht|1837"],
+    ["Karoline von Günderrode","Gedichte und Phantasien|1804"]],
+  kern:["Sehnsucht nach dem Unendlichen (blaue Blume)","Kunstmärchen und romantische Ironie","Interesse an Traum, Nacht und dem Unheimlichen"],
+  ev:"Napoleonische Kriege und Ende des Heiligen Römischen Reiches" },
+
+{ id:"bied", name:"Biedermeier", kurz:"Bieder|meier", von:1815, bis:1848, grp:3,
+  zr:"ca. 1815–1848",
+  lead:"Nach den Kriegswirren und unter strenger Zensur ziehen sich viele ins Private zurück: Häuslichkeit, Ordnung und das „sanfte Gesetz“ des Unscheinbaren werden geschätzt.",
+  tags:["Idylle","Häuslichkeit","Entsagung","Maß","Heimat"],
+  kontext:[
+    "<strong>Restauration</strong> nach dem Wiener Kongress (1815): Fürstenherrschaft wird wiederhergestellt (Metternich).",
+    "<strong>Karlsbader Beschlüsse</strong> (1819): Zensur, Überwachung der Universitäten, Verfolgung von „Demagogen“.",
+    "Politische Resignation, Rückzug in Familie, Haus und Freundeskreis.",
+    "Langsamer Beginn der Industrialisierung; bürgerliche Wohnkultur."],
+  themen:[
+    "Häuslichkeit, Familie, Idylle und Heimat",
+    "Bescheidenheit, Ordnung, Pflicht und <strong>Entsagung</strong>",
+    "Natur im Kleinen und Alltäglichen",
+    "Melancholie, Weltschmerz und Vergänglichkeit",
+    "Frömmigkeit und Sittlichkeit"],
+  merkmale:[
+    "Novelle, Erzählung und Naturlyrik; Ballade",
+    "Detailgenaue, liebevolle Beschreibung; Stifters „<strong>sanftes Gesetz</strong>“ (Vorrede zu „Bunte Steine“)",
+    "Maßvolle, harmonische Sprache, Vorliebe für kleine Formen",
+    "Wiener Volkstheater (Raimund, Nestroy)",
+    "Konservative Grundhaltung, Bewahrung des Bestehenden"],
+  kritik:[
+    "Kaum offene politische Kritik; Leiden an der Zeit äußert sich als Melancholie und Weltschmerz (Lenau).",
+    "Droste-Hülshoffs „Die Judenbuche“ zeigt Armut, Holzfrevel, Judenfeindschaft und Rechtsunsicherheit in einem abgelegenen Dorf.",
+    "Nestroys Possen verspotten Vorurteile und Standesdünkel."],
+  autoren:[
+    ["Annette von Droste-Hülshoff","Der Knabe im Moor|1842","Die Judenbuche|1842"],
+    ["Eduard Mörike","Er ist’s|1829","Mozart auf der Reise nach Prag|1856"],
+    ["Adalbert Stifter","Bunte Steine|1853","Der Nachsommer|1857"],
+    ["Franz Grillparzer","Der arme Spielmann|1848"],
+    ["Nikolaus Lenau","Schilflieder|1832"],
+    ["Johann Nestroy","Der Talisman|1840"]],
+  note:"Biedermeier und Vormärz liegen zeitlich parallel: Sie sind zwei gegensätzliche Antworten auf dieselbe politische Lage – Rückzug oder Protest.",
+  kern:["Rückzug ins Private und häusliche Idylle","das „sanfte Gesetz“ des Kleinen und Alltäglichen"],
+  ev:"Restauration und Karlsbader Beschlüsse (1819)" },
+
+{ id:"vormaerz", name:"Junges Deutschland und Vormärz", kurz:"Vormärz", von:1830, bis:1848, grp:3, core:true,
+  zr:"ca. 1830–1848 (Vormärz im weiteren Sinn ab 1815)",
+  lead:"Literatur wird politisch: Autoren kämpfen mit Satire, Zeitgedicht und Flugschrift gegen Zensur, Fürstenherrschaft und soziales Elend – für Freiheit und Einheit.",
+  tags:["Freiheit","Pressefreiheit","soziale Frage","Satire","politische Lyrik"],
+  kontext:[
+    "Julirevolution in Paris (1830) als Signal; <strong>Hambacher Fest</strong> (1832) für Freiheit und Einheit.",
+    "Verbot der Schriften des „Jungen Deutschland“ durch den Bundestag (1835); viele Autoren gehen ins Exil (Heine, Büchner, Börne).",
+    "<strong>Pauperismus</strong>: Massenarmut auf dem Land und in den Städten; <strong>Weberaufstand</strong> in Schlesien (1844).",
+    "Die Epoche endet mit der <strong>Märzrevolution</strong> 1848 – daher der Name „Vormärz“."],
+  themen:[
+    "Freiheit, Demokratie, Pressefreiheit und nationale Einheit",
+    "Die <strong>soziale Frage</strong>: Hunger, Ausbeutung, Armut",
+    "Emanzipation von Frauen und Juden",
+    "Kritik an Adel, Kirche, Militär und Zensur",
+    "Gegenwart und Politik statt zeitloser Kunst („Ende der Kunstperiode“, Heine)"],
+  merkmale:[
+    "<strong>Politische Lyrik</strong> (Zeitgedicht), Flugschrift, Feuilleton, Reisebericht",
+    "<strong>Satire</strong> und Ironie, oft mit Wortwitz, um die Zensur zu unterlaufen",
+    "Agitation und Appell an die Leser; Tendenzliteratur",
+    "Büchners offene Dramen: lose gereihte Szenen, Alltagssprache, Dialekt",
+    "Journalistische, gegenwartsbezogene Prosa"],
+  kritik:[
+    "Ausbeutung der Landbevölkerung durch Fürsten und Beamte („Der Hessische Landbote“: „Friede den Hütten! Krieg den Palästen!“).",
+    "Elend der schlesischen Weber und die Gleichgültigkeit von König, Kirche und Vaterland (Heine).",
+    "Unterdrückung und Entmenschlichung der Armen durch Militär und Wissenschaft („Woyzeck“).",
+    "Kleinstaaterei, Zensur und spießbürgerliche Untertanenmentalität („Deutschland. Ein Wintermärchen“)."],
+  autoren:[
+    ["Georg Büchner","Der Hessische Landbote|1834","Dantons Tod|1835","Lenz|1835","Woyzeck|1836/37"],
+    ["Heinrich Heine","Die schlesischen Weber|1844","Deutschland. Ein Wintermärchen|1844"],
+    ["Ludwig Börne","Briefe aus Paris|1832–1834"],
+    ["Georg Herwegh","Gedichte eines Lebendigen|1841"],
+    ["Karl Gutzkow","Wally, die Zweiflerin|1835"],
+    ["Ferdinand Freiligrath","Ein Glaubensbekenntnis|1844"]],
+  note:"Georg Büchner wird oft dem Vormärz zugerechnet, gehörte aber nicht zum Kreis des „Jungen Deutschland“. Sein „Woyzeck“ blieb Fragment und wurde erst 1913 uraufgeführt.",
+  kern:["politische Zeitlyrik und Agitation gegen Zensur","Forderung nach Pressefreiheit und nationaler Einheit"],
+  ev:"Julirevolution 1830 und Weberaufstand 1844" },
+
+{ id:"real", name:"Bürgerlicher Realismus", kurz:"Realismus", von:1848, bis:1890, grp:3, core:true,
+  zr:"ca. 1848–1890 (Spätwerke bis um 1900)",
+  lead:"Nach der gescheiterten Revolution wendet sich die Literatur der bürgerlichen Wirklichkeit zu – genau beobachtet, aber poetisch verklärt und mit Humor betrachtet.",
+  tags:["poetische Verklärung","Novelle","Humor","Individuum und Gesellschaft"],
+  kontext:[
+    "Scheitern der <strong>Revolution 1848/49</strong>: Ernüchterung, Abkehr vom politischen Idealismus.",
+    "<strong>Industrialisierung</strong>, Eisenbahn, wirtschaftlicher Aufstieg des Bürgertums.",
+    "<strong>Reichsgründung</strong> 1871 unter Bismarck; Gründerzeit und Gründerkrach.",
+    "Naturwissenschaften und Positivismus; Darwins Evolutionstheorie (1859)."],
+  themen:[
+    "Bürgerlicher Alltag, Ehe, Familie und Beruf",
+    "Konflikt zwischen <strong>Individuum und Gesellschaft</strong>, persönlichem Glück und Konvention",
+    "Ehre, Pflicht und gesellschaftliche Normen",
+    "Geld, Besitz und Standesunterschiede",
+    "Heimat, Landschaft und Geschichte; Verlust alter Ordnungen"],
+  merkmale:[
+    "<strong>Poetischer Realismus</strong>: Die Wirklichkeit wird dargestellt, aber das Hässliche und Krasse ausgespart und verklärt.",
+    "<strong>Novelle</strong> mit Rahmenerzählung und Dingsymbol („Falke“); Gesellschafts- und Bildungsroman",
+    "<strong>Humor</strong> als versöhnende Distanz, Symbolik und Andeutung",
+    "Meist auktorialer Erzähler; bei Fontane kunstvolle Gespräche",
+    "Politik und soziales Elend bleiben weitgehend ausgeklammert."],
+  kritik:[
+    "Starre Ehr- und Moralbegriffe zerstören Lebensglück („Effi Briest“: Duell und Verstoßung).",
+    "Doppelmoral, Standesdünkel und Geldheirat (Fontane, Keller).",
+    "Materialismus und Fortschrittsglaube der Gründerzeit (Raabe).",
+    "Aberglaube und Neid einer Dorfgemeinschaft gegen den Einzelnen („Der Schimmelreiter“). Die Kritik bleibt meist leise und indirekt."],
+  autoren:[
+    ["Theodor Fontane","Irrungen, Wirrungen|1888","Frau Jenny Treibel|1892","Effi Briest|1895"],
+    ["Theodor Storm","Immensee|1849","Der Schimmelreiter|1888"],
+    ["Gottfried Keller","Romeo und Julia auf dem Dorfe|1856","Kleider machen Leute|1874"],
+    ["Wilhelm Raabe","Der Hungerpastor|1864","Stopfkuchen|1891"],
+    ["Conrad Ferdinand Meyer","Der römische Brunnen|1882"],
+    ["Marie von Ebner-Eschenbach","Krambambuli|1883"]],
+  kern:["poetische Verklärung der Wirklichkeit","Novelle mit Rahmenerzählung und Dingsymbol","Humor als versöhnende Distanz"],
+  ev:"Scheitern der Revolution 1848/49 und Reichsgründung 1871" },
+
+{ id:"nat", name:"Naturalismus", kurz:"Natura|lismus", von:1880, bis:1900, grp:4, core:true,
+  zr:"ca. 1880–1900",
+  lead:"Die Literatur will die Wirklichkeit so genau wie die Naturwissenschaft abbilden – auch das Elend der Großstadt, die Ausbeutung der Arbeiter und die Macht von Vererbung und Milieu.",
+  tags:["Milieu","Determinismus","Sekundenstil","soziale Frage","Dialekt"],
+  kontext:[
+    "<strong>Hochindustrialisierung</strong> und rasante Verstädterung; Massenelend in Mietskasernen.",
+    "Die soziale Frage verschärft sich: <strong>Sozialistengesetze</strong> (1878–1890), zugleich Bismarcks Sozialgesetzgebung.",
+    "Naturwissenschaftliches Weltbild: Darwin, <strong>Milieutheorie</strong> (Taine: Vererbung, Milieu, Zeitumstände).",
+    "Vorbilder: Émile Zola, Henrik Ibsen, Leo Tolstoi."],
+  themen:[
+    "Armut, Hunger, Alkoholismus, Krankheit und Prostitution",
+    "Ausbeutung der Arbeiter und Weber; Leben im Proletariat",
+    "<strong>Determinismus</strong>: Der Mensch ist durch Vererbung und Milieu bestimmt.",
+    "Zerfall von Familien; bürgerliche Doppelmoral"],
+  merkmale:[
+    "Formel von Arno Holz: „Kunst = Natur − x“ – Kunst soll sich der Natur so weit wie möglich annähern.",
+    "<strong>Sekundenstil</strong>: Geschehen und Sprechen werden nahezu zeitdeckend wiedergegeben.",
+    "<strong>Dialekt</strong>, Umgangssprache, Stottern, Satzabbrüche; ausführliche Regieanweisungen",
+    "Drama als Hauptgattung; Kollektiv statt Einzelheld",
+    "Darstellung des Hässlichen ohne Idealisierung"],
+  kritik:[
+    "Ausbeutung und Verelendung der Arbeiter („Die Weber“).",
+    "Alkoholismus und soziale Missstände, die ganze Familien zugrunde richten („Vor Sonnenaufgang“).",
+    "Bürgerliche Doppelmoral und Gleichgültigkeit der Besitzenden."],
+  autoren:[
+    ["Gerhart Hauptmann","Bahnwärter Thiel|1888","Vor Sonnenaufgang|1889","Die Weber|1892","Der Biberpelz|1893"],
+    ["Arno Holz / Johannes Schlaf","Papa Hamlet|1889","Die Familie Selicke|1890"],
+    ["Arno Holz","Die Kunst. Ihr Wesen und ihre Gesetze|1891"],
+    ["Hermann Sudermann","Die Ehre|1889"]],
+  kern:["Sekundenstil und Dialekt","Milieutheorie und Determinismus","Formel „Kunst = Natur − x“"],
+  ev:"Hochindustrialisierung und Sozialistengesetze" },
+
+{ id:"jhw", name:"Literatur der Jahrhundertwende (Fin de Siècle)", kurz:"Jahrhundert|wende", von:1890, bis:1920, grp:4,
+  zr:"ca. 1890–1920",
+  lead:"Gegen den Naturalismus wendet sich eine Literatur der Seele, der Stimmungen und der Schönheit – und zugleich der Krise: Das Ich und die Sprache verlieren ihren Halt.",
+  tags:["Sprachkrise","Ich-Dissoziation","Ästhetizismus","Dekadenz","Traum"],
+  kontext:[
+    "Wilhelminisches Kaiserreich und Habsburgermonarchie; Imperialismus und Wettrüsten.",
+    "Technischer Fortschritt (Elektrizität, Auto, Telefon) und Großstadtleben.",
+    "Neue Denkrichtungen: Nietzsche, Freuds „Traumdeutung“ (1900), Machs These vom „unrettbaren Ich“.",
+    "Zentren: Wien (Wiener Moderne), München, Berlin; Gefühl von Endzeit und Aufbruch zugleich."],
+  themen:[
+    "<strong>Sprachkrise</strong>: Zweifel, ob Sprache Wirklichkeit erfassen kann",
+    "<strong>Ich-Dissoziation</strong>, Unbewusstes, Traum, Eros und Tod",
+    "Dekadenz, Verfall und Lebensmüdigkeit",
+    "Schönheit und Kunst als Selbstzweck (<em>L’art pour l’art</em>)",
+    "Gegensatz von Künstler und Bürger; Schule und Jugend"],
+  merkmale:[
+    "<strong>Stilpluralismus</strong>: Impressionismus, Symbolismus, Neuromantik, Jugendstil, Décadence",
+    "<strong>Innerer Monolog</strong> (Schnitzler „Leutnant Gustl“)",
+    "Stimmungskunst, Sinneseindrücke, Musikalität und Symbole",
+    "<strong>Dinggedicht</strong> (Rilke), formvollendete Lyrik (George)",
+    "Einakter, Novelle und psychologisch genaue Erzählungen"],
+  kritik:[
+    "Ehrenkodex und Antisemitismus im Militär („Leutnant Gustl“).",
+    "Sexualmoral und Doppelmoral der bürgerlichen Gesellschaft (Schnitzler, Wedekind).",
+    "Unmenschlicher Drill in der Schule („Unterm Rad“, „Frühlings Erwachen“).",
+    "Untertanengeist im Kaiserreich (Heinrich Mann) und Verfall des Bürgertums („Buddenbrooks“)."],
+  autoren:[
+    ["Arthur Schnitzler","Liebelei|1895","Leutnant Gustl|1900","Reigen|1903"],
+    ["Hugo von Hofmannsthal","Ein Brief (Chandos-Brief)|1902","Jedermann|1911"],
+    ["Rainer Maria Rilke","Der Panther|1903","Neue Gedichte|1907","Die Aufzeichnungen des Malte Laurids Brigge|1910"],
+    ["Stefan George","Das Jahr der Seele|1897"],
+    ["Thomas Mann","Buddenbrooks|1901","Tonio Kröger|1903","Der Tod in Venedig|1912"],
+    ["Hermann Hesse","Unterm Rad|1906"],
+    ["Frank Wedekind","Frühlings Erwachen|1891"],
+    ["Heinrich Mann","Professor Unrat|1905","Der Untertan|1918"]],
+  kern:["Sprachkrise und Ich-Dissoziation","innerer Monolog und Stimmungskunst","Ästhetizismus (L’art pour l’art)"],
+  ev:"Wilhelminisches Kaiserreich und Freuds „Traumdeutung“" },
+
+{ id:"expr", name:"Expressionismus", kurz:"Expressio|nismus", von:1910, bis:1925, grp:4, core:true,
+  zr:"ca. 1910–1925",
+  lead:"Eine junge Generation schreit ihre Angst und ihren Protest heraus: Großstadt, Krieg und Ich-Zerfall werden in schockierenden, verdichteten Bildern ausgedrückt.",
+  tags:["Großstadt","Weltende","Ich-Zerfall","Krieg","Aufbruch"],
+  kontext:[
+    "Spätes Kaiserreich mit erstarrter Gesellschaft; Generationenkonflikt zwischen Vätern und Söhnen.",
+    "Wachsende Großstädte (Berlin), Technisierung und Massengesellschaft.",
+    "<strong>Erster Weltkrieg</strong> (1914–1918): anfängliche Begeisterung, dann Grauen; viele Autoren fallen.",
+    "Novemberrevolution 1918; Zeitschriften wie „Der Sturm“ und „Die Aktion“."],
+  themen:[
+    "<strong>Großstadt</strong> als Moloch, Vereinsamung und Anonymität",
+    "<strong>Weltende</strong>, Apokalypse, Krieg und Tod",
+    "<strong>Ich-Zerfall</strong>, Wahnsinn, Rausch und Krankheit",
+    "Ästhetik des Hässlichen (Leichen, Verfall)",
+    "Vater-Sohn-Konflikt, Aufbruch und Hoffnung auf den „neuen Menschen“"],
+  merkmale:[
+    "<strong>Reihungsstil</strong> (Simultanstil): unverbundene Bilder Zeile für Zeile",
+    "<strong>Kühne Metaphern</strong>, Chiffren, Farbsymbolik, Neologismen",
+    "Ausdruck des Inneren statt Abbild der Wirklichkeit",
+    "Ellipsen, Telegrammstil, Pathos und Ausrufe („O Mensch!“)",
+    "Strenge Formen wie das Sonett mit schockierenden Inhalten; Stationendrama"],
+  kritik:[
+    "Kritik am selbstzufriedenen <strong>Bürgertum</strong> und an starren Autoritäten (Väter, Schule, Staat).",
+    "Anklage gegen <strong>Militarismus und Krieg</strong>.",
+    "Entfremdung und Entmenschlichung durch Großstadt, Technik und Masse."],
+  autoren:[
+    ["Georg Heym","Der Gott der Stadt|1910","Der Krieg|1911"],
+    ["Jakob van Hoddis","Weltende|1911"],
+    ["Gottfried Benn","Morgue und andere Gedichte|1912"],
+    ["Ernst Stadler","Fahrt über die Kölner Rheinbrücke bei Nacht|1913"],
+    ["Georg Trakl","Grodek|1914"],
+    ["Georg Kaiser","Die Bürger von Calais|1914","Von morgens bis mitternachts|1916"],
+    ["Else Lasker-Schüler","Hebräische Balladen|1913"],
+    ["Kurt Pinthus (Hrsg.)","Menschheitsdämmerung|1919"]],
+  note:"Franz Kafka („Das Urteil“, 1912; „Die Verwandlung“, 1915) teilt Themen des Expressionismus wie den Vater-Sohn-Konflikt, schreibt aber in einer nüchternen, eigenständigen Sprache und gilt als Einzelgänger.",
+  kern:["Reihungsstil und kühne Metaphern","Großstadt, Weltende und Ich-Zerfall"],
+  ev:"Erster Weltkrieg" },
+
+{ id:"nsach", name:"Neue Sachlichkeit (Weimarer Republik)", kurz:"Neue Sach|lichkeit", von:1920, bis:1933, grp:4, core:true,
+  zr:"ca. 1920–1933",
+  lead:"Nach dem Pathos des Expressionismus beobachtet die Literatur der Weimarer Republik nüchtern, sachlich und oft ironisch den Alltag in Büro, Großstadt und Krise.",
+  tags:["Nüchternheit","Reportage","Gebrauchslyrik","Angestellte","Großstadt"],
+  kontext:[
+    "<strong>Weimarer Republik</strong> (1918/19–1933): erste deutsche Demokratie, Versailler Vertrag.",
+    "<strong>Inflation</strong> (1923), „Goldene Zwanziger“, dann <strong>Weltwirtschaftskrise</strong> (1929) und Massenarbeitslosigkeit.",
+    "Politische Radikalisierung von links und rechts; Aufstieg der NSDAP.",
+    "Neue Medien (Rundfunk, Film), Angestelltenkultur, „Neue Frau“ in der Großstadt Berlin."],
+  themen:[
+    "Alltag, Arbeitswelt, Angestellte und Arbeitslosigkeit",
+    "Großstadtleben, Konsum und Vergnügungsindustrie",
+    "Kriegserfahrung und Kriegsfolgen",
+    "Rolle der Frau, Liebe und Moral",
+    "Geld, Aufstieg und sozialer Absturz"],
+  merkmale:[
+    "<strong>Nüchterner, distanzierter Stil</strong>, Verzicht auf Pathos",
+    "<strong>Reportage</strong>, Zeitroman, Dokumentarisches",
+    "<strong>Gebrauchslyrik</strong> in Alltagssprache, oft in Zeitungen veröffentlicht",
+    "<strong>Montage</strong> (Döblin) und Filmtechniken",
+    "Brechts <strong>episches Theater</strong> mit Verfremdungseffekt; Kabarett und Satire"],
+  kritik:[
+    "Arbeitslosigkeit, soziale Not und Ausbeutung (Fallada, Keun).",
+    "Moralischer Verfall und Gleichgültigkeit der Großstadtgesellschaft („Fabian“).",
+    "Militarismus, Nationalismus und die Verklärung des Krieges („Im Westen nichts Neues“).",
+    "Kapitalismuskritik im epischen Theater („Die Dreigroschenoper“)."],
+  autoren:[
+    ["Erich Kästner","Herz auf Taille|1928","Fabian|1931"],
+    ["Erich Maria Remarque","Im Westen nichts Neues|1929"],
+    ["Alfred Döblin","Berlin Alexanderplatz|1929"],
+    ["Bertolt Brecht","Hauspostille|1927","Die Dreigroschenoper|1928"],
+    ["Ödön von Horváth","Geschichten aus dem Wiener Wald|1931"],
+    ["Irmgard Keun","Das kunstseidene Mädchen|1932"],
+    ["Hans Fallada","Kleiner Mann – was nun?|1932"],
+    ["Kurt Tucholsky","Schloß Gripsholm|1931"]],
+  kern:["Gebrauchslyrik und Reportagestil","nüchterner, distanzierter Stil ohne Pathos"],
+  ev:"Inflation und Weltwirtschaftskrise" },
+
+{ id:"exil", name:"Exilliteratur (1933–1945)", kurz:"Exil|literatur", von:1933, bis:1945, grp:5, core:true,
+  zr:"1933–1945",
+  lead:"Nach der Machtübernahme der Nationalsozialisten fliehen viele Autorinnen und Autoren ins Ausland und schreiben von dort gegen die Diktatur an – oft unter großer Not.",
+  tags:["Exil","Heimatverlust","Widerstand","Innere Emigration"],
+  kontext:[
+    "<strong>Machtübernahme der NSDAP</strong> 1933, Gleichschaltung von Presse und Kultur, Reichsschrifttumskammer.",
+    "<strong>Bücherverbrennung</strong> am 10. Mai 1933; Werke jüdischer und regimekritischer Autoren werden verboten.",
+    "Verfolgung, Ausbürgerung und Ermordung; Holocaust (Shoah); Zweiter Weltkrieg (1939–1945).",
+    "Exilorte: Prag, Paris, Amsterdam, Zürich, Moskau, später USA und Mexiko; Exilverlage wie Querido (Amsterdam)."],
+  themen:[
+    "Heimatverlust, Fremdheit und Identität",
+    "Kampf gegen den Faschismus, Aufklärung über die NS-Herrschaft",
+    "Verfolgung, Konzentrationslager, Flucht und Widerstand",
+    "Opportunismus und Mitläufertum",
+    "Sprache als einzige Heimat; Hoffnung auf ein anderes Deutschland"],
+  merkmale:[
+    "Schreiben fern der Heimat für eine kleine Leserschaft, in <strong>Exilverlagen</strong> und Exilzeitschriften",
+    "<strong>Historische Romane</strong> und <strong>Parabeln</strong> mit verschlüsseltem Gegenwartsbezug",
+    "Zeitromane, Schlüsselromane und autobiografische Berichte",
+    "Episches Theater (Brecht), politische Lyrik, Rundfunkreden",
+    "Innere Emigration (in Deutschland Gebliebene): verdeckte Schreibweise, Rückzug in Natur und Geschichte"],
+  kritik:[
+    "Diktatur, Terror und Antisemitismus des NS-Staates („Das siebte Kreuz“, „Die Geschwister Oppermann“).",
+    "Opportunismus von Künstlern, die sich dem Regime andienen („Mephisto“).",
+    "Krieg und Kriegsgewinnler („Mutter Courage und ihre Kinder“).",
+    "Verantwortung der Wissenschaft gegenüber der Macht („Leben des Galilei“)."],
+  autoren:[
+    ["Bertolt Brecht","Leben des Galilei|1939","Mutter Courage und ihre Kinder|1939","Svendborger Gedichte|1939"],
+    ["Anna Seghers","Das siebte Kreuz|1942","Transit|1944"],
+    ["Klaus Mann","Mephisto|1936"],
+    ["Lion Feuchtwanger","Die Geschwister Oppermann|1933"],
+    ["Ödön von Horváth","Jugend ohne Gott|1937"],
+    ["Stefan Zweig","Schachnovelle|1942","Die Welt von Gestern|1942"],
+    ["Thomas Mann","Lotte in Weimar|1939","Doktor Faustus|1947"],
+    ["Werner Bergengruen (Innere Emigration)","Der Großtyrann und das Gericht|1935"]],
+  note:"Neben der Exilliteratur gab es die Literatur der Inneren Emigration und die vom Regime geförderte nationalsozialistische Propagandaliteratur.",
+  kern:["Schreiben fern der Heimat in Exilverlagen","historische Romane als verschlüsselte Gegenwartskritik"],
+  ev:"Bücherverbrennung 1933 und Verfolgung durch das NS-Regime" },
+
+{ id:"nachkrieg", name:"Nachkriegsliteratur", kurz:"Nachkriegs|literatur", von:1945, bis:1965, grp:5, core:true,
+  zr:"1945 bis Mitte der 1960er-Jahre",
+  lead:"In den Trümmern sucht die Literatur einen Neuanfang mit einfacher, unbelasteter Sprache – und fragt nach Schuld, Verdrängung und Verantwortung.",
+  tags:["Kahlschlag","Trümmerliteratur","Heimkehrer","Schuld","Gruppe 47"],
+  kontext:[
+    "Kriegsende 1945: zerstörte Städte, Hunger, Kriegsheimkehrer, Flucht und Vertreibung.",
+    "Besatzungszonen, Teilung Deutschlands (1949), Kalter Krieg.",
+    "<strong>Wirtschaftswunder</strong> und Restauration der Adenauer-Zeit; Verdrängung der NS-Verbrechen.",
+    "Die <strong>Gruppe 47</strong> (1947–1967) wird zum wichtigsten Forum junger Autoren."],
+  themen:[
+    "Krieg, Heimkehr und Trümmer",
+    "Schuld, Verantwortung und Vergangenheitsbewältigung",
+    "Hunger, Verlust und Neubeginn",
+    "Kritik am Wirtschaftswunder und an der Restauration",
+    "Erinnerung an den Holocaust; die Frage, wie nach Auschwitz noch Gedichte möglich sind"],
+  merkmale:[
+    "<strong>Kahlschlag-</strong> bzw. <strong>Trümmerliteratur</strong>: einfache, nüchterne, von Propaganda gereinigte Sprache",
+    "<strong>Kurzgeschichte</strong> nach amerikanischem Vorbild: unvermittelter Anfang, offenes Ende, Alltagssituation",
+    "Bestandsaufnahme (Eichs „Inventur“), Hörspiel",
+    "Hermetische Lyrik (Celan, Bachmann)",
+    "Groteske und Parabel im Drama (Dürrenmatt, Frisch)"],
+  kritik:[
+    "Verdrängung von Schuld und Mitläufertum („Draußen vor der Tür“, „Billard um halb zehn“).",
+    "Materialismus und Selbstzufriedenheit des Wirtschaftswunders.",
+    "Käuflichkeit von Moral und Gerechtigkeit („Der Besuch der alten Dame“).",
+    "Vorurteile und Antisemitismus als gesellschaftliches Problem („Andorra“)."],
+  autoren:[
+    ["Wolfgang Borchert","Draußen vor der Tür|1947","Das Brot|1946"],
+    ["Günter Eich","Inventur|1947"],
+    ["Paul Celan","Todesfuge|1948"],
+    ["Heinrich Böll","Wanderer, kommst du nach Spa …|1950","Billard um halb zehn|1959","Ansichten eines Clowns|1963"],
+    ["Ingeborg Bachmann","Die gestundete Zeit|1953"],
+    ["Friedrich Dürrenmatt","Der Besuch der alten Dame|1956","Die Physiker|1962"],
+    ["Max Frisch","Homo faber|1957","Andorra|1961"],
+    ["Günter Grass","Die Blechtrommel|1959"]],
+  note:"Die Rede von der „Stunde Null“ ist umstritten: Viele Autoren und Strukturen aus der NS-Zeit wirkten nach 1945 weiter.",
+  kern:["Kahlschlag- und Trümmerliteratur","Kurzgeschichte nach amerikanischem Vorbild"],
+  ev:"Kriegsende 1945 und Wirtschaftswunder" },
+
+{ id:"ddr", name:"Literatur der DDR", kurz:"Literatur der DDR", von:1949, bis:1990, grp:5, core:true,
+  zr:"1949–1990",
+  lead:"Die Literatur soll beim Aufbau des Sozialismus helfen – doch zunehmend zeigen Autorinnen und Autoren auch den Widerspruch zwischen Utopie und Wirklichkeit, oft zwischen den Zeilen.",
+  tags:["Sozialistischer Realismus","Bitterfelder Weg","Zensur","Utopie"],
+  kontext:[
+    "Gründung der DDR 1949; Herrschaft der SED, Planwirtschaft, Staatssicherheit.",
+    "Volksaufstand am 17. Juni 1953; <strong>Mauerbau</strong> 1961.",
+    "Zensur durch Druckgenehmigungen; Kulturpolitik schwankt zwischen Lockerung und Verhärtung.",
+    "Ausbürgerung Wolf Biermanns (1976) und Weggang vieler Autoren; Mauerfall 1989, Wiedervereinigung 1990."],
+  themen:[
+    "Aufbau des Sozialismus, Arbeitswelt und Kollektiv",
+    "Antifaschismus und Erinnerung an die NS-Zeit",
+    "Teilung Deutschlands, Bleiben oder Gehen",
+    "Individuum und Selbstverwirklichung gegen Anpassung",
+    "Gleichberechtigung der Frau, Umwelt und Alltag"],
+  merkmale:[
+    "<strong>Sozialistischer Realismus</strong> als offizielle Doktrin: parteilich, volksverbunden, optimistisch, mit positivem Helden",
+    "<strong>Bitterfelder Weg</strong> (1959): Arbeiter sollen schreiben, Schriftsteller in die Betriebe gehen.",
+    "Aufbau-, Betriebs- und Ankunftsroman",
+    "Später subjektive Prosa, Mythen- und Klassikerbearbeitungen, Lyrik und Liedermacher",
+    "Verdeckte Kritik zwischen den Zeilen („Sklavensprache“)"],
+  kritik:[
+    "Anfangs systemkonforme Kritik an Kapitalismus und Faschismus.",
+    "Später Kritik an Bürokratie, Unfreiheit, Konformitätsdruck und Bevormundung der Jugend („Die neuen Leiden des jungen W.“, „Die wunderbaren Jahre“).",
+    "Folgen: Zensur, Publikationsverbote, Überwachung und Ausbürgerung."],
+  autoren:[
+    ["Christa Wolf","Der geteilte Himmel|1963","Nachdenken über Christa T.|1968","Kassandra|1983"],
+    ["Brigitte Reimann","Ankunft im Alltag|1961","Franziska Linkerhand|1974"],
+    ["Erwin Strittmatter","Ole Bienkopp|1963"],
+    ["Jurek Becker","Jakob der Lügner|1969"],
+    ["Ulrich Plenzdorf","Die neuen Leiden des jungen W.|1973"],
+    ["Reiner Kunze","Die wunderbaren Jahre|1976"],
+    ["Wolf Biermann","Die Drahtharfe|1965"],
+    ["Heiner Müller","Die Hamletmaschine|1977"]],
+  kern:["Sozialistischer Realismus mit positivem Helden","Bitterfelder Weg und Ankunftsliteratur","verdeckte Kritik zwischen den Zeilen"],
+  ev:"Mauerbau 1961 und SED-Herrschaft" },
+
+{ id:"brd", name:"Literatur der Bundesrepublik (1960er–1980er)", kurz:"BRD-Literatur", von:1960, bis:1990, grp:5,
+  zr:"ca. 1960–1990",
+  lead:"Die Literatur wird politisch und dokumentarisch, wendet sich in den 1970er-Jahren aber auch dem eigenen Ich zu: Aufarbeitung, Protest und Neue Subjektivität prägen drei Jahrzehnte.",
+  tags:["Dokumentartheater","1968","Neue Subjektivität","konkrete Poesie"],
+  kontext:[
+    "Frankfurter Auschwitz-Prozesse (1963–1965) rücken die NS-Verbrechen ins Bewusstsein.",
+    "<strong>Studentenbewegung</strong> 1968, Proteste gegen Vietnamkrieg und Notstandsgesetze.",
+    "Terror der RAF und „Deutscher Herbst“ (1977); Frauen-, Umwelt- und Friedensbewegung.",
+    "Arbeitsmigration („Gastarbeiter“) und Wandel zur Konsum- und Mediengesellschaft."],
+  themen:[
+    "Aufarbeitung der NS-Vergangenheit, Väter und Söhne („Väterliteratur“)",
+    "Politik, Engagement und Protest",
+    "Arbeitswelt, Ausbeutung und Medienmacht",
+    "Ich, Beziehungen und Alltag (<strong>Neue Subjektivität</strong>)",
+    "Emanzipation, Umwelt und Migration"],
+  merkmale:[
+    "<strong>Dokumentartheater</strong>: Montage authentischer Quellen (Weiss, Hochhuth)",
+    "<strong>Konkrete Poesie</strong>: Spiel mit Buchstaben, Lauten und Anordnung (Jandl, Gomringer)",
+    "Literatur der Arbeitswelt, Reportage (Wallraff), politische Lyrik",
+    "Neue Subjektivität: autobiografisches, alltagsnahes Schreiben",
+    "Sprachexperimente im Theater (Handke) und postmoderne Intertextualität"],
+  kritik:[
+    "Verdrängte NS-Vergangenheit und Pflichtdenken („Die Ermittlung“, „Deutschstunde“).",
+    "Macht und Hetze der Boulevardpresse („Die verlorene Ehre der Katharina Blum“).",
+    "Ausbeutung von Arbeitsmigranten („Ganz unten“).",
+    "Patriarchat, Konsumgesellschaft und Umweltzerstörung."],
+  autoren:[
+    ["Rolf Hochhuth","Der Stellvertreter|1963"],
+    ["Peter Weiss","Die Ermittlung|1965"],
+    ["Peter Handke","Publikumsbeschimpfung|1966","Wunschloses Unglück|1972"],
+    ["Ernst Jandl","Laut und Luise|1966"],
+    ["Siegfried Lenz","Deutschstunde|1968"],
+    ["Heinrich Böll","Die verlorene Ehre der Katharina Blum|1974"],
+    ["Verena Stefan","Häutungen|1975"],
+    ["Günter Wallraff","Ganz unten|1985"],
+    ["Patrick Süskind","Das Parfum|1985"]],
+  note:"Die Epoche wird in Lehrwerken unterschiedlich unterteilt, z. B. in „Literatur der 60er-Jahre“ (Politisierung) und „Literatur der 70er-Jahre“ (Neue Subjektivität).",
+  kern:["Dokumentartheater und Literatur der Arbeitswelt","Neue Subjektivität","konkrete Poesie"],
+  ev:"Studentenbewegung 1968" },
+
+{ id:"gegenwart", name:"Gegenwartsliteratur (seit 1990)", kurz:"Gegenwarts|literatur", von:1990, bis:2026, openR:true, grp:5, core:true,
+  zr:"seit 1990",
+  lead:"Nach der Wiedervereinigung entsteht eine vielstimmige Literatur ohne einheitlichen Stil: Wende und Erinnerung, Migration, Identität und digitale Welt sind ihre Themen.",
+  tags:["Wende","Popliteratur","Migration","Autofiktion","Erinnerung"],
+  kontext:[
+    "<strong>Mauerfall</strong> 1989 und <strong>Wiedervereinigung</strong> 1990; Umbrüche in Ostdeutschland.",
+    "Globalisierung, Internet und Digitalisierung.",
+    "Migration und Flucht (u. a. 2015), Debatten über Zugehörigkeit und Rassismus.",
+    "Terroranschläge (2001), Finanzkrise (2008), Klimakrise, Pandemie, Krieg in der Ukraine (seit 2022)."],
+  themen:[
+    "Wende und Nachwende, Ost-West-Identität",
+    "Erinnerung an NS-Zeit und DDR in Familien- und Generationenromanen",
+    "Migration, Herkunft und Interkulturalität",
+    "Identität, Geschlecht und Zugehörigkeit",
+    "Konsum, Popkultur, Medien und digitale Lebenswelt; Zukunftsangst und Klima"],
+  merkmale:[
+    "<strong>Pluralität</strong>: kein einheitlicher Epochenstil",
+    "<strong>Popliteratur</strong> der 1990er-Jahre (Markennamen, Musik, Oberflächen)",
+    "<strong>Wenderoman</strong>, Familien- und Generationenroman",
+    "<strong>Autofiktion</strong> und interkulturelle Literatur",
+    "Neue Formen: Poetry Slam, Spoken Word, Literatur in sozialen Medien"],
+  kritik:[
+    "Leistungs-, Konsum- und Mediengesellschaft.",
+    "Rassismus, Ausgrenzung und soziale Ungleichheit.",
+    "Umgang mit der Vergangenheit und mit Überwachung (Juli Zeh „Corpus Delicti“)."],
+  autoren:[
+    ["Christian Kracht","Faserland|1995"],
+    ["Bernhard Schlink","Der Vorleser|1995"],
+    ["Feridun Zaimoglu","Kanak Sprak|1995"],
+    ["Thomas Brussig","Am kürzeren Ende der Sonnenallee|1999"],
+    ["Daniel Kehlmann","Die Vermessung der Welt|2005"],
+    ["Uwe Tellkamp","Der Turm|2008"],
+    ["Juli Zeh","Corpus Delicti|2009","Unterleuten|2016"],
+    ["Wolfgang Herrndorf","Tschick|2010"],
+    ["Jenny Erpenbeck","Gehen, ging, gegangen|2015"],
+    ["Saša Stanišić","Herkunft|2019"]],
+  kern:["Pop- und Wendeliteratur","Autofiktion und interkulturelle Literatur","Familien- und Generationenromane"],
+  ev:"Wiedervereinigung und Digitalisierung" }
+];
+
+/* Historische Ereignisse im Zeitstrahl: [von, bis|null, Beschriftung] */
+const EV = [
+  [1450,null,"Buchdruck"],
+  [1517,null,"Reformation"],
+  [1618,1648,"Dreißigjähriger Krieg"],
+  [1789,null,"Französische Revolution"],
+  [1815,null,"Wiener Kongress"],
+  [1848,null,"Märzrevolution"],
+  [1871,null,"Reichsgründung"],
+  [1914,1918,"Erster Weltkrieg"],
+  [1933,1945,"NS-Diktatur"],
+  [1949,null,"BRD und DDR"],
+  [1968,null,"Studentenbewegung"],
+  [1989,null,"Mauerfall"]
+];
+
+/* Zuordnungs-Aufgaben: e = Epoche, lv = Stufe, z = Zitat (gemeinfrei), t = Beschreibung, x = Erklärung */
+const ZU = [
+ {e:"ma",lv:1,z:"Under der linden<br>an der heide,<br>dâ unser zweier bette was …",x:"Walther von der Vogelweide, „Under der linden“ (um 1200): Mittelhochdeutsch, Minnesang. Hier spricht ausnahmsweise eine Frau – Walther erweitert die hohe Minne zur erfüllten „niederen Minne“."},
+ {e:"ma",lv:2,t:"Ein unerfahrener junger Mann wird Ritter. Auf einer geheimnisvollen Burg versäumt er aus falsch verstandener Höflichkeit eine entscheidende Frage und findet erst nach langen Irrwegen zu Gott und zum Gral.",x:"Wolfram von Eschenbach, „Parzival“ (um 1205): höfischer Versroman der Artus- und Gralsdichtung."},
+ {e:"ma",lv:3,t:"Ein Sänger verehrt in kunstvollen Strophen eine verheiratete, sozial höherstehende Dame. Die Liebe bleibt unerfüllt; der Dienst an der Dame soll ihn selbst vollkommener machen.",x:"Das ist die „hohe Minne“ des Minnesangs im Hochmittelalter."},
+ {e:"hum",lv:2,t:"Über hundert Narren besteigen ein Schiff ins Land der Narren. Jedes Kapitel prangert mit einem Holzschnitt und gereimten Versen eine Torheit oder ein Laster der Zeit an.",x:"Sebastian Brant, „Das Narrenschiff“ (1494): Narrenliteratur und Ständesatire am Beginn des Buchdruckzeitalters."},
+ {e:"hum",lv:2,t:"Ein Volksbuch erzählt die Streiche eines Schalks, der Redensarten wörtlich nimmt und damit Handwerker, Bürger und Geistliche bloßstellt.",x:"„Till Eulenspiegel“ (1510/11): Volksbuch und Schwanksammlung aus der Zeit des Humanismus."},
+ {e:"hum",lv:3,t:"Ein Übersetzer verteidigt seine Bibelübertragung: Man müsse die Mutter im Haus, die Kinder auf der Gasse und den einfachen Mann auf dem Markt fragen, wie sie sprechen – nicht die Buchstaben der lateinischen Vorlage.",x:"Martin Luther, „Sendbrief vom Dolmetschen“ (1530). Die Lutherbibel prägt die neuhochdeutsche Schriftsprache."},
+ {e:"barock",lv:1,z:"Du siehst, wohin du siehst, nur Eitelkeit auf Erden.<br>Was dieser heute baut, reißt jener morgen ein …",x:"Andreas Gryphius, „Es ist alles eitel“ (1637): Sonett im Alexandriner mit Zäsur, Vanitas-Motiv und Antithesen (bauen – einreißen)."},
+ {e:"barock",lv:2,t:"Ein Roman erzählt in Ich-Form, wie ein naiver Bauernjunge in die Wirren eines langen Krieges gerät, als Soldat, Narr und Abenteurer durch die Welt zieht und am Ende als Einsiedler der Welt entsagt.",x:"Grimmelshausen, „Der abenteuerliche Simplicissimus Teutsch“ (1668): Schelmenroman vor dem Hintergrund des Dreißigjährigen Krieges."},
+ {e:"barock",lv:3,t:"Ein Text besteht aus drei Teilen: einem Motto, einem Sinnbild und einem erklärenden Gedicht. Zusammen deuten sie eine moralische oder religiöse Wahrheit.",x:"Das Emblem ist eine typische Kunstform des Barock, die Bild und Wort verbindet."},
+ {e:"aufkl",lv:1,z:"Habe Mut, dich deines eigenen Verstandes zu bedienen!",x:"Immanuel Kant, „Beantwortung der Frage: Was ist Aufklärung?“ (1784) – der Wahlspruch der Aufklärung."},
+ {e:"aufkl",lv:1,t:"Ein weiser jüdischer Kaufmann beantwortet die Frage des Sultans nach der wahren Religion mit einem Gleichnis von drei Ringen.",x:"Lessing, „Nathan der Weise“ (1779): Ringparabel und Toleranzidee der Aufklärung."},
+ {e:"aufkl",lv:2,t:"In einer kurzen Tiergeschichte schmeichelt der Fuchs dem eitlen Raben, bis dieser seine Beute fallen lässt. Am Ende steht eine Lehre für die Leser.",x:"Die Fabel mit ihrer Moral ist die typische Lehrgattung der Aufklärung (Lessing, Gellert)."},
+ {e:"aufkl",lv:3,t:"Eine Bürgerstochter wird zur tragischen Heldin: Um den Nachstellungen eines Prinzen zu entgehen, bittet sie ihren Vater, sie zu töten. Das Mitleid des Publikums soll es moralisch bessern.",x:"Lessing, „Emilia Galotti“ (1772): bürgerliches Trauerspiel mit Mitleidstheorie. Bei „Kabale und Liebe“ (Sturm und Drang) dagegen vergiftet Ferdinand Luise und sich selbst."},
+ {e:"empf",lv:2,t:"In Briefen schildert eine junge Adlige ihr tugendhaftes Leben, ihre Herzensregungen und ihre Mildtätigkeit. Die Leserinnen sollen gerührt mit ihr fühlen.",x:"Sophie von La Roche, „Geschichte des Fräuleins von Sternheim“ (1771): Briefroman der Empfindsamkeit."},
+ {e:"empf",lv:3,t:"Eine Ode feiert in freien Rhythmen ein Frühlingsgewitter als Offenbarung Gottes; der Sprecher ist überwältigt von Ehrfurcht, Rührung und Tränen.",x:"Klopstock, „Die Frühlingsfeier“ (1759): Gefühlsbetonung und religiöse Andacht der Empfindsamkeit."},
+ {e:"empf",lv:3,z:"Der Mond ist aufgegangen,<br>Die goldnen Sternlein prangen<br>Am Himmel hell und klar …",x:"Matthias Claudius, „Abendlied“ (1779): schlichte, fromme Naturbetrachtung der Empfindsamkeit. Die Romantik übernimmt später den Volksliedton."},
+ {e:"sud",lv:1,z:"Ich dich ehren? Wofür?",x:"Goethe, „Prometheus“ (1774): Hymne in freien Rhythmen. Das Genie lehnt sich gegen die Götter auf."},
+ {e:"sud",lv:1,t:"Ein junger Mann schreibt Briefe an einen Freund, schwärmt von Natur und Gefühl, verliebt sich unglücklich in eine verlobte Frau und nimmt sich schließlich das Leben.",x:"Goethe, „Die Leiden des jungen Werthers“ (1774): Briefroman des Sturm und Drang."},
+ {e:"sud",lv:2,t:"Ein Grafensohn wird durch die Intrige seines Bruders vom Vater verstoßen. Er wird Anführer einer Räuberbande und kämpft gegen die Ungerechtigkeit der Welt.",x:"Schiller, „Die Räuber“ (1781): Drama in Prosa, Auflehnung gegen Väter und Tyrannei."},
+ {e:"sud",lv:2,t:"Die Liebe zwischen einer Musikertochter und einem jungen Adligen scheitert an den Standesgrenzen und an einer Intrige am Hof eines Fürsten.",x:"Schiller, „Kabale und Liebe“ (1784): bürgerliches Trauerspiel des Sturm und Drang mit scharfer Fürstenkritik."},
+ {e:"sud",lv:3,t:"Ein Drama mit vielen kurzen Szenen und schnellen Ortswechseln zeigt, wie ein Hauslehrer unter der Willkür einer Adelsfamilie leidet. Die drei Einheiten von Ort, Zeit und Handlung sind aufgehoben.",x:"J. M. R. Lenz, „Der Hofmeister“ (1774): offene Form nach dem Vorbild Shakespeares."},
+ {e:"klassik",lv:1,z:"Edel sei der Mensch,<br>Hülfreich und gut!",x:"Goethe, „Das Göttliche“ (1783): Das Gedicht formuliert das Humanitätsideal, das zum Leitgedanken der Weimarer Klassik wird."},
+ {e:"klassik",lv:2,t:"Eine griechische Priesterin löst einen Konflikt nicht durch List oder Gewalt, sondern durch Wahrhaftigkeit und Vertrauen in die Menschlichkeit des Königs. Das Drama ist in Blankversen geschrieben.",x:"Goethe, „Iphigenie auf Tauris“ (1787): Humanitätsdrama der Klassik mit geschlossener Form."},
+ {e:"klassik",lv:2,z:"… und er ist nur da ganz Mensch, wo er spielt.",x:"Schiller, „Über die ästhetische Erziehung des Menschen“ (1795): Im Spiel der Kunst sollen Sinnlichkeit und Vernunft in Harmonie kommen."},
+ {e:"klassik",lv:3,t:"Ein Bürgersohn sucht seine Bestimmung zunächst beim Theater und reift über Irrwege zu einer harmonisch gebildeten Persönlichkeit, die ihren Platz in der Gesellschaft findet.",x:"Goethe, „Wilhelm Meisters Lehrjahre“ (1795/96): Vorbild des Bildungsromans."},
+ {e:"romantik",lv:1,z:"Es war, als hätt’ der Himmel<br>Die Erde still geküßt …",x:"Eichendorff, „Mondnacht“ (1837): Nacht, Sehnsucht und Verschmelzung von Himmel und Erde – romantische Naturlyrik im Volksliedton."},
+ {e:"romantik",lv:1,t:"Ein Müllerssohn verlässt fröhlich das Elternhaus, wandert mit seiner Geige ins Ungewisse, schwärmt für eine unerreichbar scheinende Dame und meidet jede geregelte Arbeit.",x:"Eichendorff, „Aus dem Leben eines Taugenichts“ (1826): Wanderschaft, Sehnsucht und Kritik am Philister."},
+ {e:"romantik",lv:2,t:"Ein Student glaubt, in einem Wetterglashändler den unheimlichen Mann wiederzuerkennen, der seinen Vater getötet hat. Er verliebt sich in eine Automate und verfällt dem Wahnsinn.",x:"E. T. A. Hoffmann, „Der Sandmann“ (1816): Nachtstück der Schwarzen Romantik über Wahn und Wirklichkeit."},
+ {e:"romantik",lv:2,t:"Ein junger Dichter träumt von einer blauen Blume und bricht zu einer Reise auf, die ihn zu seiner Bestimmung als Poet führen soll.",x:"Novalis, „Heinrich von Ofterdingen“ (1802): Die blaue Blume wird zum Symbol der Romantik."},
+ {e:"romantik",lv:3,t:"Zwei gelehrte Brüder sammeln mündlich überlieferte Märchen, um die Volkspoesie als Ausdruck einer gemeinsamen Kultur zu bewahren.",x:"Brüder Grimm, „Kinder- und Hausmärchen“ (1812/15): romantisches Interesse an Volkspoesie und Vergangenheit."},
+ {e:"bied",lv:2,t:"Ein Erzähler erklärt, das Wehen der Luft und das Wachsen des Getreides seien größer als Gewitter und Vulkane. Wahre Größe zeige sich im Unscheinbaren und Gesetzmäßigen.",x:"Adalbert Stifter, Vorrede zu „Bunte Steine“ (1853): das „sanfte Gesetz“ des Biedermeier."},
+ {e:"bied",lv:2,t:"In einem abgelegenen Dorf voller Armut und Holzdiebstahl wird ein Jude ermordet. Der Verdächtige flieht und kehrt Jahrzehnte später gebrochen zurück.",x:"Annette von Droste-Hülshoff, „Die Judenbuche“ (1842): Kriminalnovelle des Biedermeier."},
+ {e:"bied",lv:3,t:"Ein alter, armer Geiger spielt mit Hingabe, aber unbeholfen. Er hat auf jeden Erfolg verzichtet und lebt bescheiden, treu und in Entsagung.",x:"Franz Grillparzer, „Der arme Spielmann“ (1848): Entsagung und Bescheidenheit als Biedermeier-Werte."},
+ {e:"bied",lv:3,z:"Frühling läßt sein blaues Band<br>Wieder flattern durch die Lüfte …",x:"Eduard Mörike, „Er ist’s“ (1829): Naturlyrik des Biedermeier, heiter und auf das Kleine gerichtet."},
+ {e:"vormaerz",lv:1,z:"Friede den Hütten! Krieg den Palästen!",x:"Büchner und Weidig, „Der Hessische Landbote“ (1834): Flugschrift, die die Bauern zum Aufstand gegen die Fürsten aufruft."},
+ {e:"vormaerz",lv:1,z:"Im düstern Auge keine Träne,<br>Sie sitzen am Webstuhl und fletschen die Zähne …",x:"Heinrich Heine, „Die schlesischen Weber“ (1844): politisches Zeitgedicht zum Weberaufstand."},
+ {e:"vormaerz",lv:2,t:"Ein Dichter beschreibt in Versen seine Reise aus dem Pariser Exil nach Deutschland und verspottet Zensur, Kleinstaaterei, Militär und Preußen.",x:"Heine, „Deutschland. Ein Wintermärchen“ (1844): politische Satire des Vormärz."},
+ {e:"vormaerz",lv:3,t:"Ein armer Soldat wird von Hauptmann und Doktor ausgenutzt und gedemütigt, hört Stimmen und ersticht schließlich seine Geliebte. Das Drama besteht aus lose gereihten, offenen Szenen.",x:"Georg Büchner, „Woyzeck“ (1836/37): soziale Anklage und offene Dramenform – Büchner wird dem Vormärz zugerechnet."},
+ {e:"real",lv:1,t:"Eine junge Frau wird mit einem viel älteren Beamten verheiratet. Jahre später findet er alte Briefe ihres Liebhabers, fordert diesen zum Duell und verstößt seine Frau – aus Rücksicht auf gesellschaftliche Ehrbegriffe.",x:"Theodor Fontane, „Effi Briest“ (1895): Gesellschaftsroman des Realismus mit indirekter Kritik an starren Normen."},
+ {e:"real",lv:2,t:"Eine Rahmenerzählung berichtet von einem Deichgrafen, der mit Verstand und neuen Methoden gegen die Natur und den Aberglauben der Dorfbewohner kämpft und in einer Sturmflut untergeht.",x:"Theodor Storm, „Der Schimmelreiter“ (1888): Novelle mit Rahmenerzählung."},
+ {e:"real",lv:2,t:"Ein armer Schneider wird wegen seines feinen Mantels für einen Grafen gehalten. Die Novelle löst den Konflikt mit Humor und einem versöhnlichen Ende.",x:"Gottfried Keller, „Kleider machen Leute“ (1874): Humor als versöhnende Distanz."},
+ {e:"real",lv:3,t:"Ein Autor fordert, die Kunst solle die Wirklichkeit nicht fotografisch abbilden. Sie solle das Wahre und Bedeutende herausarbeiten und das Hässliche durch Poesie und Humor verklären.",x:"Das ist das Programm des poetischen (bürgerlichen) Realismus."},
+ {e:"nat",lv:1,z:"Die Kunst hat die Tendenz, wieder die Natur zu sein.",x:"Arno Holz, „Die Kunst. Ihr Wesen und ihre Gesetze“ (1891), daraus die Formel „Kunst = Natur − x“."},
+ {e:"nat",lv:1,t:"Ein Drama zeigt, wie hungernde Weber unter der Ausbeutung eines Fabrikanten leiden und sich schließlich erheben. Die Figuren sprechen Dialekt, einen einzelnen Helden gibt es nicht.",x:"Gerhart Hauptmann, „Die Weber“ (1892): Kollektivdrama des Naturalismus."},
+ {e:"nat",lv:2,t:"Ein Bahnwärter lebt nach dem Tod seiner ersten Frau mit einer herrischen zweiten Frau. Als sein Sohn von einem Zug erfasst wird, bricht er zusammen und wird zum Mörder.",x:"Gerhart Hauptmann, „Bahnwärter Thiel“ (1888): novellistische Studie über Triebe und Milieu."},
+ {e:"nat",lv:3,t:"Ein Text gibt ein Gespräch fast Sekunde für Sekunde wieder – mit Pausen, Räuspern, Stottern und abgebrochenen Sätzen in Alltagssprache.",x:"Der Sekundenstil (Holz/Schlaf, „Papa Hamlet“, 1889) ist ein Kennzeichen des Naturalismus."},
+ {e:"jhw",lv:1,z:"Sein Blick ist vom Vorübergehn der Stäbe<br>so müd geworden, daß er nichts mehr hält.",x:"Rilke, „Der Panther“ (1903): Dinggedicht, symbolistische Lyrik der Jahrhundertwende."},
+ {e:"jhw",lv:2,t:"Ein junger Lord erklärt in einem fiktiven Brief, warum er nicht mehr schreiben kann: Die abstrakten Worte zerfallen ihm im Mund wie modrige Pilze.",x:"Hofmannsthal, „Ein Brief“ (Chandos-Brief, 1902): Dokument der Sprachkrise um 1900."},
+ {e:"jhw",lv:2,t:"Eine Novelle besteht ausschließlich aus den Gedanken eines jungen Offiziers, der nach einer Beleidigung glaubt, sich nach dem Ehrenkodex erschießen zu müssen.",x:"Arthur Schnitzler, „Leutnant Gustl“ (1900): erster durchgehender innerer Monolog der deutschen Literatur."},
+ {e:"jhw",lv:3,t:"Ein Roman verfolgt über vier Generationen den Niedergang einer Lübecker Kaufmannsfamilie: Mit wachsender Sensibilität und künstlerischer Neigung schwindet die Lebenstüchtigkeit.",x:"Thomas Mann, „Buddenbrooks“ (1901): Verfall und Dekadenz als Thema der Jahrhundertwende."},
+ {e:"jhw",lv:3,t:"Ein begabter Junge wird vom Ehrgeiz seines Vaters und seiner Lehrer durch das Schulsystem getrieben und zerbricht daran.",x:"Hermann Hesse, „Unterm Rad“ (1906): Schulkritik der Jahrhundertwende."},
+ {e:"expr",lv:1,z:"Dem Bürger fliegt vom spitzen Kopf der Hut,<br>In allen Lüften hallt es wie Geschrei.",x:"Jakob van Hoddis, „Weltende“ (1911): Reihungsstil, Weltende-Motiv und Spott über den Bürger."},
+ {e:"expr",lv:1,z:"Auf einem Häuserblocke sitzt er breit.",x:"Georg Heym, „Der Gott der Stadt“ (1910): Großstadt als bedrohlicher Götze – typisch expressionistisch."},
+ {e:"expr",lv:2,t:"Gedichte beschreiben in kalter, medizinischer Sprache Leichen im Sektionssaal, etwa einen ertrunkenen Bierfahrer mit einer Aster zwischen den Zähnen.",x:"Gottfried Benn, „Morgue“ (1912): Ästhetik des Hässlichen im Expressionismus."},
+ {e:"expr",lv:3,t:"Ein Drama in Stationen zeigt, wie ein Kassierer aus seinem eintönigen Leben ausbricht, Geld unterschlägt und auf der Suche nach dem Sinn durch die Stadt hetzt.",x:"Georg Kaiser, „Von morgens bis mitternachts“ (1916): expressionistisches Stationendrama."},
+ {e:"expr",lv:3,t:"Ein Gedicht verbindet dunkle Farben wie Blau, Gold und Rot mit Bildern sterbender Krieger und einer verstummenden Landschaft. Die Bilder sind rätselhafte Chiffren.",x:"Georg Trakl, „Grodek“ (1914): Farbsymbolik und Chiffren angesichts des Krieges."},
+ {e:"nsach",lv:1,t:"Eine junge Frau aus einfachen Verhältnissen will in Berlin berühmt und bewundert werden. In einem Notizbuch schreibt sie ihre Erlebnisse wie in einem Film auf; nüchtern und ironisch erzählt der Roman von Arbeitslosigkeit und Abhängigkeit.",x:"Irmgard Keun, „Das kunstseidene Mädchen“ (1932): Roman der Neuen Sachlichkeit über die „Neue Frau“."},
+ {e:"nsach",lv:2,t:"Ein promovierter Germanist arbeitet als Werbetexter, verliert seine Stelle und treibt durch das Berlin der Wirtschaftskrise. Der Roman beobachtet den moralischen Verfall der Großstadt distanziert und satirisch.",x:"Erich Kästner, „Fabian“ (1931): Zeitroman der Weimarer Republik."},
+ {e:"nsach",lv:2,t:"Ein Roman über einen entlassenen Häftling setzt Zeitungsmeldungen, Werbesprüche, Liedzeilen und Straßenbahnfahrpläne wie in einem Film zu einem Großstadtpanorama zusammen.",x:"Alfred Döblin, „Berlin Alexanderplatz“ (1929): Montagetechnik der Neuen Sachlichkeit."},
+ {e:"nsach",lv:3,t:"Gedichte sollen nützlich sein wie ein Gebrauchsgegenstand: Sie sprechen in Alltagssprache über Büroarbeit, Großstadtliebe und Arbeitslosigkeit und erscheinen in Zeitungen.",x:"Gebrauchslyrik (Kästner, Tucholsky, Brecht) ist typisch für die Neue Sachlichkeit."},
+ {e:"exil",lv:1,t:"Sieben Häftlinge fliehen aus einem Konzentrationslager. Der Kommandant lässt sieben Kreuze für ihre Hinrichtung vorbereiten, doch einem gelingt mit Hilfe vieler Menschen die Flucht.",x:"Anna Seghers, „Das siebte Kreuz“ (1942), im mexikanischen Exil veröffentlicht."},
+ {e:"exil",lv:2,t:"Auf einem Schiff nach Südamerika erzählt ein Mann, wie er in Gestapo-Einzelhaft nur durch ein gestohlenes Schachbuch überlebte und dabei beinahe den Verstand verlor.",x:"Stefan Zweig, „Schachnovelle“ (1942), im brasilianischen Exil geschrieben."},
+ {e:"exil",lv:2,t:"Ein Schauspieler macht im NS-Staat Karriere, indem er sich den Machthabern anpasst. Der Schlüsselroman über Opportunismus erscheint 1936 in Amsterdam.",x:"Klaus Mann, „Mephisto“ (1936): Exilroman."},
+ {e:"exil",lv:3,t:"Ein Theaterstück zeigt einen Naturforscher, der seine Erkenntnisse unter dem Druck der Inquisition widerruft. Der Autor schreibt es im dänischen Exil als Parabel auf die Verantwortung der Wissenschaft.",x:"Bertolt Brecht, „Leben des Galilei“ (1938/39): historisches Parabelstück des Exils."},
+ {e:"nachkrieg",lv:1,t:"Ein Kriegsheimkehrer findet in seiner zerstörten Heimatstadt keinen Platz mehr. Seine Frau hat einen anderen, und niemand will die Verantwortung für das Geschehene übernehmen.",x:"Wolfgang Borchert, „Draußen vor der Tür“ (1947): Heimkehrerdrama der Trümmerliteratur."},
+ {e:"nachkrieg",lv:1,t:"Ein Gedicht zählt in kurzen, schmucklosen Versen die wenigen Dinge auf, die einem Kriegsgefangenen geblieben sind: Mütze, Mantel, Konservenbüchse.",x:"Günter Eich, „Inventur“ (1947): Bestandsaufnahme der Kahlschlagliteratur."},
+ {e:"nachkrieg",lv:2,t:"Ein kurzer Prosatext beginnt unvermittelt, schildert in einfacher Sprache eine einzige Situation aus dem Alltag in einer zerbombten Stadt und endet offen.",x:"Die Kurzgeschichte nach amerikanischem Vorbild ist die wichtigste Prosaform der Nachkriegsliteratur (Borchert, Böll)."},
+ {e:"nachkrieg",lv:3,t:"Ein Gedicht ohne Satzzeichen wiederholt und variiert wie eine musikalische Fuge das Bild der „schwarzen Milch“ und erinnert an die Ermordung der Juden in den Vernichtungslagern.",x:"Paul Celan, „Todesfuge“ (1948): hermetische Lyrik nach dem Holocaust."},
+ {e:"nachkrieg",lv:3,t:"Eine reiche alte Dame kehrt in ihre verarmte Heimatstadt zurück und bietet eine Milliarde für den Tod ihres früheren Geliebten. Nach und nach lassen sich die Bürger kaufen.",x:"Friedrich Dürrenmatt, „Der Besuch der alten Dame“ (1956): tragische Komödie über die Käuflichkeit der Moral im Wirtschaftswunder."},
+ {e:"ddr",lv:1,t:"Ein junger Lehrling bricht aus, lebt in einer Gartenlaube in Ost-Berlin, findet zufällig Goethes „Werther“ und kommentiert sein Leben in Jugendsprache.",x:"Ulrich Plenzdorf, „Die neuen Leiden des jungen W.“ (1973): Kritik an Anpassungsdruck in der DDR."},
+ {e:"ddr",lv:2,t:"Eine junge Frau muss sich entscheiden, ob sie ihrem Freund in den Westen folgt oder in ihrem Land bleibt. Der Roman spielt kurz vor dem Bau der Mauer.",x:"Christa Wolf, „Der geteilte Himmel“ (1963): Teilung Deutschlands als Thema der DDR-Literatur."},
+ {e:"ddr",lv:2,t:"Ein kulturpolitisches Programm fordert: Arbeiter sollen selbst zur Feder greifen, Schriftsteller sollen in die Betriebe gehen und die sozialistische Arbeitswelt darstellen.",x:"Der Bitterfelder Weg (1959) war ein Programm der DDR-Kulturpolitik."},
+ {e:"ddr",lv:3,t:"Kurze Prosatexte zeigen, wie Jugendliche in der Schule wegen ihrer Kleidung, ihrer Musik oder ihrer Lektüre vom Staat gegängelt werden. Das Buch kann nur im Westen erscheinen.",x:"Reiner Kunze, „Die wunderbaren Jahre“ (1976): verbotene Kritik an der DDR."},
+ {e:"brd",lv:2,t:"Ein Theaterstück montiert Aussagen von Zeugen und Angeklagten aus einem Prozess um ein Vernichtungslager zu einem Oratorium ohne erfundene Handlung.",x:"Peter Weiss, „Die Ermittlung“ (1965): Dokumentartheater zum Frankfurter Auschwitz-Prozess."},
+ {e:"brd",lv:2,t:"Eine Haushälterin wird von einer Boulevardzeitung als Komplizin eines gesuchten Gewalttäters verleumdet, bis sie den Reporter erschießt.",x:"Heinrich Böll, „Die verlorene Ehre der Katharina Blum“ (1974): Kritik an der Macht der Presse."},
+ {e:"brd",lv:2,t:"Ein junger Mann soll in einer Jugendstrafanstalt einen Aufsatz über „Die Freuden der Pflicht“ schreiben. Er erzählt, wie sein Vater als Dorfpolizist in der NS-Zeit das Malverbot gegen einen Maler überwachte.",x:"Siegfried Lenz, „Deutschstunde“ (1968): Auseinandersetzung mit Pflichtdenken und NS-Vergangenheit."},
+ {e:"brd",lv:3,t:"Gedichte spielen mit der Anordnung von Buchstaben auf der Fläche und mit dem Klang einzelner Laute; die Bedeutung entsteht aus dem Sprachmaterial selbst.",x:"Konkrete Poesie (Ernst Jandl, Eugen Gomringer), besonders in den 1960er-Jahren."},
+ {e:"brd",lv:3,t:"Nach Jahren politischen Engagements beschreibt eine Ich-Erzählerin unmittelbar und autobiografisch ihre Gefühle, ihren Körper und ihre Beziehungen.",x:"Neue Subjektivität der 1970er-Jahre, z. B. Verena Stefan, „Häutungen“ (1975)."},
+ {e:"gegenwart",lv:1,t:"Zwei vierzehnjährige Außenseiter fahren in den Sommerferien mit einem gestohlenen Lada ziellos durch Ostdeutschland.",x:"Wolfgang Herrndorf, „Tschick“ (2010): Roadnovel der Gegenwartsliteratur."},
+ {e:"gegenwart",lv:1,t:"Jugendliche wachsen in den 1970er-Jahren in einer Straße direkt an der Berliner Mauer auf. Der 1999 erschienene Roman erzählt die DDR-Vergangenheit komisch und nostalgisch.",x:"Thomas Brussig, „Am kürzeren Ende der Sonnenallee“ (1999): Wendeliteratur – ein Rückblick auf die DDR nach 1990."},
+ {e:"gegenwart",lv:2,t:"Ein reicher junger Mann reist von Sylt bis an den Bodensee, zählt Markenkleidung auf und bleibt innerlich leer.",x:"Christian Kracht, „Faserland“ (1995): Popliteratur der 1990er-Jahre."},
+ {e:"gegenwart",lv:2,t:"Ein Autor erzählt autofiktional von seiner Kindheit in Bosnien, der Flucht nach Deutschland und der Frage, was Herkunft eigentlich bedeutet.",x:"Saša Stanišić, „Herkunft“ (2019): Autofiktion und interkulturelle Literatur."},
+ {e:"gegenwart",lv:3,t:"In einem Gesundheitsstaat der Zukunft muss jeder seine Körperdaten kontrollieren lassen. Eine Biologin gerät nach dem Tod ihres Bruders in Konflikt mit dem System.",x:"Juli Zeh, „Corpus Delicti“ (2009): Dystopie über Überwachung und Gesundheitswahn."}
+];
+
+/* Wissensfragen: e = Epoche, lv = Stufe, q = Frage, a = richtige Antwort, f = falsche Antworten, x = Erklärung */
+const WI = [
+ {e:"ma",lv:1,q:"Was versteht man unter Minnesang?",a:"Liebeslyrik des Mittelalters, die eine höfische Dame verehrt",f:["Kirchenlieder der Reformation","Heldenlieder über germanische Könige","Spottlieder der Bauern auf den Adel"],x:"Der Minnesang ist höfische Liebeslyrik des Hochmittelalters, meist mit Musik vorgetragen."},
+ {e:"hum",lv:2,q:"Was bedeutet der humanistische Leitspruch „ad fontes“?",a:"Zurück zu den Quellen – zu den antiken und biblischen Originaltexten",f:["Vorwärts in die Zukunft","Alles für den Glauben","Kunst um der Kunst willen"],x:"Die Humanisten wollten die antiken Texte und die Bibel in ihren Originalsprachen lesen."},
+ {e:"barock",lv:1,q:"Was bedeutet das barocke Motiv „Vanitas“?",a:"Nichtigkeit und Vergänglichkeit alles Irdischen",f:["Lebensfreude und Genuss","Vertrauen in die menschliche Vernunft","Sehnsucht nach der Ferne"],x:"Vanitas (lat. „leerer Schein“) ist das zentrale Motiv des Barock."},
+ {e:"barock",lv:2,q:"Welcher Vers ist typisch für das barocke Sonett?",a:"Alexandriner: sechshebiger Jambus mit Zäsur in der Mitte",f:["Blankvers: reimloser fünfhebiger Jambus","Freie Rhythmen ohne festes Metrum","Knittelvers: vierhebiger Paarreim"],x:"Der Alexandriner mit Mittelzäsur unterstützt den antithetischen Aufbau barocker Gedichte."},
+ {e:"aufkl",lv:1,q:"Wie definiert Kant 1784 die Aufklärung?",a:"Als Ausgang des Menschen aus seiner selbstverschuldeten Unmündigkeit",f:["Als Rückkehr zur Natur","Als Herrschaft der Gefühle über den Verstand","Als Wiederentdeckung der Antike"],x:"Kant, „Beantwortung der Frage: Was ist Aufklärung?“ (1784)."},
+ {e:"aufkl",lv:2,q:"Was war die Ständeklausel, die das bürgerliche Trauerspiel aufhob?",a:"Die Regel, dass nur Adlige Helden einer Tragödie sein dürfen",f:["Das Verbot, Bürger auf der Bühne zu zeigen","Die Pflicht, Dramen in Versen zu schreiben","Die Regel, dass jedes Drama glücklich enden muss"],x:"Nach der Ständeklausel war die Tragödie hohen Personen vorbehalten; Bürger gehörten in die Komödie."},
+ {e:"sud",lv:1,q:"Worauf geht der Epochenname „Sturm und Drang“ zurück?",a:"Auf den Titel eines Dramas von Friedrich Maximilian Klinger (1776)",f:["Auf eine Schlacht im Siebenjährigen Krieg","Auf ein Gedicht von Goethe","Auf eine Zeitschrift der Aufklärer"],x:"Klingers Schauspiel hieß ursprünglich „Wirrwarr“ und wurde in „Sturm und Drang“ umbenannt."},
+ {e:"sud",lv:2,q:"Was meint der Begriff „Originalgenie“?",a:"Den schöpferischen Menschen, der aus sich selbst heraus und nicht nach Regeln dichtet",f:["Einen Dichter, der antike Vorbilder genau nachahmt","Einen gelehrten Kritiker der Regelpoetik","Einen Dichter, der nur Volkslieder sammelt"],x:"Das Genie gilt im Sturm und Drang als „zweiter Schöpfer“ – Shakespeare ist das große Vorbild."},
+ {e:"klassik",lv:1,q:"Welcher Zeitraum gilt als Weimarer Klassik im engeren Sinn?",a:"1786 bis 1805 – von Goethes Italienreise bis zu Schillers Tod",f:["1749 bis 1832 – Goethes Lebenszeit","1770 bis 1785","1815 bis 1848"],x:"Im weiteren Sinn wird die Klassik bis zu Goethes Tod 1832 gerechnet."},
+ {e:"klassik",lv:2,q:"Mit welcher Formel beschrieb Winckelmann das Kunstideal der Antike, das die Klassik prägte?",a:"„Edle Einfalt und stille Größe“",f:["„Kunst = Natur − x“","„Ende der Kunstperiode“","„Friede den Hütten!“"],x:"Winckelmanns Formel (1755) steht für Maß, Ruhe und Harmonie."},
+ {e:"klassik",lv:3,q:"Was versteht man unter einem Bildungsroman?",a:"Einen Roman, der die Entwicklung eines jungen Menschen zu einer gereiften Persönlichkeit erzählt",f:["Einen Roman über Schule und Lehrer","Einen Roman, der aus Briefen besteht","Einen Roman, der nur aus Dialogen besteht"],x:"Vorbild ist Goethes „Wilhelm Meisters Lehrjahre“ (1795/96)."},
+ {e:"klassik",lv:2,q:"Was ist ein Blankvers?",a:"Ein reimloser fünfhebiger Jambus",f:["Ein gereimter sechshebiger Jambus mit Zäsur","Ein Vers ohne festes Metrum","Ein vierhebiger Vers mit Paarreim"],x:"Der Blankvers ist der Vers des klassischen Dramas („Iphigenie“, „Nathan“, „Wallenstein“)."},
+ {e:"romantik",lv:1,q:"Wofür steht die „blaue Blume“?",a:"Für die Sehnsucht nach dem Unendlichen und für die romantische Poesie",f:["Für die Treue in der Ehe","Für die Liebe zum Vaterland","Für Vergänglichkeit und Tod"],x:"Das Symbol stammt aus Novalis’ Roman „Heinrich von Ofterdingen“ (1802)."},
+ {e:"romantik",lv:3,q:"Was meint Friedrich Schlegel mit „progressiver Universalpoesie“?",a:"Eine Dichtung, die alle Gattungen, Poesie und Philosophie vereint und sich unendlich weiterentwickelt",f:["Eine Dichtung, die streng nach Regeln geordnet ist","Politische Dichtung für den Fortschritt","Dichtung, die nur in Prosa geschrieben ist"],x:"Athenäums-Fragment 116 (1798): Romantische Poesie ist nie abgeschlossen."},
+ {e:"romantik",lv:2,q:"Wen verspotten die Romantiker als „Philister“?",a:"Den engstirnigen Bürger, der nur an Nutzen und Ordnung denkt",f:["Den Adligen am Fürstenhof","Den Künstler, der von seiner Kunst nicht leben kann","Den Revolutionär"],x:"Der Philister ist die Gegenfigur zum romantischen Künstler und Träumer."},
+ {e:"bied",lv:2,q:"Was legten die Karlsbader Beschlüsse (1819) fest?",a:"Zensur der Presse und Überwachung der Universitäten",f:["Die Gründung des Deutschen Reiches","Die Einführung der Pressefreiheit","Die Abschaffung der Leibeigenschaft"],x:"Die Beschlüsse prägten die Restauration – Biedermeier und Vormärz reagieren darauf unterschiedlich."},
+ {e:"vormaerz",lv:1,q:"Warum heißt die Epoche vor 1848 „Vormärz“?",a:"Weil sie der Märzrevolution von 1848 vorausgeht",f:["Weil die Werke meist im Frühling erschienen","Weil ein Autor sie so benannte","Weil sie im März 1815 begann"],x:"Die Märzrevolution 1848 ist der Zielpunkt der politischen Literatur dieser Zeit."},
+ {e:"vormaerz",lv:3,q:"Was meinte Heine mit dem „Ende der Kunstperiode“?",a:"Die Zeit einer Kunst, die sich von der Politik fernhält, ist vorbei",f:["Die Kunst ist am Ende und wird nicht mehr gebraucht","Die Romantik beginnt","Kunst soll nur noch in Museen stattfinden"],x:"Heine sah mit Goethes Tod (1832) die Epoche der autonomen Kunst enden; Literatur sollte in die Gegenwart eingreifen."},
+ {e:"real",lv:1,q:"Was bedeutet „poetischer Realismus“?",a:"Die Wirklichkeit wird dargestellt, aber poetisch verklärt und ohne das Hässliche",f:["Die Wirklichkeit wird exakt wie ein Foto abgebildet","Nur Träume und Fantasien werden dargestellt","Nur politische Ereignisse werden erzählt"],x:"Der Realismus spart soziales Elend weitgehend aus; der Naturalismus wird genau das zeigen."},
+ {e:"real",lv:2,q:"Was ist ein Dingsymbol („Falke“) in der Novelle?",a:"Ein Gegenstand, der leitmotivisch wiederkehrt und eine tiefere Bedeutung trägt",f:["Ein Tier, das in jeder Novelle vorkommt","Eine Figur, die das Geschehen kommentiert","Der Titel der Novelle"],x:"Der Begriff geht auf Paul Heyses „Falkentheorie“ zurück."},
+ {e:"nat",lv:1,q:"Was bezeichnet der „Sekundenstil“?",a:"Die nahezu zeitdeckende Wiedergabe von Geschehen und Sprechen",f:["Besonders kurze Gedichte","Die Reihung unverbundener Bilder","Ein schnelles Erzähltempo mit vielen Zeitsprüngen"],x:"Der Sekundenstil geht auf Arno Holz und Johannes Schlaf zurück („Papa Hamlet“, 1889)."},
+ {e:"nat",lv:2,q:"Welche Theorie prägt die Figuren des Naturalismus?",a:"Die Milieutheorie: Der Mensch ist durch Vererbung, Umgebung und Zeit bestimmt",f:["Die Genietheorie des Sturm und Drang","Die Mitleidstheorie Lessings","Die Lehre von der ästhetischen Erziehung"],x:"Hippolyte Taine nannte als bestimmende Faktoren Rasse (Vererbung), Milieu und Moment."},
+ {e:"nat",lv:3,q:"Was bedeutet die Formel „Kunst = Natur − x“ von Arno Holz?",a:"Kunst nähert sich der Natur so weit an, wie es ihre Mittel und der Künstler erlauben",f:["Kunst soll die Natur verschönern","Kunst hat mit der Natur nichts zu tun","Kunst ist wertvoller als die Natur"],x:"Das „x“ steht für die Grenzen der Darstellungsmittel und der Fähigkeiten des Künstlers."},
+ {e:"jhw",lv:2,q:"Was beschreibt der Begriff „Sprachkrise“ um 1900?",a:"Den Zweifel, ob Sprache Wirklichkeit und Ich angemessen erfassen kann",f:["Den Rückgang der Lesefähigkeit","Den Streit um eine neue Rechtschreibung","Den Verlust von Dialekten"],x:"Wichtigstes Dokument ist Hofmannsthals Chandos-Brief (1902)."},
+ {e:"jhw",lv:2,q:"Was ist ein Dinggedicht?",a:"Ein Gedicht, das einen Gegenstand oder ein Tier so genau erfasst, dass dessen Wesen sichtbar wird",f:["Ein Gedicht über Alltagsgegenstände in Werbesprache","Ein Gedicht, das aus Buchstaben ein Bild formt","Ein Gedicht über den Besitz"],x:"Musterbeispiel: Rilke, „Der Panther“ (1903)."},
+ {e:"jhw",lv:3,q:"Was versteht man unter einem inneren Monolog?",a:"Die unmittelbare Wiedergabe von Gedanken einer Figur in der Ich-Form und im Präsens",f:["Ein Selbstgespräch auf der Bühne, das das Publikum hört","Einen Brief an sich selbst","Den Bericht eines allwissenden Erzählers"],x:"Schnitzlers „Leutnant Gustl“ (1900) ist der erste durchgehende innere Monolog in deutscher Sprache."},
+ {e:"expr",lv:1,q:"Was kennzeichnet den Reihungsstil?",a:"Bilder und Eindrücke werden Zeile für Zeile ohne logische Verknüpfung aneinandergereiht",f:["Sätze werden kunstvoll verschachtelt","Der Text folgt streng einer zeitlichen Abfolge","Jede Strophe beginnt mit demselben Wort"],x:"Musterbeispiel: Jakob van Hoddis, „Weltende“ (1911)."},
+ {e:"expr",lv:2,q:"Wie heißt die bekannte Anthologie expressionistischer Lyrik von 1919?",a:"„Menschheitsdämmerung“",f:["„Des Knaben Wunderhorn“","„Buch der Lieder“","„Hauspostille“"],x:"Herausgegeben von Kurt Pinthus; der Titel meint Untergang und Aufbruch zugleich."},
+ {e:"nsach",lv:2,q:"Was ist das Ziel von Brechts Verfremdungseffekt?",a:"Die Zuschauer sollen Distanz wahren und kritisch über das Gezeigte nachdenken",f:["Die Zuschauer sollen sich ganz in die Figuren einfühlen","Das Stück soll möglichst realistisch wirken","Die Zuschauer sollen erschreckt werden"],x:"Episches Theater: Erkennen statt Einfühlen."},
+ {e:"nsach",lv:3,q:"Was versteht man unter Gebrauchslyrik?",a:"Gedichte in Alltagssprache, die einen praktischen Nutzen für den Leser haben sollen",f:["Gedichte, die nur zu Festtagen vorgetragen werden","Werbetexte in Versform","Gedichte ohne Reim und Metrum"],x:"Gebrauchslyrik (Kästner, Tucholsky) erschien oft in Zeitungen."},
+ {e:"exil",lv:2,q:"Was versteht man unter „Innerer Emigration“?",a:"Autoren blieben in Deutschland, zogen sich zurück und schrieben unpolitisch oder verdeckt kritisch",f:["Autoren, die nach 1945 aus dem Exil zurückkehrten","Autoren, die das NS-Regime offen unterstützten","Autoren, die im Ausland ihre Muttersprache aufgaben"],x:"Beispiel: Werner Bergengruen, „Der Großtyrann und das Gericht“ (1935)."},
+ {e:"exil",lv:1,q:"Was geschah am 10. Mai 1933?",a:"In vielen Universitätsstädten wurden Bücher verfemter Autoren öffentlich verbrannt",f:["Der Zweite Weltkrieg begann","Die Gruppe 47 wurde gegründet","Die Weimarer Verfassung trat in Kraft"],x:"Die Bücherverbrennung trieb viele Autorinnen und Autoren endgültig ins Exil."},
+ {e:"nachkrieg",lv:1,q:"Was war die „Gruppe 47“?",a:"Ein loser Kreis von Schriftstellern, die sich zu Lesungen und Kritik trafen (1947–1967)",f:["Eine Partei der Nachkriegszeit","Ein Verlag in Ost-Berlin","Eine Gruppe von Exilautoren in den USA"],x:"Initiator war Hans Werner Richter; dort lasen u. a. Böll, Bachmann, Grass und Celan."},
+ {e:"nachkrieg",lv:2,q:"Was meint der Begriff „Kahlschlagliteratur“?",a:"Einen Neuanfang mit einfacher, von der NS-Propaganda gereinigter Sprache",f:["Literatur über die Abholzung der Wälder","Literatur, die alle Traditionen fortsetzt","Besonders lange Romane über den Krieg"],x:"Der Begriff stammt von Wolfgang Weyrauch (1949)."},
+ {e:"ddr",lv:1,q:"Was forderte der „Bitterfelder Weg“ (1959)?",a:"Die Verbindung von Kunst und Arbeitswelt: Arbeiter sollten schreiben, Autoren in Betriebe gehen",f:["Die völlige Freiheit der Kunst","Die Rückkehr zu klassischen Versformen","Die Öffnung der Grenze für Schriftsteller"],x:"Motto: „Greif zur Feder, Kumpel!“"},
+ {e:"ddr",lv:2,q:"Was verlangte der Sozialistische Realismus von der Literatur?",a:"Parteilichkeit, Volksverbundenheit und einen positiven, vorbildlichen Helden",f:["Kritik an der Partei","Experimentelle Formen und Sprachspiele","Rückzug ins Private"],x:"Der Sozialistische Realismus war offizielle Kunstdoktrin in der DDR."},
+ {e:"brd",lv:2,q:"Was kennzeichnet das Dokumentartheater?",a:"Es verarbeitet authentisches Material wie Prozessakten, Protokolle und Berichte",f:["Es zeigt nur erfundene Handlungen","Es wird ausschließlich im Fernsehen gezeigt","Es verzichtet auf Sprache"],x:"Beispiele: Hochhuth, „Der Stellvertreter“ (1963); Weiss, „Die Ermittlung“ (1965)."},
+ {e:"brd",lv:3,q:"Was versteht man unter „Neuer Subjektivität“?",a:"Die Hinwendung zu persönlichen Erfahrungen und Gefühlen in den 1970er-Jahren",f:["Die Politisierung der Literatur um 1968","Die Sprachexperimente der konkreten Poesie","Die Literatur der Inneren Emigration"],x:"Nach der Politisierung von 1968 wenden sich viele Autoren dem eigenen Ich und dem Alltag zu."},
+ {e:"gegenwart",lv:2,q:"Was bezeichnet der Begriff „Autofiktion“?",a:"Texte, die Autobiografisches und Erfundenes bewusst vermischen",f:["Romane über Autos und Verkehr","Texte, die von einer KI geschrieben wurden","Biografien berühmter Personen"],x:"Beispiel: Saša Stanišić, „Herkunft“ (2019)."},
+ {e:"gegenwart",lv:1,q:"Was ist typisch für die Popliteratur der 1990er-Jahre?",a:"Markennamen, Musik und Konsum als Ausdruck eines Lebensgefühls",f:["Strenge Versformen und Reime","Sozialistische Helden","Mittelalterliche Stoffe"],x:"Beispiele: Kracht, „Faserland“ (1995); Stuckrad-Barre, „Soloalbum“ (1998)."}
+];
+
+/* Epochenauswahl für die Übung */
+const RANGES = [
+  {id:"alle", t:"Alle Epochen", eps:null},
+  {id:"r1", t:"Barock bis Romantik", eps:["barock","aufkl","empf","sud","klassik","romantik"]},
+  {id:"r2", t:"Aufklärung bis Realismus", eps:["aufkl","empf","sud","klassik","romantik","bied","vormaerz","real"]},
+  {id:"r3", t:"Romantik bis Neue Sachlichkeit", eps:["romantik","bied","vormaerz","real","nat","jhw","expr","nsach"]},
+  {id:"r4", t:"Moderne (ab 1880)", eps:["nat","jhw","expr","nsach","exil","nachkrieg","ddr","brd","gegenwart"]},
+  {id:"r5", t:"1933 bis heute", eps:["exil","nachkrieg","ddr","brd","gegenwart"]}
+];
+</script>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip = s => String(s).replace(/<[^>]*>/g, "");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const BY = {}; EP.forEach((e, i) => { e.lab = String(e.kurz).replace(/[&<>"]/g, "").replace(/\|/g, "&shy;"); e.kurz = e.kurz.replace(/\|/g, ""); e.idx = i; e.mid = (e.von + Math.min(e.bis, 2026)) / 2; BY[e.id] = e; });
+const GRP = {1:"Mittelalter bis Barock", 2:"18. Jahrhundert", 3:"19. Jahrhundert", 4:"Moderne 1880–1933", 5:"1933 bis heute"};
+const col = e => `var(--g${e.grp})`;
+const works = e => e.autoren.map(a => ({a: a[0], w: a.slice(1).map(x => { const p = x.split("|"); return {t: p[0], j: p[1] || ""}; })}));
+const yrs = e => e.openR ? `seit ${e.von}` : `${e.openL ? "bis " : ""}${e.openL ? e.bis : e.von + "–" + e.bis}`;
+const lbl = e => e.lab;
+const nm = e => e.name.replace(/ \([^)]*\d[^)]*\)$/, "");
+const shortZr = e => e.openR ? `seit ${e.von}` : `ca. ${e.von}–${e.bis}`;
+
+/* ---------- Maßstab (abschnittsweise linear) ---------- */
+const SEG = [[1100,0],[1450,.065],[1600,.115],[1720,.19],[1850,.55],[1950,.83],[2030,1]];
+function g(y){
+  if (y <= SEG[0][0]) return 0;
+  for (let i = 1; i < SEG.length; i++) {
+    if (y <= SEG[i][0]) { const [y0,v0] = SEG[i-1], [y1,v1] = SEG[i]; return v0 + (y - y0) / (y1 - y0) * (v1 - v0); }
+  }
+  return 1;
+}
+/* Bahnen verteilen: items [{e,x,w}] → lane */
+function lay(items, gap){
+  const ends = [];
+  items.sort((a,b) => a.x - b.x || b.w - a.w).forEach(it => {
+    let l = ends.findIndex(end => end + gap <= it.x);
+    if (l < 0) { l = ends.length; ends.push(0); }
+    it.lane = l; ends[l] = it.x + it.w;
+  });
+  return ends.length;
+}
+
+/* ================= ZEITSTRAHL ================= */
+const tl = $("tl"), tlScroll = $("tlScroll");
+let curEp = null;
+function drawTimeline(){
+  const W = Math.max(tlScroll.clientWidth - 2, 1750), M = 14, IW = W - 2*M;
+  const X = y => M + g(y) * IW;
+  const showEv = $("evToggle").checked;
+  let html = "";
+  // Ereignisse: Beschriftungszeilen
+  let evH = 0; const evRows = [];
+  const evs = showEv ? EV.map(([a,b,t]) => { const x = X(a), w = Math.max(t.length * 6 + (b ? 62 : 36), 60); return {a,b,t,x,w}; }) : [];
+  evs.forEach(ev => { ev.lx = Math.min(ev.x, W - ev.w); let r = evRows.findIndex(end => end + 6 <= ev.lx); if (r < 0) { r = evRows.length; evRows.push(0); } ev.row = r; evRows[r] = ev.lx + ev.w; });
+  if (showEv) evH = evRows.length * 17 + 8;
+  // Balken
+  const items = EP.map(e => { const x = X(e.von); return {e, x, w: Math.max(X(Math.min(e.bis, 2030)) - x, 84)}; });
+  const lanes = lay(items, 3);
+  const top = evH + 10, LH = 50, axisY = top + lanes * LH + 6, H = axisY + 30;
+  tl.style.width = W + "px"; tl.style.height = H + "px";
+  // gestauchte Abschnitte
+  html += `<div class="tl-band" style="left:${X(1100)}px;width:${X(1720)-X(1100)}px"><span>Maßstab gestaucht</span></div>`;
+  // Hilfslinien und Achse
+  const labels = [1200,1400,1500,1600,1700]; for (let y = 1725; y <= 2025; y += 25) labels.push(y);
+  const minors = [1100,1300,1450,1550,1650];
+  labels.forEach(y => { html += `<div class="tl-grid" style="left:${X(y)}px;top:0;height:${axisY}px"></div><div class="tl-tick" style="left:${X(y)}px;top:${axisY}px"></div><div class="tl-tl" style="left:${X(y)}px;top:${axisY+9}px">${y}</div>`; });
+  minors.forEach(y => { html += `<div class="tl-tick minor" style="left:${X(y)}px;top:${axisY}px"></div>`; });
+  html += `<div class="tl-axis" style="top:${axisY}px"></div>`;
+  // Ereignisse
+  evs.forEach(ev => {
+    if (ev.b) html += `<div class="tl-evband" style="left:${ev.x}px;width:${X(ev.b)-ev.x}px;top:${ev.row*17+4}px;height:${axisY-ev.row*17-4}px"></div>`;
+    else html += `<div class="tl-ev" style="left:${ev.x}px;top:${ev.row*17+4}px;height:${axisY-ev.row*17-4}px"></div>`;
+    html += `<div class="tl-evl" style="left:${ev.lx}px;top:${ev.row*17+4}px" title="${esc(ev.t)}"><b>${ev.a}${ev.b ? "–" + String(ev.b).slice(2) : ""}</b>${esc(ev.t)}</div>`;
+  });
+  // Epochen
+  items.forEach(it => {
+    const e = it.e, cls = ["tl-bar"]; if (it.w < 104) cls.push("nar"); if (e.openL) cls.push("openL"); if (e.openR) cls.push("openR"); if (curEp === e.id) cls.push("sel");
+    html += `<button type="button" class="${cls.join(" ")}" data-ep="${e.id}" style="--c:${col(e)};left:${it.x}px;width:${it.w}px;top:${top + it.lane*LH}px" title="${esc(e.name)} (${esc(shortZr(e))})" aria-label="${esc(e.name)}, ${esc(e.zr)}" aria-pressed="${curEp === e.id}">${lbl(e)}${it.w >= 96 ? `<small>${yrs(e)}</small>` : ""}</button>`;
+  });
+  tl.innerHTML = html;
+}
+$("tlLegend").innerHTML = Object.keys(GRP).map(k => `<span><i style="background:var(--g${k})"></i>${GRP[k]}</span>`).join("");
+$("epSel").innerHTML = `<option value="">Epoche wählen …</option>` + EP.map(e => `<option value="${e.id}">${esc(e.name)} · ${esc(shortZr(e))}</option>`).join("");
+
+function epHTML(e){
+  const prev = EP[e.idx - 1], next = EP[e.idx + 1];
+  const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+  const au = works(e).map(a => `<tr><td class="a">${esc(a.a)}</td><td class="w">${a.w.map(w => `<span class="wk"><i>${esc(w.t)}</i><span>${esc(w.j)}</span></span>`).join("")}</td></tr>`).join("");
+  return `<div class="ep-head" style="--c:${col(e)}">
+      <div><h2 id="epTitle" tabindex="-1">${esc(e.name)}</h2><span class="ep-zr">${esc(e.zr)}</span></div>
+      <div class="ep-nav">
+        <button class="btn small ghost" data-go="${prev ? prev.id : ""}" ${prev ? "" : "disabled"} title="${prev ? esc(prev.name) : ""}">← ${prev ? esc(prev.kurz) : "Anfang"}</button>
+        <button class="btn small ghost" data-go="${next ? next.id : ""}" ${next ? "" : "disabled"} title="${next ? esc(next.name) : ""}">${next ? esc(next.kurz) : "Ende"} →</button>
+      </div>
+      <p class="ep-lead">${e.lead}</p>
+      <div class="ep-tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+    </div>
+    <div class="ep-grid">
+      <div class="ep-card"><h3>Gesellschaftlicher und politischer Kontext</h3>${li(e.kontext)}</div>
+      <div class="ep-card"><h3>Themen und Motive</h3>${li(e.themen)}</div>
+      <div class="ep-card"><h3>Merkmale: Gattungen, Form und Sprache</h3>${li(e.merkmale)}</div>
+      <div class="ep-card crit"><h3>Kritik an der Gesellschaft</h3>${li(e.kritik)}</div>
+      <div class="ep-card full"><h3>Wichtige Autorinnen und Autoren mit Werken</h3><table class="ep-auth"><tbody>${au}</tbody></table></div>
+      ${e.note ? `<div class="ep-note"><b>Zur Einordnung:</b> ${e.note}</div>` : ""}
+    </div>
+    <div class="ep-foot">
+      <button class="btn small" id="epPdf">Steckbrief als PDF</button>
+      <button class="btn small ghost" id="epAllPdf">Alle Steckbriefe als PDF</button>
+      <button class="btn small ghost" id="epTrain">Zur Übung</button>
+    </div>`;
+}
+function introHTML(){
+  return `<div class="ep-intro">Wähle im Zeitstrahl eine Epoche, um ihren Steckbrief zu öffnen – oder springe direkt zu einer Epoche:
+    <div class="ep-chips">${EP.map(e => `<button class="ep-chip" data-go="${e.id}" style="--c:${col(e)}">${esc(e.kurz)}</button>`).join("")}</div>
+    <div class="ep-foot"><button class="btn small ghost" id="epAllPdf">Alle Steckbriefe als PDF</button></div></div>`;
+}
+function openEp(id, opt){
+  opt = opt || {};
+  curEp = BY[id] ? id : null;
+  $("epSel").value = curEp || "";
+  tl.querySelectorAll(".tl-bar").forEach(b => { const on = b.dataset.ep === curEp; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); });
+  const panel = $("epPanel");
+  panel.innerHTML = curEp ? epHTML(BY[curEp]) : introHTML();
+  if (curEp) {
+    const bar = tl.querySelector(`.tl-bar[data-ep="${curEp}"]`);
+    if (bar && opt.scrollBar !== false) { const r = bar.offsetLeft - tlScroll.clientWidth / 2 + bar.offsetWidth / 2; tlScroll.scrollTo({left: Math.max(0, r), behavior: "smooth"}); }
+    if (opt.scroll) { const top = panel.getBoundingClientRect().top; if (top > innerHeight * 0.75 || top < 50) panel.scrollIntoView({behavior: "smooth", block: "start"}); }
+    if (opt.focus) setTimeout(() => { const t = $("epTitle"); if (t) t.focus({preventScroll: true}); }, 30);
+  }
+  if (opt.hash !== false) history.replaceState(null, "", curEp ? "#" + curEp : "#zeitstrahl");
+}
+tl.addEventListener("click", ev => { const b = ev.target.closest(".tl-bar"); if (b) openEp(b.dataset.ep, {scroll: true, scrollBar: false}); });
+$("epSel").addEventListener("change", ev => openEp(ev.target.value, {scroll: true}));
+$("evToggle").addEventListener("change", drawTimeline);
+$("epPanel").addEventListener("click", ev => {
+  const go = ev.target.closest("[data-go]"); if (go && go.dataset.go) { openEp(go.dataset.go, {focus: true}); return; }
+  if (ev.target.closest("#epPdf")) printEps([BY[curEp]]);
+  if (ev.target.closest("#epAllPdf")) printEps(EP, true);
+  if (ev.target.closest("#epTrain")) showView("ub");
+});
+let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { if (!$("view-zs").hidden) drawTimeline(); if (!$("view-ub").hidden && task && task.type === "sort") renderTask(); }, 120); });
+
+/* Steckbriefe drucken */
+function today(){ const d = new Date(); return String(d.getDate()).padStart(2,"0") + "." + String(d.getMonth()+1).padStart(2,"0") + "." + d.getFullYear(); }
+function printEps(list, all){
+  const host = $("epPrint");
+  const foot = `<div class="foot">Literarische Epochen V1.0 · Bastian Baumgart · deutsch.mail-baumgart.de · Stand ${today()}</div>`;
+  let h = "";
+  if (all) h += `<div class="pp"><div class="kick">Literarische Epochen</div><h1>Epochen im Überblick</h1><table class="ov"><tbody>${EP.map(e => `<tr><td>${esc(e.name)}</td><td>${esc(e.zr)}</td><td>${esc(e.tags.slice(0,4).join(", "))}</td></tr>`).join("")}</tbody></table>${foot}</div>`;
+  list.forEach(e => {
+    const li = a => `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>`;
+    h += `<div class="pp"><div class="kick">Epochen-Steckbrief</div><h1>${esc(e.name)}</h1><div class="zr">${esc(e.zr)}</div>
+      <p class="lead">${e.lead}</p><div class="tags">Schlagwörter: ${esc(e.tags.join(" · "))}</div>
+      <h2>Gesellschaftlicher und politischer Kontext</h2>${li(e.kontext)}
+      <h2>Themen und Motive</h2>${li(e.themen)}
+      <h2>Merkmale: Gattungen, Form und Sprache</h2>${li(e.merkmale)}
+      <h2>Kritik an der Gesellschaft</h2>${li(e.kritik)}
+      <h2>Wichtige Autorinnen und Autoren mit Werken</h2><table><tbody>${works(e).map(a => `<tr><td>${esc(a.a)}</td><td>${a.w.map(w => `<i>${esc(w.t)}</i> (${esc(w.j)})`).join("; ")}</td></tr>`).join("")}</tbody></table>
+      ${e.note ? `<p class="nt">Zur Einordnung: ${e.note}</p>` : ""}${foot}</div>`;
+  });
+  host.innerHTML = h;
+  const bk = document.getElementById("bkPrint"); if (bk) bk.innerHTML = "";
+  document.body.classList.add("ep-pr");
+  setTimeout(() => window.print(), 60);
+}
+addEventListener("afterprint", () => { if (document.body.classList.contains("ep-pr")) { document.body.classList.remove("ep-pr"); $("epPrint").innerHTML = ""; } });
+
+/* ================= ANSICHTEN ================= */
+const status = $("statusBadge"), statusText = $("statusText");
+function setStatus(){
+  if (!$("view-ub").hidden && task) { status.className = "status " + (task.done ? "done" : "running"); statusText.textContent = task.done ? "Aufgabe beendet" : "Aufgabe offen"; }
+  else { status.className = "status"; statusText.textContent = "Zeitstrahl"; }
+}
+function showView(v, noHash){
+  $("view-zs").hidden = v !== "zs"; $("view-ub").hidden = v !== "ub";
+  document.querySelectorAll("#viewnav a").forEach(a => a.classList.toggle("active", a.dataset.view === v));
+  if (v === "zs") { drawTimeline(); if (!noHash) history.replaceState(null, "", curEp ? "#" + curEp : "#zeitstrahl"); }
+  else { if (!task) newTask(); else renderTask(); if (!noHash) history.replaceState(null, "", "#uebung"); }
+  setStatus();
+  const nav = $("viewnav"); if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView();
+}
+$("viewnav").addEventListener("click", ev => { const a = ev.target.closest("a[data-view]"); if (!a) return; ev.preventDefault(); showView(a.dataset.view); });
+const setNavH = () => document.documentElement.style.setProperty("--nav", $("viewnav").offsetHeight + "px");
+addEventListener("resize", setNavH);
+
+/* Modale Fenster */
+function modal(btn, bd, close){
+  $(btn).addEventListener("click", e => { e.preventDefault(); $(bd).classList.add("open"); });
+  $(close).addEventListener("click", () => $(bd).classList.remove("open"));
+  $(bd).addEventListener("click", e => { if (e.target.id === bd) $(bd).classList.remove("open"); });
+}
+modal("btnGuide", "guideBackdrop", "closeGuide"); modal("btnCl", "clBackdrop", "closeCl");
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open")); return; }
+  if (!$("view-zs").hidden && curEp && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && !document.querySelector(".modal-backdrop.open")) {
+    const n = EP[BY[curEp].idx + (e.key === "ArrowRight" ? 1 : -1)]; if (n) { e.preventDefault(); openEp(n.id, {focus: true}); }
+  }
+});
+
+/* ================= ÜBUNG ================= */
+const S = {types: new Set(["sort"]), level: 2, range: "alle", num: 0, solved: 0, first: 0, streak: 0, shown: 0};
+const HIST = []; globalThis.__epHist = HIST;
+let task = null;
+const LV = {1:"leicht", 2:"mittel", 3:"schwer"};
+const KIND = {sort:"Epochen einsortieren", zu:"Texte und Merkmale zuordnen", wi:"Epochenwissen"};
+$("rangeSel").innerHTML = RANGES.map(r => `<option value="${r.id}">${esc(r.t)}</option>`).join("");
+
+function pool(){ const r = RANGES.find(x => x.id === S.range); return r && r.eps ? r.eps.map(id => BY[id]) : EP.slice(); }
+/* Ablenker-Epochen: near = zeitlich benachbart, sonst zufällig (bei Stufe 1 nicht die direkten Nachbarn) */
+function distractEps(e, n, lv, keep){
+  keep = keep || (() => true);
+  let cand = pool().filter(x => x.id !== e.id && keep(x));
+  if (cand.length < n) cand = EP.filter(x => x.id !== e.id && keep(x));
+  cand = cand.map(x => ({x, d: Math.abs(x.mid - e.mid)})).sort((a,b) => a.d - b.d).map(o => o.x);
+  if (lv >= 3) return shuffle(cand.slice(0, Math.min(cand.length, n + 1))).slice(0, n);
+  if (lv === 1 && cand.length > n + 2) return shuffle(cand.slice(2)).slice(0, n);
+  return shuffle(cand).slice(0, n);
+}
+/* Autoren, die auch in anderen Epochen wirkten – nie als falsche Antwort für diese Epochen verwenden */
+const ALSO = {"Heinrich Mann":["exil"],"Alfred Döblin":["exil"],"Erich Maria Remarque":["exil"],"Irmgard Keun":["exil"],"Kurt Tucholsky":["exil"],
+  "Anna Seghers":["nsach","ddr"],"Lion Feuchtwanger":["nsach"],"Klaus Mann":["nsach"],"Stefan Zweig":["jhw","nsach"],"Bertolt Brecht":["ddr","nachkrieg"],
+  "Thomas Mann":["nsach","nachkrieg"],"Christa Wolf":["gegenwart"],"Günter Grass":["brd","gegenwart"],"Max Frisch":["brd"],"Friedrich Dürrenmatt":["brd"],
+  "Peter Handke":["gegenwart"],"Wolf Biermann":["brd","gegenwart"],"Reiner Kunze":["brd"],"Jurek Becker":["brd"],"Hermann Hesse":["nsach","exil","expr"],
+  "Gottfried Benn":["nsach","exil","nachkrieg"],"Else Lasker-Schüler":["jhw","exil"],"Rainer Maria Rilke":["expr"],"Arthur Schnitzler":["nsach","expr"],
+  "Hugo von Hofmannsthal":["nsach","expr"],"Gerhart Hauptmann":["jhw","expr","nsach"],"Theodor Fontane":["nat"],"Wilhelm Raabe":["nat"],"Heinrich Heine":["romantik","bied"],
+  "Eduard Mörike":["romantik"],"Ludwig Tieck":["bied","klassik"],"Joseph von Eichendorff":["bied"],"Matthias Claudius":["sud","romantik"],"Gottfried August Bürger":["empf"],
+  "Friedrich Gottlieb Klopstock":["sud","aufkl"],"Ingeborg Bachmann":["brd"],"Paul Celan":["brd"],"Siegfried Lenz":["nachkrieg"],"Erich Kästner":["exil","nachkrieg"],
+  "Hans Fallada":["exil","nachkrieg"],"Ernst Jandl":["nachkrieg"],"Patrick Süskind":["gegenwart"],"Günter Wallraff":["gegenwart"],"Georg Kaiser":["nsach","exil"],
+  "Hermann Sudermann":["jhw"],"Johann Gottfried Herder":["aufkl","empf","romantik"],"Karl Gutzkow":["real"],"Ferdinand Freiligrath":["real"],"Franz Grillparzer":["romantik","klassik"],
+  "Nikolaus Lenau":["vormaerz"],"Johann Nestroy":["vormaerz"],"Theodor Storm":["bied"],"Marie von Ebner-Eschenbach":["nat"],"Stefan George":["expr"],
+  "Frank Wedekind":["nat","expr"],"Christoph Martin Wieland":["empf","sud"],"Gotthold Ephraim Lessing":["empf"],"Sophie von La Roche":["aufkl"],
+  "Heinrich Böll":["gegenwart"],"Johann Wolfgang Goethe":["romantik"],"Friedrich Schiller":["romantik"],"Wolfgang Koeppen":["brd"],"Ödön von Horváth":[],"Erasmus von Rotterdam":[],"Martin Luther":[],"Hans Sachs":[]};
+const okDistAuthor = (name, e) => !e.autoren.some(a => a[0] === name) && !(ALSO[name] || []).includes(e.id);
+const overlap = (a, b) => a.von < b.bis && b.von < a.bis;
+const similarSpan = (a, b) => Math.abs(a.von - b.von) <= 16 && Math.abs(a.bis - b.bis) <= 6;
+function nearestOf(e, list, k){ return list.filter(x => x.id !== e.id).map(x => ({x, d: Math.abs(x.mid - e.mid)})).sort((a,b) => a.d - b.d).slice(0, k).map(o => o.x); }
+function mcTask(base){ base.opts = shuffle(base.opts); base.sel = -1; base.bad = new Set(); base.gone = new Set(); return base; }
+const epOpts = (e, lv, keep) => [{t: e.name, ok: true, ep: e.id}].concat(distractEps(e, 3, lv, keep).map(x => ({t: x.name, ep: x.id})));
+
+/* --- Aufgabe: Einsortieren --- */
+function genSort(lv){
+  const P = pool(); const n = Math.min(P.length, lv === 1 ? 5 : lv === 2 ? 6 : 8);
+  let ch = [];
+  if (lv === 1) {
+    const ov = (a, b) => a.von < b.bis - 2 && b.von < a.bis - 2;
+    shuffle(P.filter(e => e.core).concat(P.filter(e => !e.core))).forEach(e => { if (ch.length < n && !ch.some(c => ov(c, e))) ch.push(e); });
+    shuffle(P).forEach(e => { if (ch.length < n && !ch.includes(e)) ch.push(e); });
+  } else if (lv === 2) ch = shuffle(P).slice(0, n);
+  else { const seed = pick(P); ch = [seed].concat(nearestOf(seed, P, n - 1)); }
+  ch.sort((a, b) => a.idx - b.idx);
+  return {type: "sort", eps: ch.map(e => e.id), cards: shuffle(ch.map(e => e.id)), place: {}, pickc: null, badS: new Set(), years: lv === 1, given: new Set()};
+}
+/* --- Aufgabe: Zuordnen --- */
+let lastZu = [];
+function genZu(lv){
+  const ids = new Set(pool().map(e => e.id));
+  let c = ZU.filter(z => ids.has(z.e) && z.lv === lv);
+  if (c.length < 3) c = ZU.filter(z => ids.has(z.e));
+  const fresh = c.filter(z => !lastZu.includes(z)); if (fresh.length) c = fresh;
+  const z = pick(c); lastZu.push(z); if (lastZu.length > 25) lastZu.shift();
+  const e = BY[z.e];
+  return mcTask({type: "zu", ep: e.id, q: z.z ? "Aus welcher Epoche stammt dieser Textauszug?" : "Welcher Epoche lässt sich dieser Text zuordnen?", quote: z.z || "", desc: z.t || "",
+    opts: epOpts(e, lv), hint: `Achte auf: ${e.tags.slice(0, 3).join(", ")}.`, expl: z.x});
+}
+/* --- Aufgabe: Wissen --- */
+let lastWi = [];
+function genWi(lv){
+  const P = pool(), ids = new Set(P.map(e => e.id));
+  const base = lv === 1 && P.filter(e => e.core).length >= 4 ? P.filter(e => e.core) : P;
+  const e = pick(base);
+  const others = (lv >= 3 ? nearestOf(e, EP, 6) : EP.filter(x => x.id !== e.id));
+  const gens = [
+    () => mcTask({type:"wi", ep:e.id, q:`Welche Epoche umfasst etwa den Zeitraum <b>${esc(e.zrq || shortZr(e))}</b>?`, opts: epOpts(e, lv, x => !similarSpan(x, e)), hint:`Denke an typische Schlagwörter: ${e.tags.slice(0,2).join(", ")}.`, expl:`${esc(e.name)}: ${esc(e.zr)}.`}),
+    () => { const a = pick(works(e)), w = pick(a.w); return mcTask({type:"wi", ep:e.id, q:`Zu welcher Epoche gehört <i>„${esc(w.t)}“</i> (${esc(w.j)}) von ${esc(a.a.replace(/ \(.*\)$/, ""))}?`, opts: epOpts(e, lv), hint:`Das Werk entstand ${esc(w.j)}.`, expl:`<i>„${esc(w.t)}“</i> (${esc(w.j)}) von ${esc(a.a)} gehört zur Epoche ${esc(e.name)} (${esc(e.zr)}).`}); },
+    () => { const a = pick(works(e)), w = pick(a.w);
+      const cand = shuffle(others.flatMap(x => works(x).filter(o => okDistAuthor(o.a, e)).map(o => ({o, x}))));
+      const used = new Set([w.t]), d = [];
+      cand.forEach(({o, x}) => { if (d.length < 3 && !d.some(p => p.ep === x.id)) { const ww = pick(o.w); if (!used.has(ww.t)) { used.add(ww.t); d.push({t:`„${ww.t}“ (${o.a.replace(/ \(.*\)$/, "")})`, ep:x.id}); } } });
+      return mcTask({type:"wi", ep:e.id, q:`Welches Werk gehört zur Epoche <b>${esc(e.name)}</b>?`, opts:[{t:`„${w.t}“ (${a.a.replace(/ \(.*\)$/, "")})`, ok:true, ep:e.id}].concat(d), hint:`Die Epoche umfasst etwa ${esc(shortZr(e))}.`, expl:`<i>„${esc(w.t)}“</i> (${esc(w.j)}) von ${esc(a.a)} gehört zur Epoche ${esc(e.name)}. Die anderen Werke stammen aus: ${d.map(o => esc(BY[o.ep].name)).join(", ")}.`}); },
+    () => { const real = works(e).filter(x => !/^Anonym|Hrsg|\//.test(x.a)); const a = pick(real.length ? real : works(e));
+      const src = others.filter(x => !overlap(x, e));
+      const names = [...new Set(src.flatMap(x => x.autoren.map(r => r[0])))].filter(n => !/^Anonym|Hrsg|\//.test(n) && okDistAuthor(n, e));
+      const d = shuffle(names).slice(0, 3).map(n => ({t: n.replace(/ \(.*\)$/, "")}));
+      return mcTask({type:"wi", ep:e.id, q:`Wer gilt als wichtige Stimme der Epoche <b>${esc(e.name)}</b>?`, opts:[{t:a.a.replace(/ \(.*\)$/, ""), ok:true, ep:e.id}].concat(d), hint:`Ein Werk dieser Person: <i>„${esc(a.w[0].t)}“</i>.`, expl:`${esc(a.a)} schrieb u. a. ${a.w.map(w => `<i>„${esc(w.t)}“</i> (${esc(w.j)})`).join(", ")}.`}); },
+    () => { const k = pick(e.kern);
+      const d = shuffle(others.flatMap(x => x.kern.map(t => ({t, ep:x.id})))).filter((o, i, arr) => arr.findIndex(p => p.ep === o.ep) === i).slice(0, 3);
+      return mcTask({type:"wi", ep:e.id, q:`Welches Merkmal ist typisch für die Epoche <b>${esc(e.name)}</b>?`, opts:[{t:k, ok:true, ep:e.id}].concat(d), hint:`Schlagwörter der Epoche: ${e.tags.slice(0,3).join(", ")}.`, expl:`„${esc(k)}“ ist typisch für ${esc(e.name)}. Die übrigen Merkmale gehören zu: ${d.map(o => esc(BY[o.ep].name)).join(", ")}.`}); },
+    () => { const k = pick(e.kern); return mcTask({type:"wi", ep:e.id, q:`Zu welcher Epoche passt das Merkmal <b>„${esc(k)}“</b>?`, opts: epOpts(e, lv), hint:`Die gesuchte Epoche liegt etwa im Zeitraum ${esc(shortZr(e))}.`, expl:`„${esc(k)}“ ist ein Kennzeichen der Epoche ${esc(e.name)}.`}); },
+    () => { const d = shuffle(others.filter(x => !overlap(x, e))).slice(0, 3).map(x => ({t:x.ev, ep:x.id}));
+      return mcTask({type:"wi", ep:e.id, q:`Vor welchem historischen Hintergrund entstand vor allem die Literatur der Epoche <b>${esc(e.name)}</b>?`, opts:[{t:e.ev, ok:true, ep:e.id}].concat(d), hint:`Die Epoche umfasst etwa ${esc(shortZr(e))}.`, expl:`Hintergrund der Epoche ${esc(e.name)}: ${esc(e.ev)}. ${e.kontext[0]}`}); }
+  ];
+  // eigene Wissensfragen
+  let wq = WI.filter(w => ids.has(w.e) && (lv === 0 || w.lv === lv)); if (wq.length < 2) wq = WI.filter(w => ids.has(w.e));
+  const fresh = wq.filter(w => !lastWi.includes(w)); if (fresh.length) wq = fresh;
+  if (wq.length && Math.random() < 0.42) {
+    const w = pick(wq); lastWi.push(w); if (lastWi.length > 20) lastWi.shift();
+    return mcTask({type:"wi", ep:w.e, q:esc(w.q), opts:[{t:w.a, ok:true}].concat(w.f.map(t => ({t}))), hint:`Die Frage gehört zur Epoche ${esc(BY[w.e].name)}.`, expl:esc(w.x)});
+  }
+  return pick(gens)();
+}
+
+function newTask(){
+  if (task && !task.done && task.h) { task.h.st = "open"; }
+  const types = [...S.types]; const tp = pick(types);
+  const lv = S.level || (1 + Math.floor(Math.random() * 3));
+  task = tp === "sort" ? genSort(lv) : tp === "zu" ? genZu(lv) : genWi(lv);
+  Object.assign(task, {lv, tries: 0, tips: 0, done: false, no: ++S.num});
+  task.h = {no: task.no, kind: KIND[tp], st: "open", tries: 0, short: shortTxt(task), task: taskPdf(task), sol: solPdf(task)};
+  HIST.push(task.h);
+  $("feedback").innerHTML = "";
+  $("wayBox").innerHTML = `<div class="empty-hint">Die Erklärung erscheint, sobald die Aufgabe gelöst oder die Lösung angezeigt wurde.</div>`;
+  renderTask(); renderHist(); setStatus();
+}
+function shortTxt(t){
+  if (t.type === "sort") return t.eps.map(id => BY[id].kurz).sort((a,b) => a.localeCompare(b, "de")).join(", ");
+  const s = strip(t.desc || (t.quote || "").replace(/<br>/g, " / ") || t.q); return s.length > 90 ? s.slice(0, 88) + " …" : s;
+}
+function taskPdf(t){
+  if (t.type === "sort") return `Ordne die Epochen auf dem Zeitstrahl ein: ${t.cards.map(id => esc(BY[id].name)).join(", ")}`;
+  return `${t.q}${t.quote ? `<div style="font-family:Georgia,serif;margin:3pt 0 3pt 8pt">${t.quote}</div>` : ""}${t.desc ? `<div style="font-family:Georgia,serif;margin:3pt 0">${esc(t.desc)}</div>` : ""}<div class="bk-small">Antworten: ${t.opts.map(o => esc(o.t)).join(" · ")}</div>`;
+}
+function solPdf(t){
+  if (t.type === "sort") return `<ol style="margin:0;padding-left:14pt">${t.eps.map(id => `<li>${esc(nm(BY[id]))} (${esc(shortZr(BY[id]))})</li>`).join("")}</ol>`;
+  const ok = t.opts.find(o => o.ok); return `<p><b>${esc(ok.t)}</b></p><p>${t.expl}</p>`;
+}
+
+/* --- Darstellung --- */
+function renderTask(){
+  const t = task; if (!t) return;
+  $("taskNum").textContent = "Aufgabe " + t.no;
+  const lc = $("taskLevel"); lc.textContent = LV[t.lv]; lc.className = "chip l" + t.lv;
+  $("taskType").textContent = KIND[t.type];
+  const box = $("taskBox");
+  if (t.type === "sort") { renderSort(box); }
+  else {
+    box.innerHTML = `<p class="task-q">${t.q}</p>${t.quote ? `<div class="quote">${t.quote}</div>` : ""}${t.desc ? `<p class="task-q desc">${esc(t.desc)}</p>` : ""}
+      <div class="mc" role="group" aria-label="Antworten">${t.opts.map((o, i) => {
+        const cls = []; if (t.sel === i) cls.push("sel"); if (t.bad.has(i)) cls.push("bad"); if (t.gone.has(i)) cls.push("gone"); if (t.done && o.ok) cls.push("ok");
+        return `<button type="button" data-o="${i}" class="${cls.join(" ")}" ${t.done || t.bad.has(i) || t.gone.has(i) ? "disabled" : ""}><span class="k">${"ABCD"[i]}</span><span>${esc(o.t)}</span></button>`;
+      }).join("")}</div>`;
+  }
+  $("btnCheck").disabled = t.done; $("btnHint").disabled = t.done || t.tips >= 2; $("btnSolve").disabled = t.done;
+  setStatus();
+}
+function renderSort(box){
+  const t = task, eps = t.eps.map(id => BY[id]);
+  const prevScroll = box.querySelector(".st-scroll") ? box.querySelector(".st-scroll").scrollLeft : 0;
+  box.innerHTML = `<p class="st-help">Setze die Epochen an die richtige Stelle des Zeitstrahls. ${t.done ? "" : "Tippe einen Namen und dann ein Feld an – oder ziehe ihn."}</p><div class="st-scroll"><div class="st" id="st"></div></div><div class="st-pool" id="stPool"></div>`;
+  const sc = box.querySelector(".st-scroll"), st = $("st");
+  const W = Math.max(sc.clientWidth - 2, eps.length * 128, 560), M = 18;
+  let y0 = Math.min(...eps.map(e => e.von)), y1 = Math.max(...eps.map(e => Math.min(e.bis, 2026)));
+  const g0 = g(y0), g1 = g(y1), span = g1 - g0 || 1;
+  const X = y => M + (g(y) - g0) / span * (W - 2*M - 4);
+  const items = eps.map(e => { const x = X(e.von); return {e, x, w: Math.max(X(Math.min(e.bis, 2026)) - x, 100)}; });
+  items.forEach(it => { if (it.x + it.w > W - 4) it.x = Math.max(4, W - 4 - it.w); });
+  const lanes = lay(items, 4), LH = 54, axisY = 12 + lanes * LH + 4;
+  st.style.width = W + "px"; st.style.height = (axisY + 28) + "px";
+  // Achse
+  const yrsSpan = y1 - y0; const step = [25,50,100].find(s => (W / (yrsSpan / s)) >= 70) || 100;
+  let h = y0 < 1720 ? `<div class="tl-band" style="left:${X(y0)}px;width:${X(Math.min(1720, y1)) - X(y0)}px"></div>` : "";
+  h += `<div class="tl-axis" style="top:${axisY}px"></div>`;
+  let lastX = -99;
+  for (let y = Math.ceil(y0 / 25) * 25; y <= y1; y += 25) {
+    if (y % step && y % 100) continue;
+    const x = X(y); if (x - lastX < 48 || x < 20 || x > W - 20) continue; lastX = x;
+    h += `<div class="tl-grid" style="left:${x}px;top:0;height:${axisY}px"></div><div class="tl-tick" style="left:${x}px;top:${axisY}px"></div><div class="tl-tl" style="left:${x}px;top:${axisY+9}px">${y}</div>`;
+  }
+  items.forEach(it => {
+    const e = it.e, inside = t.place[e.id], cls = ["st-slot"];
+    if (inside) cls.push("full"); if (t.pickc && t.pickc.from === e.id) cls.push("pick"); if (t.badS.has(e.id)) cls.push("bad"); if (t.done) cls.push("ok");
+    const c = inside ? col(BY[inside]) : "transparent";
+    const yrTxt = (t.years || t.done) ? `<small>${yrs(e)}</small>` : "";
+    h += `<button type="button" class="${cls.join(" ")}" data-s="${e.id}" style="--c:${c};left:${it.x}px;width:${it.w}px;top:${12 + it.lane*LH}px" ${inside && !t.done ? 'draggable="true"' : ""} aria-label="Feld ${(t.years || t.done) ? yrs(e) : ""}: ${inside ? esc(BY[inside].name) : "leer"}">${inside ? lbl(BY[inside]) : `<span class="q">?</span>`}${yrTxt}</button>`;
+  });
+  st.innerHTML = h; sc.scrollLeft = prevScroll;
+  const placed = new Set(Object.values(t.place).filter(Boolean));
+  const left = t.cards.filter(id => !placed.has(id));
+  $("stPool").innerHTML = left.length ? left.map(id => `<button type="button" class="st-card${t.pickc && t.pickc.id === id && t.pickc.from === "pool" ? " pick" : ""}" data-c="${id}" draggable="${!t.done}">${esc(BY[id].name)}</button>`).join("") : `<span class="empty">${t.done ? "Alle Epochen sind richtig eingeordnet." : "Alle Namen sind verteilt – jetzt „Prüfen“."}</span>`;
+}
+/* Einsortieren: Interaktion */
+function slotAct(sid){
+  const t = task; if (!t || t.done) return;
+  if (t.pickc) {
+    if (t.pickc.from === sid) { delete t.place[sid]; t.badS.delete(sid); }
+    else { const prev = t.place[sid]; t.place[sid] = t.pickc.id; t.badS.delete(sid);
+      if (t.pickc.from !== "pool") { if (prev) t.place[t.pickc.from] = prev; else delete t.place[t.pickc.from]; t.badS.delete(t.pickc.from); } }
+    t.pickc = null;
+  } else if (t.place[sid]) t.pickc = {id: t.place[sid], from: sid};
+  renderTask();
+}
+function cardAct(id){ const t = task; if (!t || t.done) return; t.pickc = t.pickc && t.pickc.id === id && t.pickc.from === "pool" ? null : {id, from: "pool"}; renderTask(); }
+function toPool(){ const t = task; if (!t || t.done || !t.pickc || t.pickc.from === "pool") return; delete t.place[t.pickc.from]; t.badS.delete(t.pickc.from); t.pickc = null; renderTask(); }
+const tb = $("taskBox");
+tb.addEventListener("click", ev => {
+  const o = ev.target.closest("[data-o]"); if (o && !task.done) { task.sel = +o.dataset.o; renderTask(); return; }
+  const s = ev.target.closest("[data-s]"); if (s) { slotAct(s.dataset.s); return; }
+  const c = ev.target.closest("[data-c]"); if (c) { cardAct(c.dataset.c); return; }
+  if (ev.target.closest("#stPool")) toPool();
+});
+tb.addEventListener("dblclick", ev => { const o = ev.target.closest("[data-o]"); if (o && !task.done) { task.sel = +o.dataset.o; check(); } });
+tb.addEventListener("dragstart", ev => {
+  const c = ev.target.closest("[data-c]"), s = ev.target.closest("[data-s]");
+  if (c) task.pickc = {id: c.dataset.c, from: "pool"}; else if (s && task.place[s.dataset.s]) task.pickc = {id: task.place[s.dataset.s], from: s.dataset.s}; else return;
+  ev.dataTransfer.effectAllowed = "move"; try { ev.dataTransfer.setData("text/plain", task.pickc.id); } catch(_) {}
+});
+tb.addEventListener("dragover", ev => { const s = ev.target.closest("[data-s]"), p = ev.target.closest("#stPool"); if (s || p) { ev.preventDefault(); (s || p).classList.add("drop"); } });
+tb.addEventListener("dragleave", ev => { const s = ev.target.closest("[data-s], #stPool"); if (s) s.classList.remove("drop"); });
+tb.addEventListener("drop", ev => { ev.preventDefault(); const s = ev.target.closest("[data-s]"); if (s) slotAct(s.dataset.s); else if (ev.target.closest("#stPool")) toPool(); });
+tb.addEventListener("dragend", () => { if (task && task.pickc) { task.pickc = null; renderTask(); } });
+
+/* --- Prüfen, Tipp, Lösung --- */
+function fb(cls, html){ $("feedback").innerHTML = `<div class="fb ${cls}">${html}</div>`; }
+function check(){
+  const t = task; if (!t || t.done) return;
+  if (t.type === "sort") {
+    const empty = t.eps.filter(id => !t.place[id]).length;
+    if (empty) { fb("info", `Es ${empty === 1 ? "ist noch ein Feld" : "sind noch " + empty + " Felder"} frei. Ordne zuerst alle Epochen zu.`); return; }
+    t.badS = new Set(t.eps.filter(id => t.place[id] !== id));
+    if (!t.badS.size) return finish();
+    t.tries++; t.h.tries = t.tries;
+    fb("bad", `${t.eps.length - t.badS.size} von ${t.eps.length} Epochen stehen richtig. Die rot markierten Felder sind falsch belegt.`);
+  } else {
+    if (t.sel < 0) { fb("info", "Wähle zuerst eine Antwort."); return; }
+    if (t.opts[t.sel].ok) return finish();
+    t.tries++; t.h.tries = t.tries; t.bad.add(t.sel);
+    t.sel = -1;
+    fb("bad", "Leider falsch. Versuche es noch einmal oder nutze einen Tipp.");
+  }
+  renderTask();
+}
+function finish(){
+  const t = task; t.done = true; t.pickc = null; t.badS = new Set();
+  const st = t.tips > 0 ? "help" : t.tries === 0 ? "first" : "ok";
+  t.h.st = st; S.solved++; if (st === "first") S.first++; S.streak++;
+  fb("good", st === "first" ? "Richtig – im ersten Versuch!" : st === "help" ? "Richtig – mit Tipp gelöst." : "Richtig!");
+  afterEnd();
+}
+function solve(){
+  const t = task; if (!t || t.done) return;
+  t.done = true; t.h.st = "shown"; S.shown++; S.streak = 0; t.pickc = null; t.badS = new Set();
+  if (t.type === "sort") { t.eps.forEach(id => t.place[id] = id); } else { t.sel = t.opts.findIndex(o => o.ok); }
+  fb("info", "Hier ist die Lösung. Die Aufgabe wird nicht gewertet.");
+  afterEnd();
+}
+function afterEnd(){
+  ["roSolved","roFirst","roStreak","roShown"].forEach((id, i) => $(id).textContent = [S.solved, S.first, S.streak, S.shown][i]);
+  renderTask(); renderWay(); renderHist();
+}
+function hint(){
+  const t = task; if (!t || t.done || t.tips >= 2) return;
+  t.tips++;
+  if (t.type === "sort") {
+    if (t.tips === 1) { t.years = true; fb("hint", "Tipp 1: Die Felder zeigen jetzt die Jahreszahlen der Epochen."); }
+    else {
+      const wrong = t.eps.find(id => t.place[id] !== id);
+      if (wrong) { Object.keys(t.place).forEach(k => { if (t.place[k] === wrong) delete t.place[k]; }); t.place[wrong] = wrong; t.badS.delete(wrong); t.pickc = null;
+        fb("hint", `Tipp 2: „${esc(BY[wrong].name)}“ steht jetzt an der richtigen Stelle.`); }
+    }
+  } else {
+    if (t.tips === 1) fb("hint", "Tipp 1: " + t.hint);
+    else { const wrong = t.opts.map((o, i) => i).filter(i => !t.opts[i].ok && !t.bad.has(i) && !t.gone.has(i)); shuffle(wrong).slice(0, 2).forEach(i => t.gone.add(i)); if (t.gone.has(t.sel)) t.sel = -1;
+      fb("hint", "Tipp 2: Zwei falsche Antworten wurden ausgeblendet."); }
+  }
+  renderTask();
+}
+$("btnNew").addEventListener("click", newTask);
+$("btnCheck").addEventListener("click", check);
+$("btnHint").addEventListener("click", hint);
+$("btnSolve").addEventListener("click", solve);
+
+function epBox(e, n){
+  return `<div class="ex-ep" style="--c:${col(e)}">${n ? `<span class="n">${n}</span>` : ""}<div class="t"><b>${esc(nm(e))}</b><span class="z">${esc(e.zr)}</span><p>${e.lead}</p></div><button class="linkbtn" data-open="${e.id}">Steckbrief</button></div>`;
+}
+function renderWay(){
+  const t = task, w = $("wayBox");
+  if (t.type === "sort") {
+    w.innerHTML = `<div class="ex-sol"><div class="lab">Richtige Reihenfolge</div><p style="margin-top:2px">Von der ältesten zur jüngsten Epoche. Überschneidungen sind normal: Epochen lösen einander nicht wie Staffelläufer ab.</p></div>` + t.eps.map((id, i) => epBox(BY[id], i + 1)).join("");
+  } else {
+    const ok = t.opts.find(o => o.ok), e = BY[t.ep];
+    w.innerHTML = `<div class="ex-sol"><div class="lab">Richtige Antwort</div><div class="ans">${esc(ok.t)}</div><p>${t.expl}</p></div>` + (e ? epBox(e) : "");
+  }
+}
+$("wayBox").addEventListener("click", ev => { const b = ev.target.closest("[data-open]"); if (b) { showView("zs"); openEp(b.dataset.open, {scroll: true, focus: true}); } });
+
+const ST = {first:["s-first","✓ im 1. Versuch"], ok:["s-ok","✓ gelöst"], help:["s-help","✓ mit Tipp"], shown:["s-shown","Lösung angesehen"], open:["s-open","offen"]};
+function renderHist(){
+  const hb = $("histBody");
+  if (!HIST.length) { hb.innerHTML = `<tr><td colspan="4" class="empty-hint">Noch keine Aufgaben bearbeitet.</td></tr>`; return; }
+  hb.innerHTML = HIST.slice().reverse().map(h => { const s = ST[h.st] || ST.open; const tr = h.st === "ok" && h.tries > 1 ? ` (${h.tries} Versuche)` : ""; return `<tr><td class="mono">${h.no}</td><td>${esc(h.kind)}</td><td>${esc(h.short)}</td><td class="st ${s[0]}">${s[1]}${tr}</td></tr>`; }).join("");
+}
+
+/* Einstellungen */
+const typeBtns = [...document.querySelectorAll("#typeToggle button")];
+function syncTypes(){ typeBtns.forEach(b => { const on = S.types.has(b.dataset.tp); b.classList.toggle("active", on); b.setAttribute("aria-pressed", on); }); }
+$("typeToggle").addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  const tp = b.dataset.tp; if (S.types.has(tp)) { if (S.types.size > 1) S.types.delete(tp); } else S.types.add(tp);
+  syncTypes(); newTask();
+});
+$("btnAll").addEventListener("click", () => { S.types = new Set(["sort","zu","wi"]); syncTypes(); newTask(); });
+$("levelToggle").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return; S.level = +b.dataset.level; document.querySelectorAll("#levelToggle button").forEach(x => x.classList.toggle("active", x === b)); newTask(); });
+$("rangeSel").addEventListener("change", ev => { S.range = ev.target.value; newTask(); });
+document.querySelectorAll(".tabbtn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabbtn").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".tabpanel").forEach(p => p.classList.toggle("active", p.id === "tab-" + b.dataset.tab));
+}));
+
+/* Start */
+function fromHash(){
+  const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if (h === "uebung") showView("ub", true);
+  else { showView("zs", true); openEp(BY[h] ? h : null, {hash: false, scroll: !!BY[h]}); }
+}
+addEventListener("hashchange", fromHash);
+setNavH(); fromHash();
+})();
+</script>
+<script id="bk-kit">
+/* ===== Baustein QR-Code + Auswertung als PDF (einheitlich nach Leitfaden, keine Bibliotheken) ===== */
+(()=>{
+'use strict';
+const QR=(()=>{
+  const ECC=[7,10,15,20,26,18,20,24,30,18],NB=[1,1,1,1,1,2,2,2,2,4];
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+  const dataCw=v=>Math.floor(raw(v)/8)-ECC[v-1]*NB[v-1];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+  const divisor=d=>{const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r};
+  const rem=(data,div)=>{const r=new Array(div.length).fill(0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>{r[i]^=mul(c,f)})}return r};
+  const bit=(x,i)=>((x>>>i)&1)!==0;
+  function make(text){
+    const bytes=[...new TextEncoder().encode(text)];
+    let ver=0;for(let v=1;v<=10;v++){if(4+(v<10?8:16)+8*bytes.length<=dataCw(v)*8){ver=v;break}}
+    if(!ver)throw new Error('Text zu lang');
+    const bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+    put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
+    const cap=dataCw(ver)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(let p=0xEC;bits.length<cap;p^=0xEC^0x11)put(p,8);
+    const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+    const nb=NB[ver-1],el=ECC[ver-1],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),div=divisor(el),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const e=rem(d,div);if(i<ns)d.push(0);blocks.push(d.concat(e))}
+    const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)all.push(b[i])});
+    const size=ver*4+17,m=[],fn=[];for(let i=0;i<size;i++){m.push(new Array(size).fill(false));fn.push(new Array(size).fill(false))}
+    const sf=(x,y,d)=>{m[y][x]=d;fn[y][x]=true};
+    for(let i=0;i<size;i++){sf(6,i,i%2===0);sf(i,6,i%2===0)}
+    const finder=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size)sf(xx,yy,d!==2&&d!==4)}};
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    let pos=[];if(ver>1){const n=Math.floor(ver/7)+2,step=Math.ceil((ver*4+4)/(n*2-2))*2;pos=[6];for(let p=size-7;pos.length<n;p-=step)pos.splice(1,0,p)}
+    pos.forEach((px,i)=>pos.forEach((py,j)=>{if((i===0&&j===0)||(i===0&&j===pos.length-1)||(i===pos.length-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)sf(px+dx,py+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}));
+    const fmt=mask=>{const d=(1<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412;
+      for(let i=0;i<=5;i++)sf(8,i,bit(b,i));sf(8,7,bit(b,6));sf(8,8,bit(b,7));sf(7,8,bit(b,8));for(let i=9;i<15;i++)sf(14-i,8,bit(b,i));
+      for(let i=0;i<8;i++)sf(size-1-i,8,bit(b,i));for(let i=8;i<15;i++)sf(8,size-15+i,bit(b,i));sf(8,size-8,true)};
+    fmt(0);
+    if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const c=bit(b,i),a=size-11+i%3,bb=Math.floor(i/3);sf(a,bb,c);sf(bb,a,c)}}
+    let k=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let v=0;v<size;v++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-v:v;if(!fn[y][x]&&k<all.length*8){m[y][x]=bit(all[k>>>3],7-(k&7));k++}}}
+    const MF=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply=mk=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!fn[y][x]&&MF[mk](x,y))m[y][x]=!m[y][x]};
+    const pen=()=>{let p=0;
+      for(let t=0;t<2;t++)for(let a=0;a<size;a++){let run=1;for(let b=1;b<size;b++){const c=t?m[b][a]:m[a][b],d=t?m[b-1][a]:m[a][b-1];if(c===d){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+      for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=m[y][x];if(c===m[y][x+1]&&c===m[y+1][x]&&c===m[y+1][x+1])p+=3}
+      let dark=0;m.forEach(r=>r.forEach(c=>{if(c)dark++}));p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p};
+    let best=0,bp=1e9;for(let mk=0;mk<8;mk++){apply(mk);fmt(mk);const p=pen();if(p<bp){bp=p;best=mk}apply(mk)}
+    apply(best);fmt(best);return m;
+  }
+  function svg(text,px){const m=make(text),n=m.length,q=4,tot=n+2*q;let d='';
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m[y][x])d+=`M${x+q},${y+q}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${tot} ${tot}" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="${tot}" height="${tot}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+  return{make,svg};
+})();
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const BK={runs:[],cfg:null,nm:'',ku:'',esc,today,_id:0};
+window.BK=BK;
+
+/* ---------- Diagramme für den Ausdruck: Helligkeit umkehren (weißer Hintergrund, dunkle Linien) ---------- */
+function invertCanvas(src){
+  const w=src.width,h=src.height;if(!w||!h)return '';
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.drawImage(src,0,0);
+  let d;try{d=x.getImageData(0,0,w,h)}catch(_){return ''}
+  const p=d.data;
+  for(let i=0;i<p.length;i+=4){
+    if(p[i+3]===0)continue;
+    const r=p[i],g=p[i+1],b=p[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(mx<46&&mx-mn<16){p[i]=p[i+1]=p[i+2]=255;continue}          // dunkler Hintergrund → weiß
+    const s=255-(mx+mn);                                             // Helligkeit spiegeln, Farbton behalten
+    const R=r+s,G=g+s,B=b+s;
+    p[i]=R<0?0:R>255?255:R;p[i+1]=G<0?0:G>255?255:G;p[i+2]=B<0?0:B>255?255:B;
+  }
+  x.putImageData(d,0,0);
+  return c.toDataURL('image/png');
+}
+/* Linienfarbe wie im invertierten Diagramm (für Legenden) */
+BK.ink=hex=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(hex).trim());if(!m)return hex;const n=parseInt(m[1],16),r=n>>16,g=(n>>8)&255,b=n&255,s=255-(Math.max(r,g,b)+Math.min(r,g,b));
+  return '#'+[r+s,g+s,b+s].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')};
+BK.cimg=cv=>{try{return cv&&cv.width?invertCanvas(cv):''}catch(_){return ''}};
+const SVGP=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','font-style','text-anchor','dominant-baseline','visibility','display','letter-spacing'];
+BK.simg=svg=>new Promise(res=>{
+  try{
+    const r=svg.getBoundingClientRect(),W=Math.max(1,Math.round(r.width||svg.clientWidth||300)),H=Math.max(1,Math.round(r.height||svg.clientHeight||200));
+    const cl=svg.cloneNode(true),a=[svg,...svg.querySelectorAll('*')],b=[cl,...cl.querySelectorAll('*')];
+    a.forEach((n,i)=>{const cs=getComputedStyle(n);b[i].setAttribute('style',SVGP.map(k=>k+':'+cs.getPropertyValue(k)).join(';'))});
+    cl.setAttribute('width',W);cl.setAttribute('height',H);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    if(!cl.getAttribute('viewBox')&&svg.viewBox&&svg.viewBox.baseVal&&svg.viewBox.baseVal.width){const v=svg.viewBox.baseVal;cl.setAttribute('viewBox',`${v.x} ${v.y} ${v.width} ${v.height}`)}
+    const im=new Image(),sc=2;
+    im.onload=()=>{const c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const x=c.getContext('2d');x.scale(sc,sc);x.drawImage(im,0,0,W,H);res(invertCanvas(c))};
+    im.onerror=()=>res('');
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));
+  }catch(_){res('')}
+});
+BK.imgTag=(src,alt)=>src?`<img class="bk-img" src="${src}" alt="${esc(alt||'Diagramm')}">`:'<p class="bk-small">Diagramm nicht verfügbar.</p>';
+BK.leg=items=>items&&items.length?`<div class="bk-leg">${items.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`:'';
+/* Tabelle der Seite sauber übernehmen (ohne Knöpfe, Eingaben als Text) */
+BK.tbl=(t,opt)=>{
+  opt=opt||{};if(!t)return '';
+  const c=t.cloneNode(true);
+  c.querySelectorAll('button,script,.empty-hint').forEach(n=>{const tr=n.closest('tr');if(n.classList.contains('empty-hint')&&tr)tr.remove();else n.remove()});
+  c.querySelectorAll('input,select,textarea').forEach(n=>{const v=n.tagName==='SELECT'?(n.options[n.selectedIndex]||{}).text:(n.type==='checkbox'?(n.checked?'✓':''):n.value);n.replaceWith(document.createTextNode(v||''))});
+  c.querySelectorAll('[style]').forEach(n=>{n.style.color='';n.style.background='';n.style.backgroundColor=''});
+  c.removeAttribute('id');c.className='bk-t';
+  if(opt.reverse){const tb=c.tBodies[0];if(tb)[...tb.rows].reverse().forEach(r=>tb.appendChild(r))}
+  const rows=c.tBodies[0]?c.tBodies[0].rows.length:0;
+  if(!rows&&opt.emptyText)return `<p class="bk-small">${opt.emptyText}</p>`;
+  return c.outerHTML;
+};
+BK.condRows=list=>`<table class="bk-t"><tbody>${list.filter(x=>x&&x[1]!==''&&x[1]!=null).map(([k,v])=>`<tr><th style="width:42%">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
+BK.sec=(h,body,long)=>`<div class="bk-sec${long?' bk-long':''}">${h?`<h3 class="bk-h3">${h}</h3>`:''}${body}</div>`;
+
+/* Reiter kurz sichtbar machen, Diagramme neu zeichnen lassen (resize), fn ausführen, zurücksetzen */
+BK.showing=(panels,fn)=>{
+  panels=(Array.isArray(panels)?panels:[panels]).map(p=>typeof p==='string'?document.querySelector(p):p).filter(Boolean);
+  const keep=panels.map(p=>p.style.display);panels.forEach(p=>p.style.display='block');
+  window.dispatchEvent(new Event('resize'));
+  let r;try{r=fn()}finally{panels.forEach((p,i)=>p.style.display=keep[i]);window.dispatchEvent(new Event('resize'))}
+  return r;
+};
+BK.ro=sel=>[...document.querySelectorAll(sel||'.readout')].filter(r=>r.querySelector('.k')&&r.querySelector('.v')).map(r=>[r.querySelector('.k').innerHTML,r.querySelector('.v').innerHTML]);
+BK.COL=['#4fd1c5','#ffb454','#7fd68a','#e4785b','#b79cf2','#6cb6ff','#f2a3c7','#c9d36a'];
+
+/* Einstellungen der linken Spalte als Tabelle (sichtbare Bereiche, ohne Grundlagen/Darstellung/Beispiele) */
+BK.side=(root,skip)=>{
+  root=typeof root==='string'?document.querySelector(root):(root||document.querySelector('.sidebar'));const rows=[];if(!root)return rows;
+  skip=skip||/^(Darstellung|Beispiel|Diagramm|Grundlagen)/;
+  const vis=e=>e&&e.offsetParent!==null&&!e.closest('[hidden]');
+  root.querySelectorAll('section.block').forEach(sec=>{
+    if(!vis(sec)||sec.querySelector('.gl-toggle'))return;
+    const h2=sec.querySelector('h2'),h=h2?h2.firstChild.textContent.trim():'';if(skip.test(h))return;
+    sec.querySelectorAll('.mode-toggle,.seg').forEach(mt=>{if(!vis(mt))return;const a=mt.querySelector('button.active,button.on');if(a)rows.push([h,a.textContent.trim()])});
+    sec.querySelectorAll('select').forEach(x=>{if(!vis(x))return;const lab=x.id&&sec.querySelector('label[for="'+x.id+'"]');rows.push([(lab?lab.textContent:h).trim(),x.selectedOptions[0]?x.selectedOptions[0].text:''])});
+    sec.querySelectorAll('.row').forEach(r=>{if(!vis(r))return;const l=r.querySelector('label'),v=r.querySelector('.val');if(l&&v)rows.push([l.textContent.trim(),v.textContent.trim()])});
+    sec.querySelectorAll('label.sw').forEach(sw=>{if(!vis(sw))return;const i=sw.querySelector('input'),t=sw.querySelector('.sw-text');if(!i||!t)return;rows.push([t.childNodes[0].textContent.trim(),i.checked?'ein':'aus'])});
+  });
+  return rows.map(([k,v])=>[BK.esc(k),BK.esc(v)]);
+};
+
+/* ---------- QR-Schaltfläche ---------- */
+BK.qr=(url,what)=>{
+  const hd=document.querySelector('header');if(!hd||document.querySelector('.bk-qr'))return;
+  const b=el('button','bk-qr','<span class="bk-qs"></span><span><b>Auf dem Mobilgerät öffnen</b>QR-Code antippen zum Vergrößern</span>');
+  b.type='button';b.title='QR-Code vergrößern';b.setAttribute('aria-haspopup','dialog');
+  const st=hd.querySelector('#statusBadge,#status,.status'),grp=el('div','bk-hr');
+  if(st&&st.parentNode===hd){hd.insertBefore(grp,st);grp.appendChild(b);grp.appendChild(st)}else{hd.appendChild(grp);grp.appendChild(b)}
+  b.querySelector('.bk-qs').innerHTML=QR.svg(url,66);
+  const ov=el('div','bk-ov',`<div class="bk-qrbox" role="dialog" aria-modal="true" aria-label="QR-Code zu dieser Seite"><div class="bk-qbig"></div><p class="bk-url">${esc(decodeURI(url.replace(/^https?:\/\//,'')))}</p><p class="bk-qhint">Mit der Kamera scannen, um diese ${esc(what||'Simulation')} auf dem eigenen Gerät zu öffnen.</p><button type="button" class="bk-b bk-qclose">Schließen</button></div>`);
+  document.body.appendChild(ov);ov.querySelector('.bk-qbig').innerHTML=QR.svg(url,520);
+  const open=()=>{ov.classList.add('open');ov.querySelector('.bk-qclose').focus()},shut=()=>{ov.classList.remove('open');b.focus()};
+  b.addEventListener('click',open);ov.querySelector('.bk-qclose').addEventListener('click',shut);
+  ov.addEventListener('click',e=>{if(e.target===ov)shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))shut()});
+};
+
+/* ---------- Läufe ---------- */
+BK.addRun=r=>{if(!r)return;r.id=++BK._id;BK.runs.push(r);if(BK.runs.length>(BK.cfg&&BK.cfg.maxRuns||16))BK.runs.shift();return r};
+BK.clearRuns=()=>{BK.runs=[]};
+
+/* ---------- Dialog „Auswertung als PDF“ ---------- */
+let dlg,C=null,cur=[];
+function hostEl(){
+  let h=C.printHost?document.querySelector(C.printHost):document.getElementById('bkPrint');
+  if(!h){h=el('div');h.id='bkPrint';document.body.appendChild(h)}
+  h.classList.add('bk-print-host');return h;
+}
+function ensure(){
+  if(dlg)return;
+  dlg=el('div','bk-ov',`<div class="bk-dlg" role="dialog" aria-modal="true" aria-labelledby="bkDlgT">
+    <div class="bk-dhead"><h2 id="bkDlgT">Auswertung als PDF</h2><button type="button" class="bk-x" aria-label="Schließen">×</button></div>
+    <div class="bk-dh" id="bkSelH"></div>
+    <div id="bkSel"></div>
+    <div class="bk-runs" id="bkOpts"></div>
+    <div class="bk-dh">Angaben (optional)</div>
+    <div class="bk-row"><input id="bkName" placeholder="Name" autocomplete="off" maxlength="60" aria-label="Name"><input id="bkKurs" placeholder="Kurs" autocomplete="off" maxlength="40" aria-label="Kurs"></div>
+    <p class="bk-hint" id="bkHint"></p>
+    <p class="bk-hint"><b>So speicherst du das PDF:</b> Nach „PDF erstellen“ öffnet sich der Druckdialog des Browsers. Dort als Drucker bzw. Ziel <b>„Als PDF speichern“</b> wählen und auf „Speichern“ tippen (am iPad: Teilen → „In Dateien sichern“). Es wird nichts gedruckt oder übertragen.</p>
+    <div class="bk-btns"><button type="button" class="bk-b pri" id="bkGo">PDF erstellen</button><button type="button" class="bk-b" id="bkCancel">Abbrechen</button></div></div>`);
+  document.body.appendChild(dlg);
+  const shut=()=>dlg.classList.remove('open');
+  dlg.querySelector('.bk-x').addEventListener('click',shut);dlg.querySelector('#bkCancel').addEventListener('click',shut);
+  dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open')){e.stopPropagation();shut()}},true);
+  dlg.querySelector('#bkSel').addEventListener('change',()=>{if(C&&C.sim)dlg.querySelector('#bkGo').disabled=!dlg.querySelector('#bkSel input:checked')});
+  dlg.querySelector('#bkGo').addEventListener('click',go);
+  window.addEventListener('afterprint',()=>document.body.classList.remove('bk-pr'));
+}
+BK.open=over=>{
+  C=Object.assign({},BK.cfg,over||{});ensure();
+  const sel=dlg.querySelector('#bkSel'),btn=dlg.querySelector('#bkGo');
+  dlg.querySelector('#bkSelH').textContent=C.sim?'Welche Läufe sollen ins PDF?':'Statistik';
+  sel.className=C.sim?'bk-runs':'bk-stat';
+  const oe=dlg.querySelector('#bkOpts');
+  oe.innerHTML=C.sim&&C.opts?C.opts.map(o=>`<label><input type="checkbox" data-opt="${o.id}"${o.checked===false?'':' checked'}><span>${o.label}</span></label>`).join(''):'';
+  dlg.querySelector('#bkHint').innerHTML=C.hint||'';
+  if(C.sim){
+    cur=runList();
+    sel.innerHTML=cur.length?cur.map(r=>`<label><input type="checkbox" value="${esc(r.id)}" checked><i style="background:${r.color||'var(--teal,#4fd1c5)'}"></i><span>${r.label}</span></label>`).join(''):`<p class="bk-none">${C.noRuns||'Noch kein Lauf abgeschlossen.'}</p>`;
+    btn.disabled=!cur.length;
+  }else{
+    const s=C.stats();
+    sel.innerHTML=s.items.map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join('');
+    btn.disabled=!s.ready;
+  }
+  dlg.querySelector('#bkName').value=BK.nm;dlg.querySelector('#bkKurs').value=BK.ku;
+  dlg.classList.add('open');setTimeout(()=>btn.focus(),30);
+};
+const runList=()=>{let l=C.runs?C.runs():BK.runs.slice();if(C.live){const lv=C.live();if(lv){lv.id=lv.id||'live';l=l.concat([lv])}}return l};
+async function go(){
+  const c=C,btn=dlg.querySelector('#bkGo');
+  BK.nm=dlg.querySelector('#bkName').value.trim().slice(0,60);BK.ku=dlg.querySelector('#bkKurs').value.trim().slice(0,40);
+  btn.disabled=true;
+  let body='';
+  try{
+    if(c.sim){
+      const ids=[...dlg.querySelectorAll('#bkSel input:checked')].map(i=>i.value);
+      const runs=cur.filter(r=>ids.includes(String(r.id)));
+      const opts={};dlg.querySelectorAll('#bkOpts input').forEach(i=>{opts[i.dataset.opt]=i.checked});
+      if(c.pre)body+=await c.pre(runs,opts);
+      for(const r of runs){const h=await (typeof r.html==='function'?r.html():r.html);body+=`<div class="bk-run"><h2 class="bk-h2">${r.label}</h2>${h||''}</div>`}
+      if(c.extra)body+=await c.extra(runs);
+    }else{
+      const s=c.stats();
+      body+=`<h2 class="bk-h2">Statistik</h2><table class="bk-sum"><tbody>${s.items.map(([k,v],i)=>i%2?'':`<tr><td>${k}:</td><td><b>${v}</b></td>${s.items[i+1]?`<td>${s.items[i+1][0]}:</td><td><b>${s.items[i+1][1]}</b></td>`:''}</tr>`).join('')}</tbody></table>`;
+      if(s.note)body+=`<p class="bk-small">${s.note}</p>`;
+      body+=await c.build();
+    }
+  }catch(err){body+=`<p>Fehler beim Erstellen: ${esc(err.message)}</p>`}
+  const host=hostEl();
+  host.innerHTML=`<div class="bk-sheet"><div class="bk-kick">${esc(c.kick||(c.sim?'Simulation':'Übung'))}</div><h1 class="bk-h1">${c.printTitle}</h1>
+  <table class="bk-meta"><tr><td>Name: <span class="bk-line">${esc(BK.nm)}&nbsp;</span></td><td>Kurs: <span class="bk-line">${esc(BK.ku)}&nbsp;</span></td><td>Datum: <span class="bk-line">${today()}&nbsp;</span></td></tr></table>
+  ${body}
+  <div class="bk-foot">${c.footName} V${c.version} · Bastian Baumgart · deutsch.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0${c.sim||c.simNote?' · Simulierte Daten zu Lehrzwecken':''}</div></div>`;
+  dlg.classList.remove('open');btn.disabled=false;
+  document.body.classList.add('bk-pr');
+  const imgs=[...host.querySelectorAll('img')].filter(i=>!i.complete);
+  await Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r})));
+  setTimeout(()=>window.print(),80);
+}
+
+/* ---------- Einrichtung ---------- */
+BK.button=(p,over)=>{
+  const c=Object.assign({},BK.cfg,over||{});
+  const b=el('button',(p.cls||c.btnClass||'btn')+' bk-pdfbtn',p.label||(c.sim?'Ausgabe als PDF':'Zusammenfassung als PDF'));b.type='button';
+  b.addEventListener('click',()=>BK.open(over));
+  const ref=typeof p.ref==='string'?document.querySelector(p.ref):p.ref;if(!ref)return b;
+  if(p.wrap){const w=el('div','bk-pdfrow');w.appendChild(b);ref.insertAdjacentElement(p.pos||'afterend',w)}
+  else ref.insertAdjacentElement(p.pos||'afterend',b);
+  return b;
+};
+BK.setup=cfg=>{
+  BK.cfg=cfg;
+  if(cfg.url)BK.qr(cfg.url,cfg.what||(cfg.sim?'Simulation':'Übung'));
+  (cfg.buttons||[]).forEach(p=>BK.button(p,p.over));
+};
+
+/* Aufgaben mit richtiger Lösung und Vermerk, ob richtig gelöst */
+const VERD={first:['ok','✓ richtig gelöst – im 1. Versuch'],clean:['ok','✓ richtig gelöst – ohne Fehlversuch'],ok:['ok','✓ richtig gelöst – nach Fehlversuch'],help:['ok','✓ richtig gelöst – mit Hilfen'],
+  shown:['bad','✗ nicht selbst gelöst – Lösung angesehen'],selfbad:['bad','✗ nicht richtig gelöst (Selbstkontrolle: Fehler)'],bad:['bad','✗ nicht richtig gelöst'],open:['open','– nicht beendet (abgebrochen)']};
+BK.verdict=(st,tries)=>{const v=VERD[st]||['open',String(st||'–')];let t=v[1];if(st==='ok'&&tries>1)t='✓ richtig gelöst – nach '+(tries-1)+' Fehlversuch'+(tries>2?'en':'');return {cls:v[0],txt:t}};
+BK.tasks=list=>{
+  list=(list||[]).filter(Boolean).slice().sort((a,b)=>(a.no||0)-(b.no||0));
+  if(!list.length)return '<p class="bk-small">Keine Aufgaben bearbeitet.</p>';
+  const n={ok:0,bad:0,open:0};list.forEach(i=>n[BK.verdict(i.st,i.tries).cls]++);
+  return `<h2 class="bk-h2">Aufgaben mit Lösung</h2><p class="bk-small">${list.length} Aufgabe${list.length>1?'n':''}: ${n.ok} richtig gelöst · ${n.bad} nicht richtig gelöst bzw. Lösung angesehen · ${n.open} nicht beendet. Zu jeder Aufgabe steht die richtige Lösung.</p>`
+   +list.map(i=>{const v=BK.verdict(i.st,i.tries);return `<div class="bk-sec bk-task bk-task-${v.cls}"><div class="bk-tk"><span><b>Aufgabe ${i.no}</b>${i.kind?' · '+i.kind:''}</span><span class="bk-v bk-v-${v.cls}">${v.txt}</span></div>
+     ${i.task?`<div class="bk-tq">${i.task}</div>`:''}<div class="bk-sol"><span class="bk-sl">Richtige Lösung</span><div class="bk-sb">${i.sol||'–'}</div></div>${i.note?`<div class="bk-tnote">${i.note}</div>`:''}</div>`}).join('');
+};
+
+/* ---------- Trainer mit Zählern und Verlauf (DOM-basiert) ---------- */
+BK.trainer=o=>{
+  const $=id=>document.getElementById(id),n=id=>{const e=$(id);return e?(parseInt(e.textContent,10)||0):0};
+  const fid=o.firstId||'roFirst';
+  const stats=()=>{
+    const so=n('roSolved'),fi=n(fid),se=n('roStreak'),sh=n('roShown'),done=so+sh,q=done?Math.round(fi/done*100):null;
+    return{ready:done>0,items:[['Aufgaben gelöst',so],[o.firstLabel||'beim 1. Versuch richtig',fi],['Serie',se],['Lösung angesehen',sh],['<b>Erfolgsquote</b>',q===null?'–':q+' %']],
+      note:`Erfolgsquote = Anteil der abgeschlossenen Aufgaben (gelöst oder Lösung angesehen), die ${o.firstLabel?'„'+o.firstLabel+'“ waren':'beim ersten Prüfen richtig waren'}. Aufgaben mit „Lösung zeigen“ zählen nicht als richtig.`};
+  };
+  const hb=$(o.histId||'histBody');
+  const bar=$('roSolved')&&$('roSolved').closest('.readout-bar');
+  BK.setup(Object.assign({sim:false,stats,
+    hint:'Die Auswertung enthält alle bearbeiteten Aufgaben aus dem Verlauf mit Ergebnis und Bewertung sowie die Statistik mit der Erfolgsquote.',
+    buttons:bar?[{ref:bar,wrap:true}]:[],
+    build:()=>(o.items?BK.tasks(o.items()):`<h2 class="bk-h2">Bearbeitete Aufgaben</h2><div class="bk-sec bk-long">${BK.tbl(hb&&hb.closest('table'),{reverse:o.reverse!==false,emptyText:'Keine Aufgaben im Verlauf.'})}</div>`)+(o.after?o.after():'')},o));
+};
+})();
+
+</script>
+<script id="bk-page">
+BK.trainer({url:'https://deutsch.mail-baumgart.de/Literatur/Epochen.html',what:'Übung',footName:'Literarische Epochen',version:'1.0',printTitle:'Literarische Epochen – Zusammenfassung',
+  hint:'Die Auswertung enthält jede bearbeitete Aufgabe mit der richtigen Lösung, einer kurzen Begründung und dem Vermerk, ob sie richtig gelöst wurde, sowie die Statistik mit der Erfolgsquote.',
+  items:()=>(globalThis.__epHist||[]).map(h=>({no:h.no,st:h.st,tries:h.tries,kind:h.kind,task:h.task,sol:h.sol}))});
+</script>
+</body>
+</html>

@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sätze bilden (Übung)</title>
+<style>
+:root{
+  --bg:#14171a; --panel:#1b1f23; --panel-alt:#20252a; --raise:#262c32;
+  --line:#31383e; --line-soft:#262c31;
+  --text:#e7e4dd; --text-dim:#9aa2a9; --text-faint:#5f6870;
+  --amber:#ffb454; --amber-dim:#8a6535;
+  --teal:#4fd1c5; --teal-dim:#2c5b56;
+  --good:#7fd68a;
+  --danger:#e4785b; --danger-dim:#6b3a2d;
+  --screen:#0e1113;
+  --radius:3px;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html,body{height:100%;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; -webkit-font-smoothing:antialiased;}
+.mono{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-variant-numeric:tabular-nums;}
+h1,h2,h3{font-weight:600; margin:0;}
+
+header{padding:22px 28px 18px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+header h1{font-size:20px; letter-spacing:.2px;}
+header .tag{color:var(--text-dim); font-size:13.5px;}
+header .status{margin-left:auto; font-size:12.5px; padding:4px 10px; border:1px solid var(--line); border-radius:20px; color:var(--text-dim); display:flex; align-items:center; gap:7px;}
+header .status .dot{width:7px;height:7px;border-radius:50%;background:var(--text-faint);}
+header .status.running .dot{background:var(--amber); box-shadow:0 0 6px var(--amber);}
+header .status.running{color:var(--amber); border-color:var(--amber-dim);}
+header .status.done .dot{background:var(--teal); box-shadow:0 0 6px var(--teal);}
+header .status.done{color:var(--teal); border-color:var(--teal-dim);}
+.back-btn{display:inline-flex; align-items:center; gap:6px; align-self:center; color:var(--text-dim); font-size:13px; text-decoration:none; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel-alt); padding:5px 11px 5px 9px; white-space:nowrap;}
+.back-btn:hover{color:var(--text); border-color:var(--text-faint);}
+.back-btn:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+.back-btn .ar{color:var(--teal); font-size:14px; line-height:1;}
+.guide-link{color:var(--teal); font-size:13.5px; text-decoration:none; border-bottom:1px solid var(--teal-dim); padding-bottom:1px;}
+.guide-link:hover{border-bottom-color:var(--teal);}
+@media (max-width:600px){ header{padding:18px 16px 14px;} }
+
+.modal-backdrop{display:none; position:fixed; inset:0; background:rgba(8,10,12,.7); z-index:100; align-items:center; justify-content:center; padding:24px 16px;}
+.modal-backdrop.open{display:flex;}
+.modal-box{background:var(--panel); border:1px solid var(--line); border-radius:5px; width:100%; max-width:640px; max-height:82vh; overflow-y:auto; padding:22px 26px 26px;}
+.modal-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+.modal-head h2{font-size:17px;}
+.modal-close{background:none; border:none; color:var(--text-dim); font-size:22px; line-height:1; cursor:pointer; padding:2px 6px;}
+.modal-close:hover{color:var(--text);}
+.modal-body h3{font-size:13.5px; color:var(--amber); margin:18px 0 6px; font-weight:600;}
+.modal-body h3:first-child{margin-top:0;}
+.modal-body p, .modal-body li{font-size:13.5px; line-height:1.6; color:var(--text-dim); margin:0 0 6px;}
+.modal-body ol{padding-left:20px; margin:0 0 6px;}
+.modal-body ul{padding-left:18px; margin:0 0 6px;}
+.modal-body strong{color:var(--text); font-weight:600;}
+.modal-body em{color:var(--text); font-style:italic;}
+.cl-ver{display:flex; align-items:baseline; gap:10px; margin:18px 0 6px;}
+.cl-ver:first-child{margin-top:0;}
+.cl-ver .v{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:13px; color:var(--amber); border:1px solid var(--amber-dim); border-radius:var(--radius); padding:1px 7px;}
+.cl-ver .d{font-size:12px; color:var(--text-faint);}
+.ex-box{font-family:var(--serif); font-size:14.5px; color:var(--text); background:var(--screen); border:1px solid var(--line-soft); border-radius:4px; padding:10px 12px; margin:6px 0 8px; line-height:1.7;}
+
+.wrap{display:grid; grid-template-columns: 330px 1fr; gap:0; align-items:start;}
+@media (max-width:920px){ .wrap{grid-template-columns:1fr;} }
+.sidebar{border-right:1px solid var(--line); padding:20px 20px 60px; max-height:calc(100vh - 70px); overflow-y:auto;}
+@media (max-width:920px){ .sidebar{border-right:none; border-bottom:1px solid var(--line); max-height:none; padding-bottom:24px;} }
+.main{padding:20px 24px 60px; min-width:0;}
+@media (max-width:600px){ .sidebar{padding:18px 16px 24px;} .main{padding:18px 16px 50px;} }
+@media (min-width:921px){
+  .sidebar{position:sticky; top:0; align-self:start; height:calc(100vh - var(--hdr, 70px)); height:calc(100dvh - var(--hdr, 70px)); max-height:none; overflow-y:auto; overscroll-behavior:contain; background:var(--bg);}
+}
+
+section.block{margin-bottom:26px;}
+.block h2{font-size:12.5px; color:var(--text-dim); font-weight:600; padding-bottom:8px; border-bottom:1px solid var(--line-soft); margin-bottom:14px; letter-spacing:.2px;}
+.sub-label{font-size:13px; color:var(--text-dim); margin:0 0 6px;}
+
+.mode-toggle{display:flex; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:16px;}
+.mode-toggle button{flex:1; background:var(--panel-alt); color:var(--text-dim); border:none; padding:8px 4px; font-size:12.5px; cursor:pointer; font-family:inherit; min-width:0;}
+.mode-toggle button + button{border-left:1px solid var(--line);}
+.mode-toggle button.active{background:var(--teal-dim); color:var(--text);}
+.mode-toggle button:focus-visible{outline:2px solid var(--teal); outline-offset:-2px;}
+.mode-toggle.big button{padding:10px 4px; font-size:13px; font-weight:500;}
+
+.cls-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:16px;}
+.cls-grid button{display:flex; align-items:center; gap:9px; background:var(--panel-alt); border:1px solid var(--line); border-radius:var(--radius); color:var(--text-dim); padding:10px 10px; font-size:13px; font-weight:500; font-family:inherit; cursor:pointer; text-align:left; line-height:1.3;}
+.cls-grid button:hover{border-color:var(--text-faint);}
+.cls-grid button:focus-visible{outline:2px solid var(--teal); outline-offset:1px;}
+.cls-grid .box{width:16px; height:16px; flex:none; border:1.5px solid var(--text-faint); border-radius:3px; display:inline-flex; align-items:center; justify-content:center; font-size:11px; line-height:1; color:transparent;}
+.cls-grid button.active{background:var(--teal-dim); border-color:var(--teal-dim); color:var(--text);}
+.cls-grid button.active .box{background:var(--teal); border-color:var(--teal); color:#0d1614; font-weight:700;}
+.cls-all{display:flex; gap:8px; margin:-8px 0 16px;}
+.cls-all button{background:none; border:none; color:var(--teal); font:inherit; font-size:12px; padding:2px 0; cursor:pointer; border-bottom:1px solid var(--teal-dim);}
+
+.btn{border-radius:var(--radius); border:1px solid var(--line); background:var(--panel-alt); color:var(--text); font-size:13px; padding:8px 14px; cursor:pointer; font-family:inherit; font-weight:500;}
+.btn:hover{border-color:var(--text-faint);}
+.btn.primary{background:var(--teal); border-color:var(--teal); color:#0d1614;}
+.btn.primary:hover{filter:brightness(1.08);}
+.btn.ghost{background:transparent;}
+.btn:disabled{opacity:.4; cursor:not-allowed;}
+.btn:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+
+.lib-wrap{border:1px solid var(--line-soft); border-radius:4px; overflow:hidden;}
+.lib-table{width:100%; border-collapse:collapse; font-size:12.5px;}
+.lib-table td{padding:6px 8px; border-bottom:1px solid var(--line-soft); color:var(--text-dim); vertical-align:top; line-height:1.45;}
+.lib-table td.k{color:var(--amber); white-space:nowrap; font-weight:500;}
+.lib-table td em{color:var(--text); font-style:normal; font-family:var(--serif);}
+.lib-table tr.grp td{color:var(--text-faint); font-size:10.5px; letter-spacing:.4px; text-transform:uppercase; padding-top:10px; background:var(--bg);}
+.lib-table tr:last-child td{border-bottom:none;}
+.note{font-size:12px; color:var(--text-faint); line-height:1.5; margin-top:10px; max-width:62ch;}
+
+/* Aufgabe */
+.screen-card{border:1px solid var(--line); background:var(--screen); border-radius:4px; padding:14px 14px 6px;}
+.screen-top{display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+.task-meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;}
+.task-num{font-size:11.5px; color:var(--text-faint);}
+.chip{font-size:11px; padding:2px 8px; border-radius:20px; border:1px solid var(--line); color:var(--text-dim);}
+.chip.l1{color:var(--good); border-color:#35573a;}
+.chip.l2{color:var(--amber); border-color:var(--amber-dim);}
+.chip.l3{color:var(--danger); border-color:var(--danger-dim);}
+.chip.tp{color:var(--teal); border-color:var(--teal-dim);}
+.task-ctx{font-size:13px; color:var(--text-dim); margin:2px 0 0;}
+
+.sent-wrap{border:1px solid var(--line-soft); border-radius:4px; background:var(--panel); margin:10px 0 12px; padding:18px 18px 16px; position:relative;}
+.sent-wrap .lbl{position:absolute; left:10px; top:6px; font-size:10.5px; color:var(--text-faint); letter-spacing:.3px;}
+.sent{font-family:var(--serif); font-size:20px; line-height:2.35; color:var(--text); padding-top:6px; overflow-wrap:break-word;}
+@media (max-width:600px){ .sent{font-size:18px; line-height:2.3;} }
+.gap{display:inline-flex; border:1px solid var(--line); border-radius:5px; overflow:hidden; vertical-align:baseline; margin:0 1px; position:relative; line-height:1.35; white-space:nowrap;}
+.gap .opt{background:var(--panel-alt); border:none; color:var(--text-dim); font-family:var(--serif); font-size:18px; padding:2px 9px; cursor:pointer; touch-action:manipulation;}
+.gap .opt + .opt{border-left:1px solid var(--line);}
+.gap .opt:hover{color:var(--text);}
+.gap .opt.sel{background:var(--teal-dim); color:var(--text);}
+.gap .opt:focus-visible{outline:2px solid var(--teal); outline-offset:-2px;}
+.gap.bad{border-color:var(--danger); box-shadow:0 0 0 1px var(--danger-dim);}
+.gap.bad .opt.sel{background:var(--danger-dim);}
+.gn{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:11px; color:var(--amber); vertical-align:super; margin-left:1px; line-height:0;}
+.slot{display:inline-block; width:13px; height:1.05em; margin:0 1px 0 0; vertical-align:-0.12em; border:none; background:transparent; border-bottom:2px dotted var(--line); cursor:pointer; color:var(--amber); font-family:var(--serif); font-size:22px; font-weight:700; padding:0; line-height:.6; text-align:left; touch-action:manipulation;}
+.slot:hover{border-bottom-color:var(--teal); background:rgba(79,209,197,.08);}
+.slot:focus-visible{outline:2px solid var(--teal); outline-offset:1px;}
+.slot.on{border-bottom-color:transparent;}
+.slot.bad{color:var(--danger);}
+.slot.hint{border-bottom:2px solid var(--amber);}
+.w{background:none; border:none; color:inherit; font:inherit; padding:0 1px; margin:0; cursor:pointer; border-radius:3px; line-height:inherit; touch-action:manipulation;}
+.w:hover{background:var(--panel-alt);}
+.w:focus-visible{outline:2px solid var(--teal); outline-offset:1px;}
+.w.mk{color:var(--amber); text-decoration:line-through; text-decoration-thickness:2px;}
+.w.bad{color:var(--danger); text-decoration-color:var(--danger);}
+.w.hint{box-shadow:inset 0 -2px 0 var(--amber);}
+.fix{color:var(--teal);}
+.fix.mine{color:var(--good);}
+.fixold{color:var(--text-faint); text-decoration:line-through; font-size:.82em; margin-right:4px;}
+.cm{color:var(--teal); font-weight:700;}
+.cm.opt{color:var(--text-faint); font-weight:400;}
+
+.check-row{display:flex; align-items:center; gap:10px; margin:2px 0 4px;}
+.check-row .btn{background:var(--panel-alt); border-color:var(--teal); color:var(--teal); padding:9px 22px; font-weight:600;}
+.check-row .btn:hover:not(:disabled){background:var(--teal-dim); color:var(--text);}
+.feedback{display:flex; flex-direction:column; gap:6px; margin:14px 0 4px;}
+.fb{font-size:13px; line-height:1.5; padding:8px 11px; border-radius:4px; border:1px solid var(--line-soft); background:var(--panel);}
+.fb.good{color:var(--good); border-color:#35573a;}
+.fb.bad{color:var(--danger); border-color:var(--danger-dim);}
+.fb.hint{color:var(--amber); border-color:var(--amber-dim);}
+.fb.info{color:var(--text-dim);}
+.fb ol{margin:4px 0 0; padding-left:20px;}
+.fb li{margin-bottom:3px;}
+.fb em{font-family:var(--serif); font-style:normal; color:var(--text);}
+
+.readout-bar{display:flex; gap:26px; padding:12px 4px 12px; flex-wrap:wrap; border-top:1px solid var(--line-soft); margin-top:12px;}
+.readout{display:flex; flex-direction:column; gap:2px;}
+.readout .k{font-size:10.5px; color:var(--text-faint);}
+.readout .v{font-size:15px; color:var(--amber);}
+
+.tabs{display:flex; gap:2px; margin:26px 0 0; border-bottom:1px solid var(--line); overflow-x:auto;}
+.tabs button{background:none; border:none; color:var(--text-dim); font-size:13px; padding:9px 4px; margin-right:22px; cursor:pointer; font-family:inherit; border-bottom:2px solid transparent; font-weight:500; white-space:nowrap;}
+.tabs button.active{color:var(--text); border-bottom-color:var(--amber);}
+.tabpanel{display:none; padding-top:18px;}
+.tabpanel.active{display:block;}
+.empty-hint{color:var(--text-faint); font-size:13px; padding:22px 4px;}
+
+.solution{font-family:var(--serif); font-size:18px; line-height:1.8; color:var(--text); background:var(--panel); border:1px solid var(--line-soft); border-radius:4px; padding:12px 14px; margin-bottom:12px;}
+.solution mark{background:none; color:var(--teal); font-weight:600;}
+.solution mark.o{color:var(--text-faint); font-weight:400;}
+.steps{display:flex; flex-direction:column; border:1px solid var(--line-soft); border-radius:4px; background:var(--screen);}
+.step{display:grid; grid-template-columns:28px 170px 1fr; gap:10px; padding:10px 14px; border-bottom:1px solid var(--line-soft); font-size:13.5px; line-height:1.55; align-items:baseline;}
+.step:last-child{border-bottom:none;}
+.step .n{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; color:var(--text-faint); font-size:12px;}
+.step .h{color:var(--text);}
+.step .h small{display:block; color:var(--text-faint); font-size:11.5px;}
+.step .b{color:var(--text-dim);}
+.step .b b{color:var(--amber); font-weight:600;}
+.step .b em{font-family:var(--serif); font-style:normal; color:var(--teal); font-size:15px;}
+.step .b .x{display:block; margin-top:3px; color:var(--text-faint); font-size:12.5px;}
+.step.no .h{color:var(--danger);}
+@media (max-width:600px){ .step{grid-template-columns:22px 1fr;} .step .b{grid-column:2;} }
+
+.table-wrap{overflow-x:auto; border:1px solid var(--line-soft); border-radius:4px;}
+table.hist{width:100%; border-collapse:collapse; font-size:12.8px;}
+table.hist thead th{text-align:left; font-weight:500; color:var(--text-faint); font-size:11px; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap;}
+table.hist td{padding:7px 8px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+table.hist td.st{white-space:nowrap;}
+table.hist td.sx{font-family:var(--serif); font-size:13.5px; color:var(--text-dim);}
+.s-first{color:var(--good);} .s-ok{color:var(--teal);} .s-help{color:var(--amber);} .s-shown{color:var(--danger);} .s-open{color:var(--text-faint); font-style:italic;}
+
+footer{padding:16px 28px 30px; color:var(--text-faint); font-size:11.5px; border-top:1px solid var(--line-soft); margin-top:10px;}
+footer p{margin:0;}
+footer a{color:var(--text-dim); text-decoration:none; border-bottom:1px solid var(--line);}
+footer a:hover{color:var(--text); border-bottom-color:var(--text-dim);}
+footer .footer-credit{margin-top:8px; color:var(--text-dim);}
+@media (max-width:600px){ footer{padding:16px 16px 30px;} }
+::-webkit-scrollbar{width:9px; height:9px;}
+::-webkit-scrollbar-thumb{background:var(--line); border-radius:5px;}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
+
+/* Grundlagen */
+.gl-toggle{display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; cursor:pointer; text-align:left; border:1px solid var(--teal-dim); border-radius:4px; background:var(--panel-alt); color:var(--text); font-size:14px; font-weight:600; font-family:inherit; touch-action:manipulation;}
+.gl-toggle:hover{border-color:var(--teal);}
+.gl-toggle:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+.gl-toggle .gl-n{font-size:12px; font-weight:400; color:var(--text-faint);}
+.gl-toggle .gl-ch{margin-left:auto; color:var(--teal); font-size:13px;}
+.gl-toggle .gl-ch::after{content:"▸";}
+.gl-toggle[aria-expanded="true"] .gl-ch::after{content:"▾";}
+.gl-panel{margin-top:8px;}
+.gl-list{display:flex; flex-direction:column; gap:6px;}
+.gl-item{display:flex; gap:10px; align-items:center; width:100%; text-align:left; padding:8px 11px; cursor:pointer; border:1px solid var(--line); border-radius:4px; background:var(--panel); color:var(--text); font-size:13px; font-family:inherit; font-weight:500; touch-action:manipulation;}
+.gl-item:hover{border-color:var(--text-faint); background:var(--panel-alt);}
+.gl-item:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+.gl-item .nr{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:11.5px; color:var(--amber); min-width:14px;}
+.gl-item .go{margin-left:auto; color:var(--text-faint); font-size:12px;}
+.gl-note{font-size:12px; color:var(--text-faint); line-height:1.5; margin:8px 0 0;}
+.modal-box.gl-wide{max-width:900px; width:100%; max-height:88vh; overflow-y:auto;}
+.gl-wide .gl-num{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:11.5px; color:var(--text-faint); margin-right:10px;}
+.gl-body p, .gl-body li{font-size:13.5px; line-height:1.6; color:var(--text-dim);}
+.gl-body p{margin:0 0 10px;}
+.gl-body ul, .gl-body ol{margin:0 0 12px; padding-left:22px;}
+.gl-body strong{color:var(--text); font-weight:600;}
+.gl-body em{font-family:var(--serif); font-style:normal; color:var(--text); font-size:14.5px;}
+.gl-body h4{font-size:13.5px; color:var(--amber); margin:16px 0 6px; font-weight:600;}
+.gl-tw{overflow-x:auto; margin:6px 0 12px; border:1px solid var(--line-soft); border-radius:4px;}
+.gl-table{width:100%; border-collapse:collapse; font-size:12.8px;}
+.gl-table th{text-align:left; font-weight:500; color:var(--text-faint); font-size:11.5px; padding:6px 9px; border-bottom:1px solid var(--line); background:var(--panel-alt);}
+.gl-table td{padding:6px 9px; border-bottom:1px solid var(--line-soft); color:var(--text-dim); vertical-align:top;}
+.gl-table tr:last-child td{border-bottom:none;}
+.gl-table td:first-child{color:var(--text);}
+.gl-steps{counter-reset:gls; list-style:none; padding-left:0 !important;}
+.gl-steps li{counter-increment:gls; position:relative; padding-left:30px; margin-bottom:6px;}
+.gl-steps li::before{content:counter(gls); position:absolute; left:0; top:1px; width:20px; height:20px; border-radius:50%; border:1px solid var(--teal-dim); color:var(--teal); font-size:11.5px; display:flex; align-items:center; justify-content:center; font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;}
+.gl-box{border:1px solid var(--line-soft); border-left:3px solid var(--teal); background:var(--panel-alt); border-radius:3px; padding:9px 12px; margin:8px 0 12px; font-size:13.5px; line-height:1.65; color:var(--text);}
+.gl-box.gl-warn{border-left-color:var(--amber);}
+.gl-ex{font-family:var(--serif); font-size:15px; line-height:1.75; color:var(--text); background:var(--screen); border:1px solid var(--line-soft); border-radius:4px; padding:9px 12px; margin:6px 0 12px;}
+.gl-ex b{color:var(--teal); font-weight:700;}
+.gl-ex s{color:var(--danger);}
+.gl-nav{display:flex; align-items:center; gap:10px; border-top:1px solid var(--line-soft); padding-top:14px; margin-top:16px;}
+.gl-nav .sp{flex:1; text-align:center; font-size:12px; color:var(--text-faint);}
+
+/* Satzbau: zusätzliche Bausteine */
+.bank-lbl{font-size:11px; color:var(--text-faint); margin:14px 0 6px; letter-spacing:.3px;}
+.build-line{min-height:58px; border:1px dashed var(--line); border-radius:4px; padding:8px 10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; background:var(--screen);}
+.build-line.empty::before{content:"Tippe unten die Wörter in der richtigen Reihenfolge an."; color:var(--text-faint); font-size:13px; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;}
+.bank{display:flex; flex-wrap:wrap; gap:6px;}
+.tw{background:var(--panel-alt); border:1px solid var(--line); color:var(--text); border-radius:5px; font-family:var(--serif); font-size:18px; padding:4px 11px; cursor:pointer; touch-action:manipulation; line-height:1.3;}
+.tw:hover{border-color:var(--text-faint);}
+.tw:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+.tw.placed{background:var(--teal-dim); border-color:var(--teal-dim);}
+.tw.bad{border-color:var(--danger); background:var(--danger-dim);}
+.tw.off{opacity:.3; text-decoration:line-through; cursor:default;}
+.tw.punct{min-width:30px; font-weight:700;}
+.built-preview{font-family:var(--serif); font-size:15px; color:var(--text-dim); margin-top:8px; min-height:1.4em;}
+.q-text{font-family:var(--serif); font-size:19px; line-height:1.6; color:var(--text);}
+.mc-grid{display:grid; grid-template-columns:1fr; gap:8px; margin-top:12px;}
+.mc-opt{text-align:left; background:var(--panel-alt); border:1px solid var(--line); color:var(--text); border-radius:var(--radius); padding:10px 12px; font-family:var(--serif); font-size:16.5px; line-height:1.45; cursor:pointer; overflow-wrap:anywhere; touch-action:manipulation;}
+.mc-opt:hover:not(:disabled){border-color:var(--text-faint);}
+.mc-opt:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+.mc-opt.ok{border-color:var(--teal); color:var(--teal); box-shadow:0 0 0 1px var(--teal-dim);}
+.mc-opt.bad{border-color:var(--danger); color:var(--danger); opacity:.8; text-decoration:line-through;}
+.mc-opt.elim{opacity:.35; text-decoration:line-through;}
+.mc-opt:disabled{cursor:default;}
+.step.ok .h{color:var(--teal);}
+.solution .alt{display:block; font-size:15px; color:var(--text-dim); margin-top:4px;}
+</style>
+<style id="bk-style">
+/* ===== Baustein QR-Code + Auswertung als PDF (einheitlich nach Leitfaden) ===== */
+.bk-qr{display:flex;align-items:center;gap:7px;background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:4px;padding:2px 8px 2px 2px;color:var(--text-dim,#9aa2a9);font:inherit;font-size:10px;line-height:1.2;text-align:left;cursor:pointer;min-height:0;touch-action:manipulation}
+.bk-qr:hover{border-color:var(--teal,#4fd1c5);color:var(--text,#e7e4dd)}
+.bk-qr b{display:block;color:var(--text,#e7e4dd);font-weight:600;font-size:10.5px}
+.bk-qr svg{width:30px;height:30px;display:block;border-radius:2px}
+.bk-hr{display:flex;align-items:center;gap:12px;margin-left:auto;align-self:center;flex-wrap:wrap;justify-content:flex-end}
+header .back-btn{align-self:baseline}
+header>.tag{flex:1 1 160px;min-width:0}
+.bk-hr .status,.bk-hr #statusBadge,.bk-hr #status{margin-left:0!important}
+.bk-ov{display:none;position:fixed;inset:0;z-index:1000;background:rgba(8,10,12,.82);align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.bk-ov.open{display:flex}
+.bk-qrbox{background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:6px;padding:22px 24px 20px;text-align:center;max-width:94vw}
+.bk-qrbox svg{width:min(62vh,80vw,520px);height:auto;display:block;margin:0 auto;border-radius:4px}
+.bk-qrbox .bk-url{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;font-size:clamp(14px,2.2vw,22px);color:var(--text,#e7e4dd);margin:16px 0 4px;word-break:break-all}
+.bk-qrbox .bk-qhint{font-size:13px;color:var(--text-dim,#9aa2a9);margin:0 0 14px}
+.bk-b{font:inherit;font-size:14px;color:var(--text,#e7e4dd);background:var(--panel-alt,#20252a);border:1px solid var(--line,#31383e);border-radius:8px;padding:8px 18px;min-height:44px;cursor:pointer;touch-action:manipulation}
+.bk-b:hover{border-color:var(--text-faint,#5f6870)}
+.bk-b.pri{background:var(--teal,#4fd1c5);border-color:var(--teal,#4fd1c5);color:#0e1113;font-weight:650}
+.bk-b:disabled{opacity:.4;cursor:default}
+.bk-dlg{background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:6px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:18px 22px 20px;color:var(--text,#e7e4dd);font-size:14px;line-height:1.5}
+.bk-dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bk-dhead h2{font-size:18px;margin:0;font-weight:650;color:var(--text,#e7e4dd)}
+.bk-x{background:none;border:0;color:var(--text-dim,#9aa2a9);font-size:24px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.bk-x:hover{color:var(--text,#e7e4dd)}
+.bk-dh{color:var(--amber,#ffb454);font-weight:650;font-size:15px;margin:14px 0 8px}
+.bk-dh:first-of-type{margin-top:2px}
+.bk-runs label{display:flex;align-items:center;gap:12px;border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--panel-alt,#20252a);min-height:48px;cursor:pointer}
+.bk-runs input{width:22px;height:22px;accent-color:var(--teal,#4fd1c5);flex:none;margin:0}
+.bk-runs i{width:16px;height:4px;border-radius:2px;flex:none}
+.bk-none{color:var(--text-dim,#9aa2a9);font-size:13.5px;margin:0}
+.bk-stat{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;background:var(--panel-alt,#20252a);font-size:14px}
+.bk-stat span:nth-child(even){font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;color:var(--amber,#ffb454);text-align:right}
+.bk-row{display:flex;gap:10px}
+.bk-row input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--text,#e7e4dd);background:var(--screen,#0e1113);border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;min-height:44px}
+.bk-row input::placeholder{color:var(--text-faint,#5f6870)}
+.bk-hint{color:var(--text-dim,#9aa2a9);font-size:13.5px;margin:14px 0 0}
+.bk-hint b{color:var(--text,#e7e4dd)}
+.bk-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.bk-pdfrow{display:flex;justify-content:flex-end;gap:10px;margin-top:10px;flex-wrap:wrap}
+.bk-print-host{display:none}
+@media (max-width:600px){.bk-qr span:last-child{display:none}.bk-qr{padding:4px}.bk-row{flex-direction:column}}
+@media print{
+  @page{size:A4;margin:14mm}
+  :root,html,body.bk-pr{background:#fff!important;color:#000!important;color-scheme:light!important}
+  body.bk-pr > *:not(.bk-print-host){display:none!important}
+  body.bk-pr .bk-print-host{display:block!important;position:static!important}
+}
+.bk-sheet{--text:#111;--text-dim:#333;--text-faint:#555;--amber:#9a5b00;--teal:#0f766e;--good:#2e7d32;--danger:#b23c17;--line:#999;--line-soft:#bbb;--bg:#fff;--panel:#fff;--panel-alt:#fff;--screen:#fff;color:#000;background:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}
+.bk-sheet *{color:inherit;text-shadow:none!important;box-shadow:none!important}
+.bk-sheet h1.bk-h1{font-size:17pt;margin:0 0 6pt;font-weight:700;color:#000}
+.bk-sheet .bk-kick{font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#555}
+.bk-sheet table.bk-meta{border-collapse:collapse;width:100%;margin:2pt 0 10pt}
+.bk-sheet table.bk-meta td{border:0!important;padding:3pt 10pt 3pt 0!important;font-size:11pt;background:none!important}
+.bk-sheet .bk-line{border-bottom:1px solid #000;min-width:120pt;display:inline-block}
+.bk-sheet .bk-run + .bk-run{break-before:page;page-break-before:always}
+.bk-sheet .bk-sec{margin:0 0 10pt;break-inside:avoid;page-break-inside:avoid}
+.bk-sheet .bk-sec.bk-long{break-inside:auto;page-break-inside:auto}
+.bk-sheet h2.bk-h2{font-size:12.5pt;margin:12pt 0 4pt;padding-bottom:2pt;border-bottom:1px solid #999;font-weight:700;color:#000;break-after:avoid;page-break-after:avoid}
+.bk-sheet h3.bk-h3{font-size:11pt;margin:8pt 0 3pt;font-weight:700;color:#000;break-after:avoid;page-break-after:avoid}
+.bk-sheet table.bk-t{border-collapse:collapse;width:100%;margin:3pt 0 6pt;break-inside:avoid;page-break-inside:avoid}
+/* Tabellen nie mitten durchtrennen: passt sie nicht mehr auf die Seite, beginnt sie auf der nächsten; nur eine Tabelle, die länger als eine Seite ist, bricht zwischen den Zeilen um */
+.bk-sheet table.bk-t tr{break-inside:avoid;page-break-inside:avoid}
+.bk-sheet table.bk-t th,.bk-sheet table.bk-t td{border:1px solid #888!important;padding:3pt 6pt!important;text-align:left;vertical-align:middle;font-size:9.5pt;white-space:normal!important;background:#fff!important;color:#000!important}
+.bk-sheet table.bk-t th{background:#eee!important;font-weight:700}
+.bk-sheet table.bk-t td *{color:#000!important}
+.bk-sheet table.bk-sum{border-collapse:collapse;margin:2pt 0 4pt}
+.bk-sheet table.bk-sum td{border:0!important;padding:2pt 14pt 2pt 0!important;font-size:10.5pt;background:none!important}
+.bk-sheet .bk-small{font-size:8.5pt;color:#333}
+.bk-sheet .bk-img{display:block;max-width:100%;max-height:120mm;margin:4pt auto;border:1px solid #bbb}
+.bk-sheet .bk-leg{display:flex;flex-wrap:wrap;gap:4pt 14pt;font-size:9pt;margin:2pt 0 4pt}
+.bk-sheet .bk-leg i{display:inline-block;width:16pt;height:3pt;margin-right:5pt;vertical-align:middle;border-radius:1pt}
+.bk-sheet .bk-cond{margin:2pt 0 4pt}
+.bk-sheet svg{color:#000;max-width:100%}
+.bk-sheet{--oxy:#c0392b;--nitro:#1f5fbf;--hal:#2e7d32;--bond:#222;--amber-dim:#9a5b00;--teal-dim:#0f766e;--good-dim:#2e7d32}
+.bk-sheet .bk-task{border:1px solid #aaa;border-left:4pt solid #888;border-radius:3px;padding:5pt 8pt 6pt;margin:0 0 7pt}
+.bk-sheet .bk-task-ok{border-left-color:#2e7d32}.bk-sheet .bk-task-bad{border-left-color:#b23c17}.bk-sheet .bk-task-open{border-left-color:#999}
+.bk-sheet .bk-tk{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;flex-wrap:wrap;font-size:10.5pt;margin-bottom:3pt}
+.bk-sheet .bk-v{font-weight:700;font-size:9.5pt;white-space:nowrap}
+.bk-sheet .bk-v-ok{color:#2e7d32}.bk-sheet .bk-v-bad{color:#b23c17}.bk-sheet .bk-v-open{color:#666}
+.bk-sheet .bk-tq{font-size:10pt;margin:0 0 4pt}
+.bk-sheet .bk-sol{background:#f4f6f5;border-radius:2px;padding:4pt 6pt;font-size:10pt}
+.bk-sheet .bk-sl{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#555;margin-bottom:2pt}
+.bk-sheet .bk-sb svg,.bk-sheet .bk-tq svg{max-width:100%;height:auto;max-height:60mm}
+.bk-sheet .bk-sb .figure,.bk-sheet .bk-tq .figure{max-width:100%!important;margin:2pt 0;background:none;border:0;padding:0}
+.bk-sheet .bk-sb p{margin:2pt 0}.bk-sheet .bk-sb ul{margin:2pt 0 2pt 14pt;padding:0}
+.bk-sheet .bk-eq{display:flex;flex-wrap:wrap;align-items:center;gap:3pt 8pt}
+.bk-sheet .bk-eq .co{font-weight:700;margin-right:2pt}
+.bk-sheet .bk-eq .sp{display:inline-flex;align-items:center;gap:2pt}
+.bk-sheet .bk-eq svg{max-height:32mm;width:auto}
+.bk-sheet .bk-tnote{font-size:9pt;color:#333;margin-top:3pt}
+.bk-sheet .bk-foot{margin-top:14pt;border-top:1px solid #888;padding-top:4pt;font-size:8.5pt;color:#444;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a href="../index.html" class="back-btn" title="Zur Übersicht aller Übungen"><span class="ar" aria-hidden="true">←</span>Zur Übersicht</a>
+  <h1>Sätze bilden (Übung)</h1>
+  <span class="tag">Verknüpfung, Kongruenz, indirekte Rede, Zitieren, Bezug, Satzbau, Stil, Kohärenz</span>
+  <a href="#" class="guide-link" id="btnGuide">Anleitung</a>
+  <span class="status running" id="statusBadge"><span class="dot"></span><span id="statusText">Aufgabe offen</span></span>
+</header>
+
+<div class="modal-backdrop" id="guideBackdrop">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-head">
+      <h2 id="guideTitle">Anleitung</h2>
+      <button class="modal-close" id="closeGuide" aria-label="Schließen">×</button>
+    </div>
+    <div class="modal-body">
+      <h3>Worum es geht</h3>
+      <p>Die Übung trainiert präzise, grammatisch korrekte Sätze – so, wie sie in Analyse, Interpretation und Erörterung gebraucht werden. Neun Schwerpunkte lassen sich einzeln oder beliebig kombiniert wählen:</p>
+      <ul>
+        <li><strong>Kausale Verknüpfung:</strong> Grund, Folge, Zweck, Gegengrund, Bedingung, Mittel – passender Konnektor und richtige Wortstellung.</li>
+        <li><strong>Kongruenz:</strong> Subjekt und Verb, Relativpronomen, Apposition, Pronomenbezug, Rektion.</li>
+        <li><strong>Indirekte Rede:</strong> Konjunktiv I, Ersatzformen, Pronomen, Fragen und Aufforderungen.</li>
+        <li><strong>Zitate einbinden:</strong> Zitat grammatisch einpassen, eckige Klammern, Beleg und Satzzeichen.</li>
+        <li><strong>Eindeutiger Bezug:</strong> mehrdeutige Pronomen, falsch bezogene Partizipgruppen, Stellung von Relativsätzen.</li>
+        <li><strong>Satzbaufehler:</strong> Satzfragment, Satzbruch, Verbklammer, Schachtelsatz.</li>
+        <li><strong>Temporal und Gegensatz:</strong> nachdem mit Zeitenfolge, als/wenn, während, seit, sondern/aber.</li>
+        <li><strong>Stil und Register:</strong> als/wie, wo, doppelte Verneinung, Verbal- statt Nominalstil, präzise Wortwahl.</li>
+        <li><strong>Kohärenz:</strong> Verweiswörter und Anschlüsse über Satzgrenzen (dadurch, dagegen spricht, somit …).</li>
+      </ul>
+      <h3>Aufgabenformen</h3>
+      <p><strong>Auswählen:</strong> In jeder Lücke stehen mehrere Möglichkeiten. Nur eine passt – logisch und grammatisch.</p>
+      <p><strong>Satz bauen:</strong> Zwei Aussagen sollen zu einem Satz verbunden werden. Tippe die Wortkarten in der richtigen Reihenfolge an; ein Tipp auf eine eingesetzte Karte nimmt sie wieder heraus. Unter den Karten sind Wörter, die nicht passen (z. B. eine falsche Verbform oder ein falscher Konnektor). Kommas sind eigene Karten. Satzanfang und Schlusspunkt werden automatisch gesetzt.</p>
+      <p><strong>Korrigieren:</strong> Der Satz ist vollständig, enthält aber Fehler. Tippe jedes falsche Wort an.</p>
+      <p><strong>Beurteilen:</strong> Wähle den logisch bzw. grammatisch richtigen Satz oder beurteile eine Begründung. Ein falscher Tipp wird durchgestrichen, du kannst weiter wählen.</p>
+      <h3>Prüfen, Tipp, Lösung</h3>
+      <p>„Tipp“ hilft in drei Stufen: (1) Leitfrage zur Regel, (2) gezielter Hinweis (z. B. unpassende Wortkarten ausgegraut, eine falsche Antwort gestrichen), (3) Begründung bzw. halber Lösungssatz. Mit Tipp gelöste Aufgaben zählen nicht als „im 1. Versuch“. Der Tab <strong>Erklärung</strong> begründet nach dem Lösen jede Entscheidung, der <strong>Verlauf</strong> listet alle Aufgaben; „Zusammenfassung als PDF“ erstellt eine Auswertung.</p>
+      <p>Die Rubrik <strong>Grundlagen</strong> fasst die Regeln aller Schwerpunkte mit Beispielen zusammen.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="clBackdrop">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="clTitle">
+    <div class="modal-head">
+      <h2 id="clTitle">Versionshinweise</h2>
+      <button class="modal-close" id="closeCl" aria-label="Schließen">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="cl-ver"><span class="v">V1.1</span><span class="d">07.12.2026</span></div>
+      <ul>
+        <li>Sieben neue Schwerpunkte: Indirekte Rede, Zitate einbinden, Eindeutiger Bezug, Satzbaufehler, Temporal und Gegensatz, Stil und Register, Kohärenz – jeweils in allen vier Aufgabenformen.</li>
+        <li>Grundlagen um sieben Themen erweitert (jetzt 13).</li>
+        <li>Schwerpunkte frei kombinierbar, Knopf „alle auswählen“.</li>
+      </ul>
+      <div class="cl-ver"><span class="v">V1.0</span><span class="d">07.12.2026</span></div>
+      <ul>
+        <li>Schwerpunkte „Kausale Verknüpfung“ und „Kongruenz“, einzeln oder gemeinsam.</li>
+        <li>Vier Aufgabenformen: Auswählen, Satz bauen (Wortkarten mit unpassenden Karten), Korrigieren, Beurteilen.</li>
+        <li>Drei Schwierigkeitsstufen und „Gemischt“, Begründung jeder Entscheidung, gestufte Tipps, Verlauf, Grundlagen mit 6 Themen.</li>
+        <li>QR-Code und Auswertung als PDF.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sidebar">
+    <section class="block">
+      <button type="button" class="gl-toggle" id="glToggle" aria-expanded="false" aria-controls="glPanel">
+        <span>Grundlagen</span><span class="gl-n" id="glCount"></span><span class="gl-ch" aria-hidden="true"></span>
+      </button>
+      <div class="gl-panel" id="glPanel" hidden>
+        <div class="gl-list" id="glList"></div>
+        <p class="gl-note">Regeln mit Beispielen zum Nachlesen – auch zur Besprechung im Unterricht.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Aufgabe</h2>
+      <p class="sub-label">Schwerpunkte <span style="color:var(--text-faint)">(mehrere anklickbar)</span></p>
+      <div class="cls-grid" id="topicToggle">
+        <button data-tp="kv" class="active" aria-pressed="true"><span class="box" aria-hidden="true">✓</span>Kausale Verknüpfung</button>
+        <button data-tp="ko" class="active" aria-pressed="true"><span class="box" aria-hidden="true">✓</span>Kongruenz</button>
+        <button data-tp="ir" aria-pressed="false"><span class="box" aria-hidden="true">✓</span>Indirekte Rede</button>
+        <button data-tp="zi" aria-pressed="false"><span class="box" aria-hidden="true">✓</span>Zitate einbinden</button>
+        <button data-tp="bz" aria-pressed="false"><span class="box" aria-hidden="true">✓</span>Eindeutiger Bezug</button>
+        <button data-tp="sb" aria-pressed="false"><span class="box" aria-hidden="true">✓</span>Satzbaufehler</button>
+        <button data-tp="wv" aria-pressed="false"><span class="box" aria-hidden="true">✓</span>Temporal und Gegensatz</button>
+        <button data-tp="st" aria-pressed="false"><span class="box" aria-hidden="true">✓</span>Stil und Register</button>
+        <button data-tp="kh" aria-pressed="false"><span class="box" aria-hidden="true">✓</span>Kohärenz</button>
+      </div>
+      <div class="cls-all"><button type="button" id="btnAll">alle auswählen</button></div>
+      <p class="sub-label">Schwierigkeit</p>
+      <div class="mode-toggle" id="levelToggle">
+        <button data-level="1">Leicht</button>
+        <button data-level="2" class="active">Mittel</button>
+        <button data-level="3">Schwer</button>
+        <button data-level="0">Gemischt</button>
+      </div>
+      <p class="sub-label">Aufgabenform</p>
+      <div class="mode-toggle big" id="formToggle">
+        <button data-form="fill" class="active" title="Die passende Möglichkeit in jeder Lücke wählen">Auswählen</button>
+        <button data-form="build" title="Wortkarten zu einem Satz ordnen">Satz bauen</button>
+      </div>
+      <div class="mode-toggle big" id="formToggle2" style="margin-top:-10px">
+        <button data-form="korr" title="Fehler im Satz finden">Korrigieren</button>
+        <button data-form="mc" title="Richtigen Satz wählen, Begründung beurteilen">Beurteilen</button>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2>Konnektoren auf einen Blick</h2>
+      <div class="lib-wrap">
+        <table class="lib-table"><tbody>
+          <tr class="grp"><td colspan="2">Verb am Ende (Nebensatz)</td></tr>
+          <tr><td class="k">Grund</td><td><em>weil, da, zumal</em></td></tr>
+          <tr><td class="k">Folge</td><td><em>sodass, so …, dass, wodurch</em></td></tr>
+          <tr><td class="k">Zweck</td><td><em>damit</em> · <em>um … zu</em> (gleiches Subjekt)</td></tr>
+          <tr><td class="k">Gegengrund</td><td><em>obwohl, obgleich</em></td></tr>
+          <tr><td class="k">Bedingung</td><td><em>wenn, falls</em></td></tr>
+          <tr><td class="k">Mittel</td><td><em>indem</em></td></tr>
+          <tr class="grp"><td colspan="2">Verb an 2. Stelle, keine Umstellung</td></tr>
+          <tr><td class="k">Grund</td><td><em>denn</em></td></tr>
+          <tr><td class="k">Gegensatz</td><td><em>aber, doch, sondern</em></td></tr>
+          <tr class="grp"><td colspan="2">Adverb: Verb folgt direkt</td></tr>
+          <tr><td class="k">Folge</td><td><em>deshalb, daher, folglich</em></td></tr>
+          <tr><td class="k">Gegengrund</td><td><em>trotzdem, dennoch</em></td></tr>
+          <tr class="grp"><td colspan="2">Kongruenz prüfen</td></tr>
+          <tr><td class="k">Subjekt</td><td>Wer oder was? → danach richtet sich das Verb</td></tr>
+          <tr><td class="k">Bezugswort</td><td>Genus/Numerus für Relativ- und Personalpronomen</td></tr>
+          <tr><td class="k">Apposition</td><td>gleicher Kasus wie das Bezugswort</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+  </div>
+
+  <div class="main">
+    <div class="screen-card">
+      <div class="screen-top">
+        <button class="btn primary" id="btnNew">Neue Aufgabe</button>
+        <button class="btn ghost" id="btnHint">Tipp</button>
+        <button class="btn ghost" id="btnSolve">Lösung zeigen</button>
+      </div>
+      <div class="task-meta">
+        <span class="task-num mono" id="taskNum">Aufgabe 1</span>
+        <span class="chip" id="taskLevel">mittel</span>
+        <span id="taskTopics"></span>
+      </div>
+      <p class="task-ctx" id="taskCtx"></p>
+      <div class="sent-wrap">
+        <span class="lbl" id="sentLbl">Satz</span>
+        <div class="sent" id="sent"></div>
+        <div id="extra"></div>
+      </div>
+      <div class="check-row"><button class="btn" id="btnCheck">Prüfen</button></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="readout-bar">
+        <div class="readout"><span class="k">gelöst</span><span class="v mono" id="roSolved">0</span></div>
+        <div class="readout"><span class="k">davon im 1. Versuch</span><span class="v mono" id="roFirst">0</span></div>
+        <div class="readout"><span class="k">Serie</span><span class="v mono" id="roStreak">0</span></div>
+        <div class="readout"><span class="k">Lösung angesehen</span><span class="v mono" id="roShown">0</span></div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tabbtn active" data-tab="way">Erklärung</button>
+      <button class="tabbtn" data-tab="hist">Verlauf</button>
+    </div>
+    <div class="tabpanel active" id="tab-way">
+      <div id="wayBox"><div class="empty-hint">Die Erklärung erscheint, sobald die Aufgabe gelöst oder die Lösung angezeigt wurde.</div></div>
+    </div>
+    <div class="tabpanel" id="tab-hist">
+      <div class="table-wrap">
+        <table class="hist">
+          <thead><tr><th>#</th><th>Schwerpunkte</th><th>Form</th><th>Aufgabe</th><th>Status</th></tr></thead>
+          <tbody id="histBody"><tr><td colspan="5" class="empty-hint">Noch keine Aufgaben bearbeitet.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-note">Grammatik nach dem Standarddeutschen; alle Beispielsätze und Zitate sind selbst formuliert.</p>
+  <p class="footer-credit">Bastian Baumgart · Satzbau-Trainer V1.1 · <a href="#" id="btnCl">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+/*DATA-START*/
+const TOPICS = {
+  kv:{n:"Kausale Verknüpfung", s:"Kausal"}, ko:{n:"Kongruenz", s:"Kongruenz"},
+  ir:{n:"Indirekte Rede", s:"Indirekte Rede"}, zi:{n:"Zitate einbinden", s:"Zitieren"},
+  bz:{n:"Eindeutiger Bezug", s:"Bezug"}, sb:{n:"Satzbaufehler", s:"Satzbau"},
+  wv:{n:"Temporal und Gegensatz", s:"Temporal/Gegensatz"}, st:{n:"Stil und Register", s:"Stil"},
+  kh:{n:"Kohärenz", s:"Kohärenz"}
+};
+const R = {
+  "kv-weil":{n:"Grund mit „weil“", q:"Nennt der Teilsatz den Grund? Steht das gebeugte Verb am Ende?", x:"weil leitet einen Nebensatz ein, der den Grund nennt; das gebeugte Verb steht am Ende. Der weil-Satz kann vor oder nach dem Hauptsatz stehen."},
+  "kv-da":{n:"Grund mit „da“", q:"Wird ein (bekannter) Grund im Nebensatz vorangestellt?", x:"da leitet wie weil einen Nebensatz mit dem Grund ein (Verb am Ende). Es wird gern für einen bekannten oder vorangestellten Grund verwendet."},
+  "kv-denn":{n:"Grund mit „denn“", q:"Steht im begründenden Satz das Verb an zweiter Stelle?", x:"denn verbindet zwei Hauptsätze: Im begründenden Satz steht das Verb an zweiter Stelle (…, denn es regnete). Ein denn-Satz steht nie vor dem Satz, den er begründet."},
+  "kv-deshalb":{n:"Folge mit „deshalb“", q:"Nennt der zweite Teil die Folge? Folgt das Verb direkt auf den Konnektor?", x:"deshalb, daher, deswegen, darum nennen die Folge. Als Adverbien besetzen sie das Vorfeld, das Verb folgt direkt (deshalb kam er zu spät), oder sie stehen im Mittelfeld (er kam deshalb zu spät)."},
+  "kv-folglich":{n:"Schlussfolgerung", q:"Wird aus dem Vorangehenden eine Schlussfolgerung gezogen?", x:"folglich, also, somit, insofern ziehen eine Schlussfolgerung. Wortstellung wie bei deshalb: Das Verb folgt direkt."},
+  "kv-sodass":{n:"Folge mit „sodass“", q:"Nennt der Nebensatz eine Folge (keine Absicht)?", x:"sodass (so dass) und so …, dass leiten einen Nebensatz mit der Folge ein (Verb am Ende). Eine Folge ist keine Absicht – für eine Absicht steht damit."},
+  "kv-damit":{n:"Zweck mit „damit“", q:"Wird ein Ziel oder eine Absicht genannt? Wechselt das Subjekt?", x:"damit nennt den Zweck (final), das Verb steht am Ende. Wechselt das Subjekt, ist nur damit möglich, nicht um … zu."},
+  "kv-umzu":{n:"Zweck mit „um … zu“", q:"Ist das Subjekt in beiden Teilen dasselbe?", x:"um … zu nennt den Zweck als Infinitivgruppe. Das ist nur möglich, wenn das Subjekt in beiden Teilen gleich ist (Er lernt, um zu bestehen). Sonst: damit."},
+  "kv-obwohl":{n:"Gegengrund mit „obwohl“", q:"Geschieht etwas entgegen der Erwartung?", x:"obwohl, obgleich, wenngleich nennen einen Gegengrund (konzessiv): Etwas geschieht, obwohl man das Gegenteil erwarten würde. Verb am Ende."},
+  "kv-trotzdem":{n:"Gegengrund mit „trotzdem“", q:"Geschieht im zweiten Teil etwas entgegen der Erwartung? Folgt das Verb direkt?", x:"trotzdem und dennoch drücken den Gegengrund als Adverb aus; Wortstellung wie bei deshalb (trotzdem kamen wir pünktlich)."},
+  "kv-wenn":{n:"Bedingung", q:"Wird eine Voraussetzung genannt, unter der etwas gilt?", x:"wenn und falls nennen eine Bedingung (konditional), Verb am Ende. Eine nicht erfüllte (irreale) Bedingung steht im Konjunktiv II: wenn er gelernt hätte, …"},
+  "kv-aber":{n:"Gegensatz", q:"Wird dem Vorangehenden etwas entgegengestellt?", x:"aber, doch, jedoch, allerdings drücken einen Gegensatz (adversativ) aus. aber und doch verbinden Hauptsätze ohne Umstellung; jedoch und allerdings können als Adverb das Vorfeld besetzen (allerdings lesen sie mehr …)."},
+  "kv-wegen":{n:"Grund als Präpositionalgruppe", q:"Wird der Grund nicht als Satz, sondern mit einer Präposition ausgedrückt?", x:"wegen, aufgrund, infolge, angesichts nennen den Grund als Präpositionalgruppe – standardsprachlich mit Genitiv (wegen des Regens). trotz nennt den Gegengrund (trotz des Regens)."},
+  "kv-indem":{n:"Mittel mit „indem“", q:"Fragst du nach dem Weg oder Mittel (wie?) – nicht nach dem Grund?", x:"indem nennt das Mittel oder den Weg (Frage: wie?), nicht den Grund: Er sparte, indem er auf das Auto verzichtete."},
+  "kv-ohne":{n:"„ohne … zu“", q:"Bleibt etwas Erwartbares aus?", x:"ohne … zu (gleiches Subjekt) und ohne dass drücken aus, dass etwas Erwartbares ausbleibt."},
+  "kv-wodurch":{n:"Anschluss an den ganzen Satz", q:"Bezieht sich der Anschluss auf den gesamten vorangehenden Satz?", x:"wodurch, woraufhin, weshalb schließen an den ganzen vorangehenden Satz an und leiten einen Nebensatz ein (Verb am Ende): …, wodurch der Text gehetzt wirkt."},
+  "kv-je":{n:"„je …, desto“", q:"Verändern sich zwei Größen gemeinsam?", x:"je …, desto (umso): Zwei Größen verändern sich gemeinsam. Der je-Teil ist ein Nebensatz (Verb am Ende), im desto-Teil folgt das Verb direkt auf das Adjektiv."},
+  "kv-zumal":{n:"zusätzlicher Grund", q:"Wird ein weiterer, verstärkender Grund angefügt?", x:"zumal fügt einen zusätzlichen, verstärkenden Grund an (Nebensatz, Verb am Ende)."},
+  "kv-richtung":{n:"Richtung von Grund und Folge", q:"Was ist zuerst da – was ist Voraussetzung, was Wirkung?", x:"Im weil-Satz steht die Ursache, im Hauptsatz die Wirkung. Probe: Was passiert zuerst? Was ist Voraussetzung? Werden Grund und Folge vertauscht, wird der Satz unlogisch."},
+  "kv-korr":{n:"Abfolge ist keine Ursache", q:"Ist ein Zusammenhang wirklich belegt – oder nur ein zeitliches oder gemeinsames Auftreten?", x:"Eine zeitliche Abfolge (nachdem) oder ein gemeinsames Auftreten (Wer viel liest, hat bessere Noten) beweist noch keinen Kausalzusammenhang. Vorsichtiger: geht einher mit, hängt zusammen mit, während."},
+  "kv-schein":{n:"Scheinbegründung", q:"Trägt die Begründung wirklich – oder wiederholt sie nur die Behauptung?", x:"Eine Begründung trägt nicht, wenn sie die Behauptung nur mit anderen Worten wiederholt (Zirkelschluss) oder sich auf Beliebtheit oder Autorität statt auf Sachgründe stützt."},
+  "kv-wortst":{n:"Wortstellung", q:"Welche Wortstellung verlangt der Konnektor?", x:"Nebensatz-Konjunktionen (weil, da, obwohl, dass, sodass) → Verb am Ende. Hauptsatz-Konjunktionen (und, aber, denn, oder, sondern) → Verb an 2. Stelle, keine Umstellung. Adverbien (deshalb, trotzdem, daher) im Vorfeld → Verb direkt danach."},
+
+  "ko-sp":{n:"Subjekt und Verb", q:"Wer oder was ist das Subjekt? Steht es im Singular oder Plural?", x:"Das gebeugte Verb richtet sich in Person und Numerus nach dem Subjekt – nicht nach einem Nomen, das zufällig näher steht: Die Zahl der Teilnehmer ist gestiegen."},
+  "ko-sp-und":{n:"Mehrere Subjekte mit „und“", q:"Sind mehrere Subjekte mit „und“ verbunden?", x:"Mit und verbundene Subjekte verlangen den Plural: Der Roman und die Novelle gehören zur Epik."},
+  "ko-sp-oder":{n:"„entweder … oder“", q:"Werden zwei Subjekte im Singular mit „oder“ verbunden?", x:"Bei oder bzw. entweder … oder mit Subjekten im Singular steht das Verb im Singular: Entweder der Bus oder die Bahn bringt uns hin."},
+  "ko-person":{n:"Verschiedene Personen", q:"Welche Person (ich, du, er …) steckt in den verbundenen Subjekten?", x:"Werden Subjekte verschiedener Personen verbunden, gilt: 1. Person vor 2. vor 3. – du und ich = wir (haben), du und er = ihr (habt)."},
+  "ko-rel":{n:"Relativpronomen", q:"Was ist das Bezugswort (Genus, Numerus)? Welche Rolle spielt das Pronomen im Relativsatz (Kasus)?", x:"Das Relativpronomen richtet sich in Genus und Numerus nach seinem Bezugswort, im Kasus nach seiner Funktion im Relativsatz: der Roman, den (Akkusativ) wir lesen."},
+  "ko-rel-num":{n:"Relativsatz nach „einer der …“", q:"Auf welches Wort bezieht sich der Relativsatz – auf „einer“ oder auf das Nomen im Plural?", x:"Bezieht sich der Relativsatz auf ein Nomen im Plural (eine der Fragen, die …), stehen Relativpronomen und Verb im Plural: eine der Fragen, die mich beschäftigen."},
+  "ko-dessen":{n:"„dessen“ oder „deren“", q:"Ist das Bezugswort maskulin/neutral Singular oder feminin bzw. Plural?", x:"Genitiv des Relativpronomens: dessen bei maskulinem oder neutralem Bezugswort im Singular, deren bei femininem Bezugswort und im Plural."},
+  "ko-was":{n:"Relativpronomen „was“", q:"Bezieht sich der Relativsatz auf einen ganzen Satz?", x:"Bezieht sich der Relativsatz auf einen ganzen Satz oder auf alles, nichts, etwas, das Beste, steht was: Er hört Stimmen, was seine Umgebung beunruhigt."},
+  "ko-app":{n:"Apposition", q:"In welchem Kasus steht das Bezugswort?", x:"Die Apposition steht im gleichen Kasus wie ihr Bezugswort: mit Frau Weber (Dativ), der neuen Schulleiterin (Dativ)."},
+  "ko-pron":{n:"Pronomen und Bezugswort", q:"Welches grammatische Geschlecht hat das Bezugswort?", x:"Personal- und Possessivpronomen richten sich in Genus und Numerus nach dem grammatischen Geschlecht des Bezugsworts: das Publikum → es, die Regierung → sie, das Komitee → es."},
+  "ko-adj":{n:"Nominalgruppe", q:"In welchem Kasus, Numerus und Genus steht das Nomen?", x:"Artikel, Adjektiv und Nomen stimmen in Kasus, Numerus und Genus überein: mit seinem neuen Buch (Dativ, Neutrum, Singular)."},
+  "ko-rekt":{n:"Rektion der Präposition", q:"Welchen Kasus verlangt die Präposition?", x:"Präpositionen verlangen einen bestimmten Kasus: mit, von, zu + Dativ; wegen, trotz, aufgrund, infolge + Genitiv (standardsprachlich). Der Dativ nach wegen ist umgangssprachlich."},
+  "ir-k1":{n:"Konjunktiv I", q:"Wird hier eine fremde Aussage wiedergegeben? Wie lautet der Konjunktiv I (Stamm + -e)?", x:"In der indirekten Rede steht der Konjunktiv I: Stamm des Infinitivs + Endung (-e, -est, -e, -en, -et, -en). Er sei, er habe, sie komme, er könne, sie wolle. Der Konjunktiv kennzeichnet die Aussage als fremd – auch nach „dass“."},
+  "ir-k2":{n:"Ersatzform Konjunktiv II", q:"Ist der Konjunktiv I mit dem Indikativ gleich (z. B. sie haben)?", x:"Stimmt der Konjunktiv I mit dem Indikativ überein (meist im Plural: sie haben, sie kommen, wir sollen), weicht man auf den Konjunktiv II aus (sie hätten, sie kämen, wir sollten) oder auf würde + Infinitiv (sie würden arbeiten)."},
+  "ir-zeit":{n:"Vergangenheit in indirekter Rede", q:"Liegt das Berichtete in der Vergangenheit?", x:"Vergangenes wird in der indirekten Rede mit dem Konjunktiv I Perfekt wiedergegeben: er habe gesehen, sie sei gegangen."},
+  "ir-pron":{n:"Pronomen anpassen", q:"Aus wessen Sicht wird berichtet?", x:"Pronomen sowie Orts- und Zeitangaben werden aus der Sicht des Berichtenden angepasst: „Ich besuche dich.“ → Sie sagte, sie besuche ihn."},
+  "ir-imp":{n:"Aufforderung", q:"Wird eine Aufforderung wiedergegeben?", x:"Aufforderungen werden mit sollen oder mögen im Konjunktiv wiedergegeben: „Warte!“ → Sie sagte, er solle warten (bzw. möge warten)."},
+  "ir-frage":{n:"Indirekte Frage", q:"Wird eine Frage wiedergegeben?", x:"Entscheidungsfragen werden mit ob, Ergänzungsfragen mit dem Fragewort eingeleitet; auch hier steht der Konjunktiv: Sie fragte, ob er komme."},
+
+  "zi-beleg":{n:"Beleg und Satzpunkt", q:"Wo steht der Satzpunkt im Verhältnis zur Belegklammer?", x:"Nach einem eingebauten Zitat folgt der Beleg in Klammern (Z. 12) bzw. (V. 3); der Satzpunkt steht nach der Klammer: … „dunkel und eng“ (Z. 5)."},
+  "zi-zeichen":{n:"Zeichensetzung beim Zitat", q:"Wird ein ganzer Satz zitiert oder nur ein Satzteil?", x:"Ein vollständiger Satz wird mit Doppelpunkt eingeleitet; sein Schlusszeichen steht innerhalb der Anführungszeichen. Ein eingebauter Satzteil steht ohne Doppelpunkt, der Satzpunkt folgt nach dem Beleg."},
+  "zi-klammer":{n:"Änderungen im Zitat", q:"Passt das Zitat grammatisch unverändert in den Satz?", x:"Zitate dürfen nicht verfälscht werden. Änderungen und Ergänzungen stehen in eckigen Klammern [ ], Auslassungen werden mit […] markiert: Er bezeichnet sich als „[einen] Fremde[n]“."},
+  "zi-verb":{n:"Zitat grammatisch einbauen", q:"Muss die Verbform angepasst werden – lässt sich das vermeiden?", x:"Passt eine Form nicht, zitiert man nur den unveränderten Teil und passt den Rest im eigenen Satz an: sie hätten „keine Wahl“ (statt „haben keine Wahl“ zu verändern)."},
+  "zi-zz":{n:"Zitat im Zitat", q:"Steht innerhalb eines Zitats ein weiteres Zitat?", x:"Ein Zitat im Zitat steht in halben Anführungszeichen: „Das Wort ‚Heimat‘ ist entscheidend.“"},
+
+  "bz-pron":{n:"Eindeutiges Pronomen", q:"Gibt es mehrere Nomen, auf die sich das Pronomen beziehen könnte?", x:"Ein Pronomen muss sich eindeutig auf ein Bezugswort beziehen. Kommen mehrere Nomen infrage (der Vater … der Sohn … er), wiederholt man das Nomen oder formuliert um."},
+  "bz-dieser":{n:"Verweis mit dieser/dessen", q:"Soll auf das zuletzt genannte Nomen verwiesen werden?", x:"dieser/diese und dessen/deren verweisen auf das zuletzt genannte passende Nomen und machen den Bezug eindeutig: Lisa traf ihre Schwester; diese war …"},
+  "bz-part":{n:"Bezug der Partizip- oder Infinitivgruppe", q:"Wer ist das Subjekt des Hauptsatzes – passt es zur vorangestellten Wortgruppe?", x:"Eine vorangestellte Partizip- oder Infinitivgruppe bezieht sich auf das Subjekt des Hauptsatzes. „Aus dem Fenster schauend, fiel mir der Baum auf“ ist falsch, weil der Baum nicht schaut. Besser: Als ich aus dem Fenster schaute, fiel mir der Baum auf."},
+  "bz-rel":{n:"Stellung des Relativsatzes", q:"Steht der Relativsatz direkt hinter seinem Bezugswort?", x:"Ein Relativsatz steht möglichst direkt hinter seinem Bezugswort; sonst kann er sich scheinbar auf ein anderes Nomen beziehen."},
+  "bz-mehr":{n:"Mehrdeutige Satzglieder", q:"Lässt sich eine Wortgruppe auf verschiedene Satzteile beziehen?", x:"Manche Wortgruppen lassen sich auf verschiedene Satzteile beziehen (den Mann mit dem Fernglas). Dann hilft Umstellen oder ein Nebensatz."},
+
+  "sb-frag":{n:"Satzfragment", q:"Steht ein Nebensatz allein, ohne Hauptsatz?", x:"Ein Nebensatz allein ist kein vollständiger Satz: „Weil die Figur isoliert ist.“ Er braucht einen Hauptsatz: Weil die Figur isoliert ist, verstummt sie."},
+  "sb-bruch":{n:"Satzbruch", q:"Passt das Satzende zum Satzanfang? Ist ein Satzglied doppelt vorhanden?", x:"Bei einem Satzbruch (Anakoluth) wird der Satz anders fortgesetzt, als er begonnen hat, oder ein Satzglied steht doppelt (Der Autor, der …, er überzeugt). Anfang und Ende müssen zusammenpassen."},
+  "sb-klammer":{n:"Verbklammer", q:"Umschließen die Teile des Prädikats das Mittelfeld?", x:"Im Hauptsatz bilden die Teile des Prädikats eine Klammer: Die Schüler haben den Roman in den Ferien gelesen. Das gebeugte Verb steht an zweiter Stelle, der Rest am Ende."},
+  "sb-verb":{n:"Vollständiges Prädikat", q:"Hat jeder (Teil-)Satz ein gebeugtes Verb an der richtigen Stelle?", x:"Jeder Hauptsatz braucht ein gebeugtes Verb an zweiter Stelle; steht ein Nebensatz vorn, folgt das Verb des Hauptsatzes direkt danach. Fehlt das Prädikat, ist der Satz unvollständig."},
+  "sb-schachtel":{n:"Schachtelsatz", q:"Sind mehrere Nebensätze ineinander verschachtelt?", x:"Mehrere ineinander verschachtelte Nebensätze erschweren das Verständnis. Besser: in mehrere Sätze aufteilen und die Beziehungen mit Konnektoren ausdrücken."},
+
+  "wv-nachdem":{n:"Zeitenfolge mit „nachdem“", q:"In welcher Zeitform steht der Hauptsatz?", x:"nachdem drückt Vorzeitigkeit aus: Hauptsatz im Präteritum → Nebensatz im Plusquamperfekt (Nachdem er gegessen hatte, ging er); Hauptsatz im Präsens → Nebensatz im Perfekt (Nachdem er gegessen hat, geht er)."},
+  "wv-als":{n:"„als“ oder „wenn“", q:"Einmaliges Ereignis in der Vergangenheit oder wiederholt/gegenwärtig?", x:"als steht für ein einmaliges Ereignis in der Vergangenheit (Als ich ankam, …), wenn für Wiederholtes (immer wenn …), für Gegenwart und Zukunft."},
+  "wv-waehrend":{n:"„während“ und „wohingegen“", q:"Gleichzeitigkeit oder Gegensatz?", x:"während drückt Gleichzeitigkeit (temporal) oder einen Gegensatz (adversativ) aus; wohingegen und wogegen nur den Gegensatz."},
+  "wv-bevor":{n:"bevor, seit, sobald", q:"Was geschieht zuerst? Dauert etwas bis heute an?", x:"bevor/ehe: Nachzeitigkeit (zuerst der Hauptsatz); seit/seitdem: Beginn in der Vergangenheit bis heute; sobald: unmittelbar danach; bis: Endpunkt."},
+  "wv-sondern":{n:"„sondern“ oder „aber“", q:"Steht im ersten Teil eine Verneinung, die korrigiert wird?", x:"sondern ersetzt nach einer Verneinung das Verneinte (nicht …, sondern …). aber schränkt ein oder stellt gegenüber, ohne zu ersetzen (schwer, aber lösbar)."},
+  "wv-statt":{n:"stattdessen, anstatt", q:"Adverb oder Einleitewort?", x:"stattdessen ist ein Adverb: Das Verb folgt direkt (stattdessen schrieb er). anstatt leitet eine Infinitivgruppe oder einen dass-Satz ein."},
+
+  "st-vgl":{n:"Vergleich mit „als“/„wie“", q:"Komparativ (Ungleichheit) oder Gleichheit?", x:"Nach dem Komparativ steht als (größer als), bei Gleichheit so … wie (genauso groß wie). „größer wie“ ist umgangssprachlich."},
+  "st-wo":{n:"„wo“ als Relativwort", q:"Bezieht sich das Relativwort auf einen Ort?", x:"wo leitet Relativsätze nur bei Ortsangaben ein (die Stadt, wo …). Bei Zeitangaben: der Tag, an dem; der Moment, in dem; die Zeit, in der."},
+  "st-tun":{n:"„tun“ als Hilfsverb", q:"Wird „tun“ nur als Hilfsverb verwendet?", x:"tun + Infinitiv (Er tut lesen) ist umgangssprachlich. Standardsprachlich: Er liest."},
+  "st-verb":{n:"Präzise Verben", q:"Lässt sich ein Allerweltsverb (machen, geben, haben) durch ein genaueres ersetzen?", x:"Präzise Verben statt Allerweltswörter: eine Analyse anfertigen, Kritik üben/kritisieren, verdeutlichen statt „klar machen“."},
+  "st-nomen":{n:"Verbalstil statt Nominalstil", q:"Wird eine Handlung umständlich mit Nomen ausgedrückt?", x:"Häufungen von Nomen auf -ung, -heit, -keit und Funktionsverbgefüge (zur Durchführung bringen, eine Bewertung vornehmen) machen Sätze schwerfällig. Verbalstil ist klarer: durchführen, bewerten."},
+  "st-neg":{n:"Doppelte Verneinung", q:"Stehen zwei Verneinungswörter im Satz?", x:"Zwei Verneinungen (keiner … nichts) sind umgangssprachlich und logisch missverständlich. Standardsprachlich: Keiner hat etwas gemerkt."},
+  "st-umg":{n:"Umgangssprachliche Formen", q:"Ist die Form standardsprachlich?", x:"In Klausuren vermeiden: wegen dem (→ wegen des), am Lesen sein (→ gerade lesen), größer wie (→ größer als), tun + Infinitiv."},
+  "st-register":{n:"Wortwahl und Register", q:"Passt das Wort in einen sachlichen Text?", x:"In Analyse und Erörterung neutrale oder fachsprachliche Wörter verwenden: erschreckend statt krass, verstehen statt checken, verdeutlichen statt „zeigt halt“."},
+
+  "kh-verweis":{n:"Verweiswörter", q:"Worauf soll der Anschluss zurückverweisen?", x:"Verweiswörter wie dies, dadurch, darin, diese Entwicklung knüpfen an Vorangehendes an. dies verweist auf einen ganzen Sachverhalt; dadurch nennt eine Folge; darin/daran/darauf verweisen auf eine Sache."},
+  "kh-reihe":{n:"Argumente gliedern", q:"Wird eine Reihe von Argumenten fortgesetzt?", x:"Argumente werden gegliedert mit erstens, zweitens, darüber hinaus, außerdem, schließlich."},
+  "kh-gegen":{n:"Gegenposition einleiten", q:"Folgt ein Gegenargument?", x:"Gegenargumente werden eingeleitet mit dagegen spricht, andererseits, allerdings, demgegenüber."},
+  "kh-bsp":{n:"Beispiel anführen", q:"Wird eine Behauptung durch ein Beispiel gestützt?", x:"Beispiele und Belege werden eingeleitet mit beispielsweise, so zeigt etwa, ein Beleg dafür ist."},
+  "kh-folge":{n:"Folgerung über Satzgrenzen", q:"Wird aus dem Vorangehenden eine Schlussfolgerung gezogen?", x:"Folgerungen über Satzgrenzen: somit, folglich, daraus folgt, dass … Das Verb folgt bei Adverbien direkt."},
+  "kh-zus":{n:"Zusammenfassen und abwägen", q:"Wird am Ende abgewogen oder zusammengefasst?", x:"Abschluss einer Argumentation: insgesamt, zusammenfassend lässt sich sagen, abwägend lässt sich festhalten."},
+  "ko-ndekl":{n:"n-Deklination", q:"Gehört das Nomen zu den schwachen Maskulina (der Präsident, der Student)?", x:"Schwache Maskulina erhalten außer im Nominativ Singular die Endung -(e)n: der Präsident – des, dem, den Präsidenten; ebenso der Student, der Kollege, der Mensch, der Held, der Junge."}
+};
+/* Lücken: [*richtig|falsch|falsch@regel~Hinweis] (Reihenfolge wird beim Anzeigen gemischt) */
+const ITEMS = [
+  /* ---------- Kausale Verknüpfung ---------- */
+  {l:1, t:"Lena blieb zu Hause, [*weil|denn|deshalb@kv-weil~„weil“ + Verb am Ende (hatte)] sie Fieber hatte."},
+  {l:1, t:"Er hatte nicht gelernt, [*deshalb|weil|obwohl@kv-deshalb~Folge; das Verb (fiel) folgt direkt auf „deshalb“] fiel die Klausur schlecht aus."},
+  {l:1, t:"Wir gehen heute nicht schwimmen, [*denn|weil|deshalb@kv-denn~„denn“ + Verb an zweiter Stelle (ist)] das Wasser ist zu kalt."},
+  {l:1, t:"[*Obwohl|Weil|Da@kv-obwohl~Gegengrund: Trotz der Müdigkeit liest sie weiter] sie müde war, las sie das Kapitel zu Ende."},
+  {l:1, t:"Sie übt jeden Tag, [*damit|weil|obwohl@kv-damit~Zweck: das Ziel des Übens] sie die Prüfung besteht."},
+  {l:1, t:"Es regnete stark, [*sodass|weil|obwohl@kv-sodass~Folge im Nebensatz (Verb am Ende)] das Spiel abgesagt wurde."},
+  {l:1, t:"Er ging früh schlafen, [*um|damit|weil@kv-umzu~gleiches Subjekt (er), Infinitiv mit „zu“ am Ende] am nächsten Tag fit zu sein."},
+  {l:1, t:"[*Wenn|Obwohl|Denn@kv-wenn~Bedingung: nur in diesem Fall] du krank bist, musst du ein Attest vorlegen."},
+  {l:1, t:"Der Zug hatte Verspätung, [*trotzdem|deshalb|weil@kv-trotzdem~entgegen der Erwartung; das Verb folgt direkt] kamen wir pünktlich an."},
+  {l:1, t:"[*Wegen|Trotz|Statt@kv-wegen~Grund als Präposition mit Genitiv] des Sturms fiel der Unterricht aus."},
+  {l:1, t:"Das Experiment misslang, [*weil|obwohl|damit@kv-weil~Grund: Die Temperatur verursachte das Misslingen] die Temperatur zu hoch war."},
+  {l:2, t:"Die Familie hatte kaum Geld, [*deshalb|denn|obwohl@kv-deshalb~Folge der Geldnot; Verb (nahm) direkt danach] nahm der Vater eine zweite Arbeit an."},
+  {l:2, t:"Die These ist nicht überzeugend, [*da|sodass|damit@kv-da~Grund im Nebensatz] sie durch kein Beispiel gestützt wird."},
+  {l:2, t:"Viele Jugendliche lesen weniger Bücher, [*allerdings|sodass|weil@kv-aber~Einschränkung; das Verb (lesen) folgt direkt] lesen sie mehr kurze Texte im Internet."},
+  {l:2, t:"Die Argumentation wirkt schlüssig, [*doch|weil|daher@kv-aber~Gegensatz; „doch“ verbindet Hauptsätze ohne Umstellung] bei genauerem Hinsehen fehlen Belege."},
+  {l:2, t:"Der Autor verwendet viele Ellipsen, [*wodurch|weil|obwohl@kv-wodurch~Folge, bezogen auf den ganzen vorangehenden Satz] der Text gehetzt wirkt."},
+  {l:2, t:"Er sparte Geld, [*indem|obwohl|damit@kv-indem~Mittel: Wie sparte er?] er auf das Auto verzichtete."},
+  {l:2, t:"[*Infolge|Trotz|Mithilfe@kv-wegen~„infolge“ + Genitiv: als Folge des Streiks] des Streiks fielen viele Züge aus."},
+  {l:2, t:"Die Regel gilt für alle, [*folglich|obwohl|weil@kv-folglich~Schlussfolgerung; Verb (muss) direkt danach] muss auch die Schulleitung sie einhalten."},
+  {l:2, t:"Sie meldete sich nicht, [*obwohl|weil|damit@kv-obwohl~Gegengrund: Sie wusste es und schwieg trotzdem] sie die Antwort wusste."},
+  {l:2, t:"Er verließ das Fest früh, [*ohne|damit|weil@kv-ohne~Erwartbares (Verabschieden) bleibt aus] sich zu verabschieden."},
+  {l:2, t:"Die Brücke war gesperrt, [*sodass|damit|obwohl@kv-sodass~Folge, keine Absicht] wir einen Umweg fahren mussten."},
+  {l:2, t:"Die Werbung wirkt glaubwürdig, [*weil|obwohl|sodass@kv-weil~Grund für die Glaubwürdigkeit] sie mit Aussagen echter Kundinnen arbeitet."},
+  {l:2, t:"Die Lehrerin erklärte die Aufgabe noch einmal, [*damit|um|weil@kv-damit~Zweck mit Subjektwechsel (Lehrerin → alle): nur „damit“] alle sie verstanden."},
+  {l:3, t:"[*Da|Denn|Deshalb@kv-da~vorangestellter Grund, Nebensatz (Verb am Ende: fehlen)] belastbare Daten fehlen, lässt sich die Behauptung nicht überprüfen."},
+  {l:3, t:"Nicht [*weil|obwohl|damit@kv-weil~„nicht weil …, sondern weil …“: zwei Gründe werden gegenübergestellt] er faul ist, scheitert er, sondern weil ihm Unterstützung fehlt."},
+  {l:3, t:"Je mehr man liest, [*desto|weil|sodass@kv-je~„je …, desto“: Proportionalität] größer wird der Wortschatz."},
+  {l:3, t:"Die Umfrage ist nicht repräsentativ, [*insofern|obwohl|damit@kv-folglich~Schlussfolgerung mit Einschränkung; Verb (sind) direkt danach] sind ihre Ergebnisse nur bedingt aussagekräftig."},
+  {l:3, t:"Er hätte die Prüfung bestanden, [*wenn|weil|obwohl@kv-wenn~irreale Bedingung (Konjunktiv II: hätte)] er sich besser vorbereitet hätte."},
+  {l:3, t:"Die Firma entließ Mitarbeiter, [*um|damit|weil@kv-umzu~gleiches Subjekt (die Firma), Infinitiv mit „zu“] Kosten zu sparen."},
+  {l:3, t:"[*Angesichts|Trotz|Statt@kv-wegen~„angesichts“ + Genitiv: im Hinblick auf die Lage] der knappen Zeit verzichteten wir auf die Diskussion."},
+  {l:3, t:"Die Schülerinnen sind motiviert, [*zumal|obwohl|damit@kv-zumal~zusätzlicher, verstärkender Grund] die Exkursion freiwillig ist."},
+  {l:3, t:"Sie hat sich beworben, [*obgleich|weil|sodass@kv-obwohl~„obgleich“ = obwohl: Gegengrund] ihre Chancen gering waren."},
+  {l:3, t:"Der Kritiker lobte das Stück überschwänglich, [*woraufhin|obwohl|damit@kv-wodurch~zeitliche Folge auf den ganzen vorangehenden Satz] die Karten schnell ausverkauft waren."},
+
+  /* ---------- Kongruenz ---------- */
+  {l:1, t:"Die Schüler [*schreiben|schreibt@ko-sp~Subjekt „die Schüler“ steht im Plural] heute eine Klausur."},
+  {l:1, t:"Der Roman und die Novelle [*gehören|gehört@ko-sp-und~zwei mit „und“ verbundene Subjekte] zur Epik."},
+  {l:1, t:"Das Buch, [*das|die|der@ko-rel~Bezugswort „das Buch“ ist Neutrum] auf dem Tisch liegt, gehört mir."},
+  {l:1, t:"Wir sprachen mit [*dem|den|der@ko-rekt~„mit“ verlangt den Dativ (maskulin: dem)] neuen Schulleiter."},
+  {l:1, t:"Jeder der Schüler [*hat|haben@ko-sp~Subjekt ist „jeder“ (Singular)] ein eigenes Wörterbuch."},
+  {l:1, t:"Das Publikum war begeistert; [*es|sie@ko-pron~„das Publikum“ ist Neutrum Singular] applaudierte lange."},
+  {l:1, t:"Die Lehrerin, [*deren|dessen|die@ko-dessen~Bezugswort „die Lehrerin“ ist feminin] Unterricht beliebt ist, geht in Pension."},
+  {l:1, t:"Die meisten Argumente [*überzeugen|überzeugt@ko-sp~Subjekt „die meisten Argumente“ steht im Plural] mich nicht."},
+  {l:1, t:"Mit [*seinem|seiner|seinen@ko-adj~Dativ Neutrum Singular (das Buch)] neuen Buch hat der Autor viele Leser erreicht."},
+  {l:2, t:"Die Zahl der Teilnehmer [*ist|sind@ko-sp~Subjekt ist „die Zahl“ (Singular), nicht „Teilnehmer“] deutlich gestiegen."},
+  {l:2, t:"Entweder der Bus oder die Bahn [*bringt|bringen@ko-sp-oder~„entweder … oder“ mit Subjekten im Singular] uns zum Bahnhof."},
+  {l:2, t:"Der Autor, [*dessen|deren|dem@ko-dessen~Bezugswort „der Autor“ ist maskulin] Romane verfilmt wurden, liest heute in der Aula."},
+  {l:2, t:"Die Figuren, [*deren|dessen|die@ko-dessen~Bezugswort „die Figuren“ steht im Plural] Handeln wir untersuchen, wirken widersprüchlich."},
+  {l:2, t:"Der Roman, [*den|der|dem@ko-rel~maskulin; Akkusativobjekt von „lesen“ (wen lesen wir?)] wir gerade lesen, spielt in Berlin."},
+  {l:2, t:"Das Gespräch mit Frau Weber, [*der|die|den@ko-app~Apposition im Dativ wie „mit Frau Weber“] neuen Schulleiterin, war hilfreich."},
+  {l:2, t:"Wegen [*des|dem|den@ko-rekt~„wegen“ + Genitiv (standardsprachlich)] schlechten Wetters wurde der Ausflug verschoben."},
+  {l:2, t:"Trotz [*der|den|die@ko-rekt~„trotz“ + Genitiv Plural] schwierigen Bedingungen gelang das Projekt."},
+  {l:2, t:"Die Regierung kündigte an, [*sie|es|er@ko-pron~„die Regierung“ ist feminin] werde die Steuern senken."},
+  {l:2, t:"Einer der wichtigsten Gründe [*ist|sind@ko-sp~Subjekt ist „einer“ (Singular)] die fehlende Zeit."},
+  {l:2, t:"Die Rede des [*Präsidenten|Präsident|Präsidents@ko-ndekl~n-Deklination: des Präsidenten] war kurz."},
+  {l:2, t:"Wir sprachen lange mit dem [*Studenten|Student@ko-ndekl~n-Deklination: dem Studenten] aus Kanada."},
+  {l:2, t:"Viele Leser kennen das Werk der Autorin, [*deren|dessen@ko-dessen~Bezugswort „die Autorin“ ist feminin] Romane in viele Sprachen übersetzt wurden."},
+  {l:2, t:"Er hört Stimmen, [*was|das|welches@ko-was~„was“ bezieht sich auf den ganzen vorangehenden Satz] seine Umgebung beunruhigt."},
+  {l:3, t:"Du und ich [*haben|hat|habt@ko-person~„du und ich“ = wir (1. Person Plural)] die gleiche Meinung."},
+  {l:3, t:"Der Leiter der Studie, [*der|die|das@ko-rel~Bezugswort ist „der Leiter“, nicht „Studie“] die Ergebnisse vorstellte, wirkte zufrieden."},
+  {l:3, t:"Das ist eine der Fragen, die mich seit Langem [*beschäftigen|beschäftigt@ko-rel-num~Das Relativpronomen bezieht sich auf „Fragen“ (Plural)]."},
+  {l:3, t:"Sie ist eine der Autorinnen, [*die|der|deren@ko-rel-num~Bezugswort „Autorinnen“ (Plural), Subjekt im Relativsatz] das Publikum spalten."},
+  {l:3, t:"Das Komitee tagte lange, dann gab [*es|sie|er@ko-pron~„das Komitee“ ist Neutrum] seine Entscheidung bekannt."},
+  {l:3, t:"Wir trafen Herrn Lehmann, [*den|der|dem@ko-app~Apposition im Akkusativ wie „Herrn Lehmann“ (wen trafen wir?)] früheren Bürgermeister."},
+  {l:3, t:"Die Argumente, [*die|der|das@ko-rel~Bezugswort „die Argumente“ (Plural), Akkusativobjekt von „anführen“] die Autorin anführt, überzeugen nicht."},
+  {l:3, t:"Du und er [*habt|haben|hat@ko-person~„du und er“ = ihr (2. Person Plural)] die Präsentation gut vorbereitet."},
+  {l:3, t:"Der Vorschlag des [*Kollegen|Kollege|Kollegens@ko-ndekl~n-Deklination: des Kollegen] fand breite Zustimmung."},
+  {l:3, t:"Ein Großteil der Arbeit [*ist|sind@ko-sp~Subjekt ist „ein Großteil“ (Singular); „der Arbeit“ ist Singular] bereits erledigt."},
+
+  /* ---------- gemischt ---------- */
+  {l:2, t:"Die Ergebnisse [*überzeugen|überzeugt@ko-sp~Subjekt „die Ergebnisse“ (Plural)] nicht, [*weil|denn|deshalb@kv-weil~„weil“ + Verb am Ende (ist)] die Zahl der Befragten zu klein [*ist|sind@ko-sp~Subjekt „die Zahl“ (Singular)]."},
+  {l:3, t:"[*Da|Denn|Daher@kv-da~vorangestellter Grund-Nebensatz] die Mehrheit der Befragten zustimmte, [*hat|haben@ko-sp~Subjekt ist „der Verein“ (Singular)] der Verein den Vorschlag angenommen."},
+  {l:3, t:"Der Autor, [*dessen|deren@ko-dessen~Bezugswort „der Autor“ (maskulin)] Stil oft kritisiert wird, schreibt knapp, [*sodass|damit|obwohl@kv-sodass~Folge des knappen Stils, keine Absicht] viele Leser seine Texte als kühl empfinden."},
+  {l:2, t:"Die Schülerinnen und Schüler [*arbeiten|arbeitet@ko-sp-und~mit „und“ verbundene Subjekte] konzentriert, [*denn|weil|deshalb@kv-denn~„denn“ + Verb an zweiter Stelle (steht)] morgen steht die Prüfung an."},
+  /* ---------- Indirekte Rede ---------- */
+  {l:1, t:"Der Autor behauptet, die Gesellschaft [*sei|ist@ir-k1~Konjunktiv I von „sein“: sie sei] schuld am Scheitern der Figur."},
+  {l:1, t:"Sie erklärte, sie [*habe|hat@ir-k1~Konjunktiv I von „haben“: sie habe] keine Zeit."},
+  {l:1, t:"Der Sprecher sagt, er [*komme|kommt@ir-k1~Konjunktiv I von „kommen“: er komme] aus einer kleinen Stadt."},
+  {l:1, t:"Die Zeitung berichtet, der Minister [*wolle|will@ir-k1~Konjunktiv I von „wollen“: er wolle] zurücktreten."},
+  {l:2, t:"Die Autorin meint, viele Jugendliche [*hätten|haben@ir-k2~„sie haben“ ist im Konjunktiv I gleich dem Indikativ → Konjunktiv II] kaum noch Zeit zum Lesen."},
+  {l:2, t:"Die Schüler sagten, sie [*kämen|kommen@ir-k2~„sie kommen“ ist im Konjunktiv I gleich dem Indikativ → Konjunktiv II] etwas später."},
+  {l:2, t:"Der Verfasser schreibt, er [*habe|hat@ir-zeit~Konjunktiv I Perfekt: er habe … erlebt] diese Entwicklung selbst erlebt."},
+  {l:2, t:"Die Figur gibt an, sie [*sei|ist@ir-zeit~Konjunktiv I Perfekt mit „sein“: sie sei … gekommen] am Vortag zu spät gekommen."},
+  {l:2, t:"Aus „Ich besuche dich.“ wird: Sie sagte, [*sie|ich@ir-pron~aus der Sicht des Berichtenden: sie] besuche ihn."},
+  {l:2, t:"Der Lehrer sagte, wir [*sollten|sollen@ir-imp~Aufforderung; „wir sollen“ gleicht dem Indikativ → Konjunktiv II] leiser sein."},
+  {l:3, t:"Der Kritiker fragt, ob die Politik ihre Versprechen jemals einlösen [*werde|wird@ir-frage~indirekte Frage im Konjunktiv I: werde]."},
+  {l:3, t:"Die Forscher betonen, die Folgen [*würden|werden@ir-k2~„sie werden“ gleicht dem Indikativ → Konjunktiv II: würden] erst in Jahrzehnten sichtbar."},
+  {l:3, t:"Der Autor räumt ein, dass er sich geirrt [*habe|hat@ir-k1~auch nach „dass“ steht in der Textwiedergabe der Konjunktiv I]."},
+  {l:3, t:"Der Erzähler gibt an, er [*könne|kann@ir-k1~Konjunktiv I von „können“: er könne] sich an nichts erinnern."},
+  {l:3, t:"Die Mutter rief, er [*solle|soll@ir-imp~Aufforderung im Konjunktiv I: er solle] sofort nach Hause kommen."},
+
+  /* ---------- Zitate einbinden ---------- */
+  {l:1, t:"Der Erzähler beschreibt den Raum als „dunkel und eng“ [*(Z. 5).|. (Z. 5)|(Z. 5)@zi-beleg~Satzpunkt nach der Belegklammer]"},
+  {l:1, t:"Die Figur sagt: „Ich [*kann nicht mehr.“|kann nicht mehr“.@zi-zeichen~ganzer Satz zitiert: Punkt innerhalb der Anführungszeichen] (Z. 9)"},
+  {l:1, t:"Die Figur ruft: „Lasst mich [*⟦…⟧|...|(…)@zi-klammer~Auslassungen werden mit eckigen Klammern markiert] in Ruhe!“ (Z. 14)"},
+  {l:2, t:"Der Lehrer meinte: „Das Wort [*‚Heimat‘|„Heimat“|(Heimat)@zi-zz~Zitat im Zitat: halbe Anführungszeichen] ist hier entscheidend.“"},
+  {l:2, t:"Das lyrische Ich nennt die Stadt „grau und leer“ [*(V. 3).|(V. 3)|. (V. 3)@zi-beleg~Satzpunkt nach der Belegklammer]"},
+  {l:2, t:"Original: „Ich bin müde.“ – Die Figur betont, [*sie sei „müde“|„ich bin müde“ sei sie|sie „ist müde“@zi-verb~nur das unveränderte Wort zitieren, den Rest anpassen] (Z. 2)."},
+  {l:3, t:"Original: „ein Fremder“ – Die Figur bezeichnet sich als „[*⟦einen⟧ Fremde⟦n⟧|einen Fremden|ein Fremder@zi-klammer~angepasste Formen in eckigen Klammern kennzeichnen]“ (Z. 9)."},
+  {l:3, t:"Original: „Wir haben keine Wahl.“ – Die Arbeiter klagen, sie [*hätten „keine Wahl“|„haben keine Wahl“|„hätten keine Wahl“@zi-verb~nur den unveränderten Teil zitieren und die Verbform außerhalb anpassen] (Z. 4)."},
+  {l:3, t:"Original: „Die Nacht ist still.“ – Das lyrische Ich empfindet die Nacht als [*„still“|„still.“|still“@zi-zeichen~eingebauter Satzteil: ohne Punkt im Zitat] (V. 1)."},
+
+  /* ---------- Eindeutiger Bezug ---------- */
+  {l:1, t:"Der Vater sprach mit seinem Sohn, als [*der Sohn|er@bz-pron~„er“ könnte Vater oder Sohn meinen] nach Hause kam."},
+  {l:1, t:"Die Ministerin traf die Bürgermeisterin. [*Die Ministerin|Sie@bz-pron~„Sie“ könnte beide meinen] kündigte anschließend neue Fördermittel an."},
+  {l:1, t:"[*Das Buch, das ich dir empfohlen habe, liegt auf dem Tisch.|Das Buch liegt auf dem Tisch, das ich dir empfohlen habe.@bz-rel~Relativsatz direkt hinter das Bezugswort „Buch“]"},
+  {l:2, t:"Lisa traf ihre Schwester; [*diese|sie@bz-dieser~„diese“ verweist eindeutig auf das zuletzt genannte Nomen] war gerade aus Berlin zurückgekehrt."},
+  {l:2, t:"[*Als ich aus dem Fenster schaute|Aus dem Fenster schauend@bz-part~Subjekt des Hauptsatzes ist „der Baum“ – der Baum schaut nicht], fiel mir der alte Baum auf."},
+  {l:2, t:"Erschöpft von der Reise, [*legte sie sich sofort hin|war ihr das Hotelzimmer zu laut@bz-part~„erschöpft“ muss sich auf das Subjekt (sie) beziehen]."},
+  {l:2, t:"Der Lehrer gab dem Schüler [*dessen|sein@bz-dieser~„dessen“ verweist eindeutig auf „den Schüler“] Heft zurück."},
+  {l:3, t:"[*Als der Roman 1925 erschien|Im Jahr 1925 erschienen@bz-part~die Partizipgruppe würde sich auf „die Kritiker“ beziehen], lobten ihn die Kritiker begeistert."},
+  {l:3, t:"[*Wir besprachen das Gedicht, das sie geschrieben hatte, mit der Autorin.|Wir besprachen das Gedicht mit der Autorin, das sie geschrieben hatte.@bz-rel~Relativsatz direkt hinter „das Gedicht“]"},
+  {l:3, t:"[*Um die Prüfung zu bestehen, lernte sie jeden Tag.|Um die Prüfung zu bestehen, war jeder Tag dem Lernen gewidmet.@bz-part~Die Infinitivgruppe braucht ein passendes Subjekt im Hauptsatz (sie)]"},
+
+  /* ---------- Satzbaufehler ---------- */
+  {l:1, t:"Die Figur verstummt[*,|.@sb-frag~mit Punkt wäre der weil-Satz ein Satzfragment] weil niemand ihr zuhört."},
+  {l:1, t:"Die Schüler haben [*den Roman in den Ferien gelesen|gelesen den Roman in den Ferien@sb-klammer~Verbklammer: „haben … gelesen“]."},
+  {l:1, t:"Nachdem sie den Brief gelesen hatte[*,|.@sb-frag~mit Punkt bliebe der Nebensatz ohne Hauptsatz] verließ sie das Haus."},
+  {l:2, t:"Der Autor, der in seinem Text viele Beispiele nennt, [*überzeugt|er überzeugt@sb-bruch~das Subjekt steht schon am Anfang – kein zweites „er“] die Leser."},
+  {l:2, t:"Obwohl die Argumente schwach sind, [*überzeugt die Rede|die Rede überzeugt@sb-verb~nach vorangestelltem Nebensatz folgt das Verb direkt] viele Zuhörer."},
+  {l:2, t:"Viele Jugendliche, die viel Zeit im Internet verbringen, [*lesen|und lesen@sb-bruch~„und“ hängt einen zweiten Teil ohne vollständigen ersten Hauptsatz an] weniger Bücher."},
+  {l:3, t:"Der Text, [*der 2019 erschien, wird oft zitiert.|der 2019 erschien und oft zitiert.@sb-verb~der Hauptsatz braucht ein eigenes Prädikat (wird zitiert)]"},
+  {l:3, t:"[*Die Autorin war in ihrer Jugend arm. Deshalb schrieb sie viel und wurde bekannt.|Die Autorin, die, weil sie, als sie jung war, arm war, viel schrieb, wurde bekannt.@sb-schachtel~in mehrere Sätze aufteilen statt verschachteln]"},
+  {l:3, t:"Wer den Text genau liest, [*erkennt die Ironie|der erkennt die Ironie nicht nur|erkennt man die Ironie@sb-bruch~nach dem wer-Satz folgt das Prädikat direkt, ohne neues Subjekt]."},
+
+  /* ---------- Temporal und Gegensatz ---------- */
+  {l:1, t:"[*Als|Wenn@wv-als~einmaliges Ereignis in der Vergangenheit] ich gestern nach Hause kam, war niemand da."},
+  {l:1, t:"[*Wenn|Als@wv-als~wiederholtes Ereignis („immer“)] ich früher nach Hause kam, war immer jemand da."},
+  {l:1, t:"Nachdem er gegessen [*hatte|hat@wv-nachdem~Hauptsatz im Präteritum (ging) → Plusquamperfekt], ging er spazieren."},
+  {l:1, t:"Er wollte nicht ins Kino, [*sondern|aber@wv-sondern~nach Verneinung: „nicht …, sondern“] ins Theater."},
+  {l:2, t:"Nachdem sie die Prüfung bestanden [*hat|hatte@wv-nachdem~Hauptsatz im Präsens (feiert) → Perfekt], feiert sie mit ihren Freunden."},
+  {l:2, t:"Die Aufgabe war schwer, [*aber|sondern@wv-sondern~keine Verneinung → „aber“] lösbar."},
+  {l:2, t:"Der Bruder liest viel, [*wohingegen|nachdem|bevor@wv-waehrend~Gegensatz zweier Personen] die Schwester lieber Sport treibt."},
+  {l:2, t:"[*Bevor|Nachdem|Seit@wv-bevor~zuerst Fenster schließen, dann das Haus verlassen] du das Haus verlässt, schließ bitte alle Fenster."},
+  {l:3, t:"[*Seit|Bevor|Nachdem@wv-bevor~Beginn in der Vergangenheit, dauert bis heute an] sie in Berlin wohnt, geht sie oft ins Theater."},
+  {l:3, t:"[*Sobald|Seit|Obwohl@wv-bevor~unmittelbar nach dem Klingeln] es klingelt, beginnt die Prüfung."},
+  {l:3, t:"[*Während|Wohingegen@wv-waehrend~Gleichzeitigkeit: nur „während“ ist auch temporal] die Kinder spielten, bereiteten die Eltern das Essen vor."},
+  {l:3, t:"Er sagte das Treffen ab; [*stattdessen|anstatt|sondern@wv-statt~„stattdessen“ ist ein Adverb, das Verb folgt direkt] schrieb er eine lange E-Mail."},
+
+  /* ---------- Stil und Register ---------- */
+  {l:1, t:"Der zweite Text ist länger [*als|wie@st-vgl~Komparativ + „als“] der erste."},
+  {l:1, t:"Die Figur ist genauso einsam [*wie|als@st-vgl~Gleichheit: „so … wie“] ihr Vater."},
+  {l:1, t:"Das war der Tag, [*an dem|wo@st-wo~„wo“ nur bei Ortsangaben] alles begann."},
+  {l:1, t:"Niemand hat [*etwas|nichts@st-neg~doppelte Verneinung vermeiden] bemerkt."},
+  {l:1, t:"Die Ergebnisse der Studie sind [*erschreckend|krass@st-register~„krass“ ist umgangssprachlich]."},
+  {l:2, t:"Die Figur [*liest|tut lesen@st-tun~„tun“ + Infinitiv ist umgangssprachlich] heimlich die Briefe ihrer Schwester."},
+  {l:2, t:"Die Schülerin [*fertigt|macht@st-verb~präzises Verb: eine Analyse anfertigen] eine Analyse des Gedichts an."},
+  {l:2, t:"Wir [*lesen gerade|sind gerade am Lesen@st-umg~„am … sein“ ist umgangssprachlich] den zweiten Akt."},
+  {l:2, t:"Der Autor [*kritisiert|macht Kritik an@st-verb~präzises Verb statt „machen“] den Umgang mit Geflüchteten."},
+  {l:3, t:"Die Schulleitung [*führte die Reform durch|brachte die Reform zur Durchführung@st-nomen~Funktionsverbgefüge vermeiden: Verbalstil]."},
+  {l:3, t:"Die Lehrerin [*bewertet die Arbeiten|nimmt eine Bewertung der Arbeiten vor@st-nomen~Verbalstil statt Nominalstil] bis Freitag."},
+  {l:3, t:"Das war der Moment, [*in dem|wo@st-wo~Zeitangabe: „in dem“] sie aufgab."},
+  {l:3, t:"Die Metapher [*verdeutlicht|zeigt halt@st-register~„halt“ ist umgangssprachlich] die Isolation der Figur."},
+
+  /* ---------- Kohärenz ---------- */
+  {l:1, t:"Viele Schüler haben kaum Zeit zum Lesen. [*Dies|Diese@kh-verweis~„dies“ verweist auf den ganzen Sachverhalt] liegt vor allem am vollen Stundenplan."},
+  {l:1, t:"Erstens spart der Ausbau Geld. [*Zweitens|Erstens|Dagegen@kh-reihe~Gliederung fortsetzen] schont er die Umwelt."},
+  {l:2, t:"Die Mieten in den Städten steigen stark. [*Dadurch|Trotzdem|Beispielsweise@kh-verweis~Folge des Vorangehenden] können sich viele Familien keine Wohnung mehr leisten."},
+  {l:2, t:"Ein Tempolimit würde die Zahl der Unfälle senken. [*Dagegen|Daraus folgt|Erstens@kh-gegen~Einleitung der Gegenposition] spricht, dass viele Autofahrer ihre Freiheit eingeschränkt sehen."},
+  {l:2, t:"Lesen fördert die Konzentration. [*Beispielsweise|Dagegen|Somit@kh-bsp~ein Beleg wird angeführt] zeigen Studien, dass Leser länger aufmerksam bleiben."},
+  {l:2, t:"Soziale Medien verbinden Menschen weltweit. [*Andererseits|Erstens|Folglich@kh-gegen~Gegenseite] fördern sie auch Vereinsamung."},
+  {l:3, t:"Die Argumente beider Seiten haben Gewicht. [*Insgesamt|Erstens|Beispielsweise@kh-zus~abwägender Abschluss] überwiegen jedoch die Vorteile."},
+  {l:3, t:"Die Autorin veröffentlichte ihren Essay im Jahr 2020. [*Darin|Daran|Darauf@kh-verweis~„darin“ = in dem Essay] kritisiert sie die Bildungspolitik."},
+  {l:3, t:"Die Studie wurde mit nur zwanzig Personen durchgeführt. [*Somit|Dennoch|Beispielsweise@kh-folge~Schlussfolgerung aus der kleinen Stichprobe] sind ihre Ergebnisse kaum verallgemeinerbar."}
+];
+/* Satz bauen: s = richtige Sätze (Wörter durch Leerzeichen, Komma als eigenes Wort), d = unpassende Karten */
+const BUILD = [
+  {l:1, tp:["kv"], p:"Verbinde mit „weil“: Sie blieb zu Hause. Sie war krank.", s:["sie blieb zu Hause , weil sie krank war","weil sie krank war , blieb sie zu Hause"], d:"denn", r:"kv-weil", x:"Im weil-Satz steht das gebeugte Verb (war) am Ende. Steht der weil-Satz vorn, beginnt der Hauptsatz mit dem Verb (blieb sie …)."},
+  {l:1, tp:["kv"], p:"Verbinde mit „denn“: Wir sagten das Picknick ab. Es regnete.", s:["wir sagten das Picknick ab , denn es regnete"], d:"weil", r:"kv-denn", x:"Nach „denn“ bleibt die normale Hauptsatzstellung: es regnete. Der denn-Satz steht hinten."},
+  {l:1, tp:["kv"], p:"Verbinde mit „deshalb“: Er hatte verschlafen. Er kam zu spät.", s:["er hatte verschlafen , deshalb kam er zu spät","er hatte verschlafen , er kam deshalb zu spät"], d:"weil", r:"kv-deshalb", x:"„deshalb“ leitet die Folge ein. Steht es vorn, folgt das Verb direkt (deshalb kam er); es kann auch im Mittelfeld stehen (er kam deshalb)."},
+  {l:1, tp:["kv"], p:"Verbinde mit „obwohl“: Sie war müde. Sie las weiter.", s:["sie las weiter , obwohl sie müde war","obwohl sie müde war , las sie weiter"], d:"weil", r:"kv-obwohl", x:"Die Müdigkeit ist der Gegengrund – sie hätte eigentlich zum Aufhören geführt. Im obwohl-Satz steht das Verb am Ende."},
+  {l:1, tp:["ko"], p:"Ordne die Wörter zu einem Satz. Eine Verbform passt nicht.", s:["die Schülerinnen lesen ein Drama","ein Drama lesen die Schülerinnen"], d:"liest", r:"ko-sp", x:"Das Subjekt „die Schülerinnen“ steht im Plural, also: lesen."},
+  {l:1, tp:["ko"], p:"Ordne die Wörter zu einem Satz. Eine Verbform passt nicht.", s:["der Lehrer und die Schülerin diskutieren über den Text","über den Text diskutieren der Lehrer und die Schülerin"], d:"diskutiert", r:"ko-sp-und", x:"Zwei mit „und“ verbundene Subjekte verlangen den Plural: diskutieren."},
+  {l:2, tp:["kv"], p:"Drücke den Zweck mit „um … zu“ aus: Er lernt Vokabeln. Er will die Prüfung bestehen.", s:["er lernt Vokabeln , um die Prüfung zu bestehen","um die Prüfung zu bestehen , lernt er Vokabeln"], d:"damit|will", r:"kv-umzu", x:"Das Subjekt (er) ist in beiden Teilen gleich, deshalb ist „um … zu“ möglich. „zu“ steht direkt vor dem Infinitiv am Ende."},
+  {l:2, tp:["kv"], p:"Verbinde mit „damit“ (Achtung, Subjektwechsel): Die Lehrerin spricht langsam. Alle sollen sie verstehen.", s:["die Lehrerin spricht langsam , damit alle sie verstehen"], d:"um|zu", r:"kv-damit", x:"Die Lehrerin spricht, alle verstehen: Das Subjekt wechselt, deshalb nur „damit“ – „um … zu“ ist nicht möglich."},
+  {l:2, tp:["kv"], p:"Verbinde mit „sodass“: Es schneite stark. Der Unterricht fiel aus.", s:["es schneite stark , sodass der Unterricht ausfiel"], d:"fiel|aus", r:"kv-sodass", x:"Im sodass-Satz steht das Verb am Ende; trennbare Verben werden dabei zusammengeschrieben: ausfiel."},
+  {l:2, tp:["kv"], p:"Verbinde mit „da“ und stelle den Grund an den Anfang: Die Quellen fehlen. Die These bleibt unbewiesen.", s:["da die Quellen fehlen , bleibt die These unbewiesen"], d:"denn", r:"kv-da", x:"Der da-Satz (Verb am Ende) steht vorn; der Hauptsatz beginnt dann mit dem Verb: bleibt die These …"},
+  {l:2, tp:["kv"], p:"Verbinde mit „weil“: Der Vater braucht Geld. Er nimmt eine zweite Arbeit an.", s:["der Vater nimmt eine zweite Arbeit an , weil er Geld braucht","weil der Vater Geld braucht , nimmt er eine zweite Arbeit an"], d:"denn", r:"kv-weil", x:"Der Geldmangel ist der Grund, die zweite Arbeit die Folge. Im weil-Satz steht „braucht“ am Ende."},
+  {l:2, tp:["kv","ko"], p:"Ersetze den Nebensatz durch „wegen“: Weil es stark regnete, wurde das Spiel abgesagt.", s:["wegen des starken Regens wurde das Spiel abgesagt","das Spiel wurde wegen des starken Regens abgesagt"], d:"dem|starkem|weil", r:"kv-wegen", x:"„wegen“ verlangt standardsprachlich den Genitiv: wegen des starken Regens. „wegen dem“ ist umgangssprachlich."},
+  {l:2, tp:["kv"], p:"Verbinde mit „folglich“: Die Regeln gelten für alle. Auch die Lehrkräfte müssen sie einhalten.", s:["die Regeln gelten für alle , folglich müssen auch die Lehrkräfte sie einhalten","die Regeln gelten für alle , auch die Lehrkräfte müssen sie folglich einhalten"], d:"weil", r:"kv-folglich", x:"„folglich“ zieht die Schlussfolgerung; steht es vorn, folgt das Verb direkt (folglich müssen …)."},
+  {l:2, tp:["ko"], p:"Bilde einen Satz mit Relativsatz. Ein Wort passt nicht.", s:["das Gedicht , das wir lesen , ist kurz"], d:"die|dass", r:"ko-rel", x:"Bezugswort „das Gedicht“ (Neutrum) → Relativpronomen „das“. „dass“ ist eine Konjunktion und leitet keinen Relativsatz ein."},
+  {l:2, tp:["ko"], p:"Bilde einen Satz mit Relativsatz. Ein Wort passt nicht.", s:["die Figuren , deren Handeln widersprüchlich ist , wirken modern"], d:"dessen", r:"ko-dessen", x:"Bezugswort „die Figuren“ steht im Plural → „deren“."},
+  {l:2, tp:["ko"], p:"Bilde einen Satz mit Apposition. Eine Form passt nicht.", s:["wir trafen Herrn Lehmann , den früheren Bürgermeister"], d:"dem|der", r:"ko-app", x:"„wen trafen wir?“ – Herrn Lehmann steht im Akkusativ, also auch die Apposition: den früheren Bürgermeister."},
+  {l:3, tp:["kv"], p:"Verbinde mit „trotzdem“: Die Argumente waren schwach. Die Rede überzeugte das Publikum.", s:["die Argumente waren schwach , trotzdem überzeugte die Rede das Publikum","die Argumente waren schwach , die Rede überzeugte trotzdem das Publikum","die Argumente waren schwach , die Rede überzeugte das Publikum trotzdem"], d:"obwohl", r:"kv-trotzdem", x:"„trotzdem“ ist ein Adverb: Im Vorfeld folgt das Verb direkt (trotzdem überzeugte …), im Mittelfeld steht es nach dem Verb."},
+  {l:3, tp:["kv"], p:"Verbinde mit „indem“ (Mittel): Sie verbesserte ihren Stil. Sie las viel.", s:["sie verbesserte ihren Stil , indem sie viel las","indem sie viel las , verbesserte sie ihren Stil"], d:"weil", r:"kv-indem", x:"„indem“ beantwortet die Frage „wie?“ – das viele Lesen ist das Mittel, mit dem sie den Stil verbesserte."},
+  {l:3, tp:["kv"], p:"Bilde einen Satz mit „je …, desto“: Man übt mehr. Man wird sicherer.", s:["je mehr man übt , desto sicherer wird man"], d:"weil|so", r:"kv-je", x:"Im je-Teil steht das Verb am Ende (übt), im desto-Teil folgt es direkt auf das Adjektiv (sicherer wird man)."},
+  {l:3, tp:["kv"], p:"Verbinde mit „ohne … zu“: Er verließ den Raum. Er grüßte nicht.", s:["er verließ den Raum , ohne zu grüßen","ohne zu grüßen , verließ er den Raum"], d:"grüßte|nicht", r:"kv-ohne", x:"„ohne … zu“ enthält die Verneinung schon; „nicht“ entfällt. Der Infinitiv mit „zu“ steht am Ende."},
+  {l:3, tp:["ko"], p:"Ordne die Wörter zu einem Satz. Eine Verbform passt nicht.", s:["die Zahl der Bewerber ist gestiegen"], d:"sind", r:"ko-sp", x:"Subjekt ist „die Zahl“ (Singular) – „der Bewerber“ ist nur ein Genitivattribut."},
+  {l:3, tp:["ko"], p:"Ordne die Wörter zu einem Satz. Eine Verbform passt nicht.", s:["einer der wichtigsten Gründe ist die fehlende Zeit","die fehlende Zeit ist einer der wichtigsten Gründe"], d:"sind", r:"ko-sp", x:"Subjekt bzw. Prädikativ sind Singular: „einer“ und „die fehlende Zeit“."},
+  {l:3, tp:["ko"], p:"Ordne die Wörter zu einem Satz. Eine Verbform passt nicht.", s:["du und ich haben die gleiche Meinung","die gleiche Meinung haben du und ich"], d:"habt|hat", r:"ko-person", x:"„du und ich“ = wir → haben (1. Person Plural)."},
+  {l:3, tp:["kv","ko"], p:"Verbinde mit „weil“. Eine Karte passt nicht.", s:["die Ergebnisse überzeugen nicht , weil die Zahl der Befragten zu klein ist","weil die Zahl der Befragten zu klein ist , überzeugen die Ergebnisse nicht"], d:"sind|denn", r:"kv-weil", x:"Im weil-Satz steht das Verb am Ende; das Subjekt „die Zahl“ verlangt den Singular: ist."},
+  {l:3, tp:["ko"], p:"Bilde einen Satz mit Relativsatz. Eine Form passt nicht.", s:["sie ist eine der Autorinnen , die das Publikum spalten"], d:"spaltet|der", r:"ko-rel-num", x:"Der Relativsatz bezieht sich auf „Autorinnen“ (Plural): die … spalten."},
+  {l:1, tp:["ir"], p:"Gib in indirekter Rede ohne „dass“ wieder: „Ich habe keine Zeit.“ (Beginne mit: Sie sagte …)", s:["sie sagte , sie habe keine Zeit"], d:"hat|ich", r:"ir-k1", x:"Konjunktiv I: sie habe. Das Pronomen wird angepasst: ich → sie."},
+  {l:2, tp:["ir"], p:"Gib in indirekter Rede mit „dass“ wieder: „Wir kommen später.“ (Beginne mit: Die Schüler sagten …)", s:["die Schüler sagten , dass sie später kämen"], d:"kommen|wir", r:"ir-k2", x:"„sie kommen“ gleicht dem Indikativ, deshalb Konjunktiv II: kämen. Pronomen: wir → sie."},
+  {l:3, tp:["ir"], p:"Gib als indirekte Frage wieder: „Kommst du morgen?“ (Sie fragte ihn …; passe die Zeitangabe an)", s:["sie fragte ihn , ob er am nächsten Tag komme"], d:"kommt|du|morgen", r:"ir-frage", x:"Entscheidungsfrage → ob; Konjunktiv I: komme; Pronomen und Zeitangabe aus Sicht des Berichtenden."},
+  {l:3, tp:["ir"], p:"Gib in indirekter Rede ohne „dass“ wieder: „Ich bin gestern krank gewesen.“ (Er gab an …; passe die Zeitangabe an)", s:["er gab an , er sei am Vortag krank gewesen"], d:"ist|gestern|ich", r:"ir-zeit", x:"Vergangenheit: Konjunktiv I Perfekt (sei … gewesen); gestern → am Vortag."},
+  {l:1, tp:["zi"], p:"Baue den Satz mit Zitat und Beleg. Original (Z. 5): „Das Haus war still.“", s:["der Erzähler beschreibt das Haus als „still“ (Z. 5)"], d:"„still.“", r:"zi-beleg", x:"Eingebauter Satzteil ohne Punkt im Zitat; der Beleg folgt, der Satzpunkt steht danach."},
+  {l:2, tp:["zi","ir"], p:"Baue den Satz mit Zitat. Original (Z. 12): „Ich habe Angst vor morgen.“", s:["die Figur gesteht , sie habe „Angst vor morgen“ (Z. 12)"], d:"hat|„habe", r:"zi-verb", x:"Nur der unveränderte Teil steht in Anführungszeichen; die Verbform wird im eigenen Satz angepasst (Konjunktiv I: habe)."},
+  {l:3, tp:["zi"], p:"Baue den Satz mit Zitat. Original (V. 3): „Die Welt ist kalt.“", s:["das lyrische Ich empfindet die Welt als „kalt“ (V. 3)"], d:"„kalt.“|ist", r:"zi-zeichen", x:"Eingebauter Satzteil: ohne Punkt im Zitat, Beleg in Klammern, Satzpunkt am Ende."},
+  {l:2, tp:["bz"], p:"Stelle den Relativsatz direkt hinter sein Bezugswort: Das Buch liegt auf dem Tisch. Ich habe es dir geliehen.", s:["das Buch , das ich dir geliehen habe , liegt auf dem Tisch"], d:"es", r:"bz-rel", x:"Der Relativsatz steht direkt hinter „das Buch“ und wird von zwei Kommas eingeschlossen."},
+  {l:2, tp:["bz"], p:"Formuliere eindeutig (gemeint ist: der Sohn kam nach Hause): Der Vater sprach mit dem Sohn, als er nach Hause kam.", s:["der Vater sprach mit dem Sohn , als dieser nach Hause kam"], d:"er", r:"bz-dieser", x:"„dieser“ verweist auf das zuletzt genannte Nomen (den Sohn) – „er“ wäre mehrdeutig."},
+  {l:3, tp:["bz"], p:"Löse die Partizipgruppe mit „als“ auf: Aus dem Fenster schauend fiel mir der Baum auf.", s:["als ich aus dem Fenster schaute , fiel mir der Baum auf"], d:"schauend", r:"bz-part", x:"Im Original bezöge sich „schauend“ auf das Subjekt „der Baum“. Mit dem als-Satz bekommt das Schauen ein eigenes Subjekt (ich)."},
+  {l:1, tp:["sb"], p:"Verbinde zu einem vollständigen Satz (kein Satzfragment): Die Figur schweigt. Weil sie Angst hat.", s:["die Figur schweigt , weil sie Angst hat","weil sie Angst hat , schweigt die Figur"], d:".", r:"sb-frag", x:"Der weil-Satz braucht einen Hauptsatz; beide werden durch Komma verbunden."},
+  {l:1, tp:["sb"], p:"Bilde einen Satz mit korrekter Verbklammer. Eine Form passt nicht.", s:["die Schüler haben den Roman in den Ferien gelesen","in den Ferien haben die Schüler den Roman gelesen","den Roman haben die Schüler in den Ferien gelesen"], d:"hat", r:"sb-klammer", x:"„haben“ an zweiter Stelle, „gelesen“ am Ende – dazwischen das Mittelfeld."},
+  {l:2, tp:["sb"], p:"Bilde den Satz ohne Satzbruch. Eine Karte passt nicht.", s:["der Autor , der viele Beispiele nennt , überzeugt die Leser"], d:"er", r:"sb-bruch", x:"Das Subjekt „der Autor“ steht schon am Anfang; ein zweites „er“ wäre ein Satzbruch."},
+  {l:1, tp:["wv"], p:"Verbinde mit „als“: Ich war zehn. Wir zogen nach Hamburg.", s:["als ich zehn war , zogen wir nach Hamburg","wir zogen nach Hamburg , als ich zehn war"], d:"wenn", r:"wv-als", x:"Einmaliges Ereignis in der Vergangenheit → als."},
+  {l:2, tp:["wv"], p:"Verbinde mit „nachdem“ (Vorzeitigkeit): Sie las den Brief. Dann weinte sie.", s:["nachdem sie den Brief gelesen hatte , weinte sie","sie weinte , nachdem sie den Brief gelesen hatte"], d:"las|hat", r:"wv-nachdem", x:"Hauptsatz im Präteritum (weinte) → nachdem-Satz im Plusquamperfekt (gelesen hatte)."},
+  {l:2, tp:["wv"], p:"Verbinde mit „nicht …, sondern“: Der Text ist kein Roman. Er ist eine Novelle.", s:["der Text ist kein Roman , sondern eine Novelle"], d:"aber|er", r:"wv-sondern", x:"Nach der Verneinung ersetzt „sondern“ das Verneinte; das wiederholte „er ist“ entfällt."},
+  {l:3, tp:["wv"], p:"Verbinde mit „während“ (Gegensatz): Der Vater ist streng. Die Mutter ist nachsichtig.", s:["während der Vater streng ist , ist die Mutter nachsichtig","der Vater ist streng , während die Mutter nachsichtig ist"], d:"sondern", r:"wv-waehrend", x:"„während“ stellt zwei Sachverhalte gegenüber; im während-Satz steht das Verb am Ende."},
+  {l:1, tp:["st"], p:"Bilde einen Vergleich: Der Roman ist spannend. Der Film ist weniger spannend.", s:["der Roman ist spannender als der Film"], d:"wie", r:"st-vgl", x:"Komparativ + als; „spannender wie“ ist umgangssprachlich."},
+  {l:2, tp:["st"], p:"Formuliere im Verbalstil: Die Schulleitung brachte die Reform zur Durchführung.", s:["die Schulleitung führte die Reform durch"], d:"Durchführung|brachte|zur", r:"st-nomen", x:"Statt des Funktionsverbgefüges „zur Durchführung bringen“ das Verb „durchführen“."},
+  {l:2, tp:["st"], p:"Formuliere ohne doppelte Verneinung (gemeint: Es wurde geschwiegen): Niemand hat nichts gesagt.", s:["niemand hat etwas gesagt"], d:"nichts|nicht", r:"st-neg", x:"Eine Verneinung genügt: niemand … etwas."},
+  {l:3, tp:["st"], p:"Ersetze „wo“: Das war der Moment, wo sie aufgab.", s:["das war der Moment , in dem sie aufgab"], d:"wo", r:"st-wo", x:"Bei Zeitangaben kein „wo“: der Moment, in dem."},
+  {l:2, tp:["kh"], p:"Verbinde die Aussagen mit „dadurch“: Die Mieten steigen. Viele Familien ziehen aufs Land.", s:["die Mieten steigen , dadurch ziehen viele Familien aufs Land"], d:"weil", r:"kh-verweis", x:"„dadurch“ verweist auf den vorangehenden Sachverhalt und nennt die Folge; das Verb folgt direkt."},
+  {l:2, tp:["kh"], p:"Leite die Gegenposition ein: Die Kosten sind hoch.", s:["dagegen spricht , dass die Kosten hoch sind"], d:"daraus|sind", r:"kh-gegen", x:"„Dagegen spricht, dass …“ leitet ein Gegenargument ein; im dass-Satz steht das Verb am Ende."},
+  {l:3, tp:["kh"], p:"Formuliere eine Folgerung: Die Studie ist nicht repräsentativ.", s:["daraus folgt , dass die Studie nicht repräsentativ ist"], d:"dagegen|sind", r:"kh-folge", x:"„Daraus folgt, dass …“ zieht eine Schlussfolgerung aus dem Vorangehenden."}
+];
+/* Beurteilen: o = Antworten, a = Index der richtigen, x = Erklärung je Antwort */
+const MC = [
+  {l:1, tp:["kv"], q:"Welcher Satz verknüpft Grund und Folge logisch richtig?", o:["Die Straße ist nass, weil es geregnet hat.","Es hat geregnet, weil die Straße nass ist.","Die Straße ist nass, obwohl es geregnet hat."], a:0, r:"kv-richtung", x:["Richtig: Der Regen ist die Ursache, die nasse Straße die Folge.","Grund und Folge sind vertauscht: Eine nasse Straße verursacht keinen Regen.","„obwohl“ drückt einen Gegengrund aus – hier wird aber nichts Unerwartetes beschrieben."]},
+  {l:1, tp:["kv"], q:"Welcher Satz drückt einen Zweck aus?", o:["Sie lernt, damit sie die Prüfung besteht.","Sie lernt, weil die Prüfung morgen ist.","Sie lernt, obwohl sie müde ist.","Sie lernt viel, sodass sie müde ist."], a:0, r:"kv-damit", x:["Richtig: „damit“ nennt das Ziel des Lernens.","„weil“ nennt einen Grund, kein Ziel.","„obwohl“ nennt einen Gegengrund.","„sodass“ nennt eine Folge, keine Absicht."]},
+  {l:1, tp:["kv"], q:"Welches Wort leitet eine Folge ein?", o:["deshalb","weil","obwohl","damit"], a:0, r:"kv-deshalb", x:["Richtig: „deshalb“ nennt die Folge.","„weil“ nennt den Grund.","„obwohl“ nennt einen Gegengrund.","„damit“ nennt einen Zweck."]},
+  {l:1, tp:["kv"], q:"Welcher Satz ist richtig gebaut?", o:["Wir blieben drinnen, denn es regnete.","Wir blieben drinnen, weil es regnete stark.","Wir blieben drinnen, deshalb es regnete.","Wir blieben drinnen, denn regnete es."], a:0, r:"kv-wortst", x:["Richtig: „denn“ + Hauptsatz mit dem Verb an zweiter Stelle.","Nach „weil“ steht das Verb am Ende: weil es stark regnete.","„deshalb“ nennt eine Folge und verlangt das Verb direkt danach – hier ist zudem die Logik verdreht.","Nach „denn“ wird nicht umgestellt: denn es regnete."]},
+  {l:1, tp:["ko"], q:"Welcher Satz ist korrekt?", o:["Die Ergebnisse der Umfrage sind überraschend.","Die Ergebnisse der Umfrage ist überraschend.","Das Ergebnis der Umfragen sind überraschend."], a:0, r:"ko-sp", x:["Richtig: Subjekt „die Ergebnisse“ (Plural) → sind.","Das Subjekt „die Ergebnisse“ steht im Plural, „der Umfrage“ ist nur ein Attribut.","Subjekt ist „das Ergebnis“ (Singular) → ist."]},
+  {l:1, tp:["ko"], q:"Welcher Satz ist korrekt?", o:["Der Hund und die Katze schlafen.","Der Hund und die Katze schläft.","Der Hund und die Katze schlaft."], a:0, r:"ko-sp-und", x:["Richtig: zwei mit „und“ verbundene Subjekte → Plural.","Zwei Subjekte verlangen den Plural.","„schlaft“ ist die Form für „ihr“."]},
+  {l:2, tp:["kv"], q:"Welche Aussage gibt den Zusammenhang einer Erzählung logisch korrekt wieder? (Die Hauptfigur wird gemobbt und zieht sich zurück.)", o:["Die Hauptfigur zieht sich zurück, weil sie gemobbt wird.","Die Hauptfigur wird gemobbt, weil sie sich zurückzieht.","Die Hauptfigur zieht sich zurück, obwohl sie gemobbt wird.","Die Hauptfigur zieht sich zurück, damit sie gemobbt wird."], a:0, r:"kv-richtung", x:["Richtig: Das Mobbing ist die Ursache, der Rückzug die Folge.","Grund und Folge sind vertauscht – der Text nennt das Mobbing zuerst.","„obwohl“ behauptet, Rückzug sei hier unerwartet – das Gegenteil trifft zu.","„damit“ unterstellt eine Absicht – absurd."]},
+  {l:2, tp:["kv"], q:"Welcher Konnektor passt? „Der Autor setzt kurze Sätze ein, ___ die Handlung an Tempo gewinnt.“", o:["sodass","obwohl","denn","falls"], a:0, r:"kv-sodass", x:["Richtig: Das Tempo ist die Folge der kurzen Sätze; Verb am Ende passt.","Ein Gegengrund liegt nicht vor.","Nach „denn“ müsste das Verb an zweiter Stelle stehen; außerdem ist das Tempo kein Grund, sondern eine Folge.","„falls“ nennt eine Bedingung – das passt inhaltlich nicht."]},
+  {l:2, tp:["kv"], q:"Eine Studie zeigt: Wer viel liest, hat oft bessere Noten. Welche Formulierung ist logisch am vorsichtigsten?", o:["Viel zu lesen geht häufig mit besseren Noten einher.","Lesen verursacht bessere Noten.","Weil Schüler gute Noten haben, lesen sie viel.","Bessere Noten führen immer dazu, dass man mehr liest."], a:0, r:"kv-korr", x:["Richtig: „geht einher mit“ beschreibt den Zusammenhang, ohne eine Ursache zu behaupten.","Die Studie zeigt nur ein gemeinsames Auftreten, keine Ursache.","Hier wird ohne Beleg die umgekehrte Ursache behauptet.","„immer“ und eine Kausalrichtung sind nicht belegt."]},
+  {l:2, tp:["kv"], q:"In welchem Satz ist „um … zu“ falsch verwendet?", o:["Ich gebe dir das Buch, um es zu lesen.","Der Lehrer wiederholt die Regel, um sie verständlich zu machen.","Sie spart, um sich ein Fahrrad zu kaufen.","Er trainiert, um fit zu bleiben."], a:0, r:"kv-umzu", x:["Richtig erkannt: Ich gebe, du liest – das Subjekt wechselt. Richtig wäre: damit du es liest.","Gleiches Subjekt (der Lehrer) – korrekt.","Gleiches Subjekt (sie) – korrekt.","Gleiches Subjekt (er) – korrekt."]},
+  {l:2, tp:["kv"], q:"Welcher Satz drückt einen Gegengrund (konzessiv) aus?", o:["Obwohl die Kritik hart war, hielt der Autor an seinem Stil fest.","Weil die Kritik hart war, änderte der Autor seinen Stil.","Die Kritik war hart, sodass der Autor seinen Stil änderte.","Damit die Kritik milder wird, ändert der Autor seinen Stil."], a:0, r:"kv-obwohl", x:["Richtig: Man würde erwarten, dass er seinen Stil ändert – er tut es nicht.","Grund und Folge, kein Gegengrund.","Folge, kein Gegengrund.","Zweck, kein Gegengrund."]},
+  {l:2, tp:["kv"], q:"Welcher Satz nennt eine Bedingung?", o:["Falls es regnet, findet die Feier in der Aula statt.","Weil es regnet, findet die Feier in der Aula statt.","Obwohl es regnet, findet die Feier draußen statt.","Es regnet, deshalb findet die Feier in der Aula statt."], a:0, r:"kv-wenn", x:["Richtig: „falls“ nennt eine Voraussetzung – ob es regnet, ist offen.","„weil“: Es regnet tatsächlich – das ist ein Grund.","Gegengrund.","Folge."]},
+  {l:2, tp:["ko"], q:"Welcher Satz ist korrekt?", o:["Die Anzahl der Fehler ist gesunken.","Die Anzahl der Fehler sind gesunken.","Die Anzahl der Fehlern ist gesunken."], a:0, r:"ko-sp", x:["Richtig: Subjekt „die Anzahl“ (Singular).","Subjekt ist „die Anzahl“, nicht „Fehler“.","Genitiv Plural: der Fehler (ohne -n)."]},
+  {l:2, tp:["ko"], q:"Welcher Relativsatz ist korrekt?", o:["Das ist der Autor, dessen Roman wir lesen.","Das ist der Autor, deren Roman wir lesen.","Das ist der Autor, dem Roman wir lesen.","Das ist der Autor, den sein Roman wir lesen."], a:0, r:"ko-dessen", x:["Richtig: maskulines Bezugswort → dessen.","„deren“ steht bei femininem Bezugswort oder im Plural.","Hier ist ein Genitiv nötig (wessen Roman?).","Doppelter Bezug – grammatisch falsch."]},
+  {l:2, tp:["ko"], q:"Welcher Satz ist korrekt?", o:["Wir sprachen mit Frau Lange, der neuen Kollegin.","Wir sprachen mit Frau Lange, die neue Kollegin.","Wir sprachen mit Frau Lange, die neuen Kollegin."], a:0, r:"ko-app", x:["Richtig: „mit Frau Lange“ (Dativ) → Apposition ebenfalls im Dativ.","Nominativ – passt nicht zum Dativ des Bezugsworts.","Falsche Form."]},
+  {l:2, tp:["ko"], q:"Welcher Satz ist standardsprachlich korrekt?", o:["Wegen des Unfalls kam er zu spät.","Wegen dem Unfall kam er zu spät.","Wegen den Unfall kam er zu spät."], a:0, r:"ko-rekt", x:["Richtig: „wegen“ + Genitiv.","Dativ nach „wegen“ ist umgangssprachlich.","Akkusativ ist falsch."]},
+  {l:2, tp:["ko"], q:"Welcher Satz ist korrekt?", o:["Die Rede des Präsidenten war kurz.","Die Rede des Präsident war kurz.","Die Rede des Präsidents war kurz."], a:0, r:"ko-ndekl", x:["Richtig: n-Deklination – des Präsidenten.","Die Endung -en fehlt.","„Präsident“ hat kein Genitiv-s, sondern -en."]},
+  {l:3, tp:["kv"], q:"Welche Begründung ist ein Zirkelschluss?", o:["Das Gesetz ist gerecht, weil es fair ist.","Das Gesetz ist gerecht, weil es alle gleich behandelt.","Das Gesetz ist umstritten, weil es neue Kosten verursacht.","Das Gesetz wurde geändert, weil Gerichte es beanstandet hatten."], a:0, r:"kv-schein", x:["Richtig erkannt: „gerecht“ und „fair“ meinen dasselbe – die Begründung wiederholt nur die Behauptung.","Eine echte Begründung mit einem Kriterium (Gleichbehandlung).","Echte Begründung (Kosten).","Echte Begründung (Gerichtsentscheidung)."]},
+  {l:3, tp:["kv"], q:"Welcher Satz enthält eine Scheinbegründung?", o:["Das Buch muss gut sein, denn es steht auf der Bestsellerliste.","Das Buch ist spannend, denn jedes Kapitel endet mit einer offenen Frage.","Das Buch ist schwer zu lesen, weil es viele Fachbegriffe enthält.","Das Buch wurde verfilmt, nachdem es sich gut verkauft hatte."], a:0, r:"kv-schein", x:["Richtig erkannt: Beliebtheit beweist keine Qualität.","Sachbegründung: Bauweise der Kapitel.","Sachbegründung: Fachbegriffe.","Nur zeitliche Abfolge – keine Begründung behauptet."]},
+  {l:3, tp:["kv"], q:"„Die Wahlbeteiligung war niedrig, ___ das Wetter schlecht war.“ Welcher Konnektor behauptet am wenigsten?", o:["während","weil","sodass","damit"], a:0, r:"kv-korr", x:["Richtig: „während“ stellt nur gleichzeitig nebeneinander – keine Ursache wird behauptet.","„weil“ behauptet eine Ursache, die erst belegt werden müsste.","„sodass“ macht das Wetter zur Folge der Wahlbeteiligung – unlogisch.","„damit“ unterstellt eine Absicht – absurd."]},
+  {l:3, tp:["kv"], q:"„Nachdem die Steuern gesenkt worden waren, stieg die Arbeitslosigkeit.“ Was folgt daraus sicher?", o:["Nur eine zeitliche Abfolge – ob ein Zusammenhang besteht, ist offen.","Die Steuersenkung hat die Arbeitslosigkeit verursacht.","Die Arbeitslosigkeit hat die Steuersenkung verursacht.","Steuersenkungen führen immer zu Arbeitslosigkeit."], a:0, r:"kv-korr", x:["Richtig: „nachdem“ nennt nur die Reihenfolge.","Das wäre der Fehlschluss „danach, also deswegen“.","Unlogisch und nicht belegt.","Eine Verallgemeinerung ohne Beleg."]},
+  {l:3, tp:["kv"], q:"Welche Formulierung beschreibt in einer Textanalyse die Wirkung eines Stilmittels am präzisesten?", o:["Durch die Häufung kurzer Hauptsätze wirkt die Szene gehetzt.","Die Szene ist gehetzt, deshalb gibt es kurze Hauptsätze.","Es gibt kurze Hauptsätze, obwohl die Szene gehetzt wirkt.","Kurze Hauptsätze und eine gehetzte Szene."], a:0, r:"kv-richtung", x:["Richtig: Stilmittel (Ursache) → Wirkung (Folge), klar verknüpft mit „durch“.","Ursache und Wirkung vertauscht: Das Stilmittel erzeugt die Wirkung.","„obwohl“ ist unlogisch – die kurzen Sätze verstärken die Wirkung gerade.","Keine Verknüpfung – der Zusammenhang bleibt unausgesprochen."]},
+  {l:3, tp:["ko"], q:"Worauf bezieht sich „die“? „Der Leiter der Arbeitsgruppe, die das Projekt betreut, …“", o:["auf „die Arbeitsgruppe“","auf „der Leiter“","auf „das Projekt“"], a:0, r:"ko-rel", x:["Richtig: „die“ ist feminin – nur „die Arbeitsgruppe“ passt.","Für „der Leiter“ müsste es „der“ heißen.","„das Projekt“ ist Objekt im Relativsatz."]},
+  {l:3, tp:["ko"], q:"Welcher Satz ist korrekt?", o:["Er ist einer der Autoren, die das Publikum spalten.","Er ist einer der Autoren, der das Publikum spaltet.","Er ist einer der Autoren, die das Publikum spaltet."], a:0, r:"ko-rel-num", x:["Richtig: Der Relativsatz bezieht sich auf „Autoren“ (Plural).","Häufiger Fehler: Bezug auf „einer“ statt auf „Autoren“.","Relativpronomen Plural, Verb Singular – keine Kongruenz."]},
+  {l:3, tp:["ko"], q:"Welcher Satz ist korrekt?", o:["Du und ich haben recht.","Du und ich habt recht.","Du und ich hat recht."], a:0, r:"ko-person", x:["Richtig: du und ich = wir.","„habt“ gehört zu „ihr“.","Zwei Subjekte verlangen den Plural."]},
+  {l:3, tp:["ko"], q:"Welches Pronomen passt? „Das Komitee tagte lange, dann gab ___ seine Entscheidung bekannt.“", o:["es","sie","er"], a:0, r:"ko-pron", x:["Richtig: „das Komitee“ ist Neutrum.","„sie“ würde ein feminines oder pluralisches Bezugswort verlangen.","„er“ passt zu einem maskulinen Bezugswort."]},
+  {l:3, tp:["ko"], q:"Welcher Relativanschluss ist korrekt? „Er hört Stimmen, ___ seine Umgebung beunruhigt.“", o:["was","das","welches","dass"], a:0, r:"ko-was", x:["Richtig: „was“ bezieht sich auf den ganzen Satz (dass er Stimmen hört).","„das“ müsste sich auf ein Nomen im Neutrum beziehen.","„welches“ ebenso.","„dass“ ist eine Konjunktion, kein Relativpronomen."]},
+  {l:1, tp:["ir"], q:"Welche Wiedergabe kennzeichnet die Aussage korrekt als fremde Rede? Original: „Ich habe recht.“", o:["Er sagt, er habe recht.","Er sagt, ich habe recht.","Er sagt, er hat recht."], a:0, r:"ir-k1", x:["Richtig: Konjunktiv I und angepasstes Pronomen.","Das Pronomen muss angepasst werden: ich → er.","Der Indikativ kennzeichnet die Aussage nicht als fremd."]},
+  {l:2, tp:["ir"], q:"Welche Form ist in der indirekten Rede richtig? „Sie sagen, sie ___ keine Lust.“", o:["hätten","haben","hätte","habe"], a:0, r:"ir-k2", x:["Richtig: „sie haben“ gleicht dem Indikativ → Konjunktiv II „hätten“.","Indikativ – als fremde Rede nicht erkennbar.","Singular – das Subjekt „sie“ ist hier Plural.","Singular – passt nicht zum Plural."]},
+  {l:2, tp:["ir"], q:"Welcher Satz gibt eine fremde Behauptung korrekt wieder?", o:["Der Autor behauptet, Schule mache unglücklich.","Der Autor behauptet, Schule macht unglücklich.","Schule macht unglücklich.","Der Autor behauptet, Schule würde unglücklich machen."], a:0, r:"ir-k1", x:["Richtig: Konjunktiv I „mache“ ist eindeutig.","Indikativ – die Distanz zur Behauptung fehlt.","Hier wird die Behauptung als eigene Aussage übernommen.","„würde“ ist nur nötig, wenn Konjunktiv I und II nicht eindeutig sind."]},
+  {l:2, tp:["ir"], q:"Aufforderung: „Warte draußen!“ – Welche Wiedergabe ist korrekt?", o:["Sie sagte, er solle draußen warten.","Sie sagte, warte draußen.","Sie sagte, er wartet draußen.","Sie sagte, er werde draußen warten."], a:0, r:"ir-imp", x:["Richtig: Aufforderung mit „sollen“ im Konjunktiv I.","Das ist keine indirekte Rede.","Indikativ, und die Aufforderung geht verloren.","Das klingt wie eine Vorhersage, nicht wie eine Aufforderung."]},
+  {l:3, tp:["ir"], q:"Welche Form ist für „sie kommen“ in der indirekten Rede richtig?", o:["sie kämen","sie kommen","sie käme","sie komme"], a:0, r:"ir-k2", x:["Richtig: Konjunktiv II als Ersatz, weil „sie kommen“ dem Indikativ gleicht.","Indikativ.","Singular.","Singular (Konjunktiv I 3. Person Singular)."]},
+  {l:1, tp:["zi"], q:"Welche Zitierweise ist korrekt?", o:["Die Figur nennt sich „müde und leer“ (Z. 8).","Die Figur nennt sich „müde und leer“. (Z. 8)","Die Figur nennt sich „müde und leer.“ (Z. 8)"], a:0, r:"zi-beleg", x:["Richtig: Beleg direkt nach dem Zitat, Satzpunkt am Ende.","Der Satzpunkt steht nach der Belegklammer.","Ein eingebauter Satzteil bekommt keinen Punkt im Zitat."]},
+  {l:1, tp:["zi"], q:"Wie kennzeichnet man eine Auslassung im Zitat?", o:["[…]","...","(…)","–"], a:0, r:"zi-klammer", x:["Richtig: drei Punkte in eckigen Klammern.","Ohne Klammern ist die Auslassung nicht als Eingriff erkennbar.","Runde Klammern sind für Belege reserviert.","Ein Gedankenstrich markiert keine Auslassung."]},
+  {l:2, tp:["zi"], q:"Original: „Wir haben keine Wahl.“ Welcher Satz baut das Zitat korrekt ein?", o:["Die Arbeiter klagen, sie hätten „keine Wahl“ (Z. 4).","Die Arbeiter klagen, sie „haben keine Wahl“ (Z. 4).","Die Arbeiter klagen, „wir haben keine Wahl“ hätten sie (Z. 4)."], a:0, r:"zi-verb", x:["Richtig: nur der unveränderte Teil wird zitiert, das Verb steht im eigenen Satz (Konjunktiv II).","Der Indikativ im Zitat passt nicht zur indirekten Rede.","Der Satz ist grammatisch zerbrochen."]},
+  {l:2, tp:["zi"], q:"Welche Schreibung ist für ein Zitat im Zitat korrekt?", o:["Sie sagt: „Das Wort ‚Freiheit‘ ist leer.“","Sie sagt: „Das Wort „Freiheit“ ist leer.“","Sie sagt: ‚Das Wort „Freiheit“ ist leer.‘"], a:0, r:"zi-zz", x:["Richtig: außen ganze, innen halbe Anführungszeichen.","Doppelte ganze Anführungszeichen machen unklar, wo das Zitat endet.","Die Reihenfolge ist vertauscht."]},
+  {l:2, tp:["zi"], q:"Ein ganzer Satz wird zitiert. Welche Einleitung ist korrekt?", o:["Die Figur sagt: „Ich gehe.“ (Z. 3)","Die Figur sagt „Ich gehe.“ (Z. 3)","Die Figur sagt, „Ich gehe.“ (Z. 3)"], a:0, r:"zi-zeichen", x:["Richtig: Doppelpunkt vor einem vollständig zitierten Satz.","Es fehlt der Doppelpunkt.","Vor einem direkt zitierten Satz steht kein Komma, sondern ein Doppelpunkt."]},
+  {l:3, tp:["zi"], q:"Original: „Ich bin ein Fremder.“ Welcher Satz zitiert korrekt?", o:["Er bezeichnet sich als „[einen] Fremde[n]“ (Z. 2).","Er bezeichnet sich als „einen Fremden“ (Z. 2).","Er bezeichnet sich als „ein Fremder“ (Z. 2)."], a:0, r:"zi-klammer", x:["Richtig: Die Anpassungen an den Akkusativ sind in eckigen Klammern gekennzeichnet.","Das Zitat wurde stillschweigend verändert.","Grammatisch falsch: „als“ verlangt hier den Akkusativ."]},
+  {l:1, tp:["bz"], q:"Wo steht der Relativsatz richtig?", o:["Wir besprachen das Gedicht, das sie geschrieben hatte, mit der Autorin.","Wir besprachen das Gedicht mit der Autorin, das sie geschrieben hatte."], a:0, r:"bz-rel", x:["Richtig: direkt hinter dem Bezugswort „das Gedicht“.","Der Relativsatz ist zu weit vom Bezugswort entfernt."]},
+  {l:2, tp:["bz"], q:"Welcher Satz enthält einen falschen Bezug der Partizipgruppe?", o:["Am Bahnhof angekommen, wartete schon ein Taxi auf uns.","Am Bahnhof angekommen, stiegen wir in ein Taxi.","Als wir am Bahnhof ankamen, wartete schon ein Taxi."], a:0, r:"bz-part", x:["Richtig erkannt: Das Taxi ist nicht „angekommen“ – das Subjekt passt nicht.","Korrekt: „wir“ sind angekommen.","Korrekt: Der Nebensatz hat ein eigenes Subjekt."]},
+  {l:2, tp:["bz"], q:"Welcher Satz ist eindeutig?", o:["Als Paula ihre Freundin traf, erzählte diese von ihrem Urlaub.","Paula traf ihre Freundin, sie erzählte von ihrem Urlaub.","Paula erzählte ihrer Freundin, dass sie Urlaub hatte."], a:0, r:"bz-dieser", x:["Richtig: „diese“ verweist eindeutig auf die Freundin.","„sie“ kann Paula oder die Freundin meinen.","„sie“ kann Paula oder die Freundin meinen."]},
+  {l:3, tp:["bz"], q:"Was ist mehrdeutig an: „Sie beobachtete den Mann mit dem Fernglas.“?", o:["Wer das Fernglas hat, bleibt offen.","Das Verb steht an der falschen Stelle.","Das Pronomen „sie“ ist falsch.","Nichts – der Satz ist eindeutig."], a:0, r:"bz-mehr", x:["Richtig: „mit dem Fernglas“ kann zu „beobachtete“ oder zu „den Mann“ gehören.","Die Wortstellung ist korrekt.","Das Pronomen ist korrekt.","Der Satz ist mehrdeutig."]},
+  {l:3, tp:["bz"], q:"„Der Lehrer gab dem Schüler sein Heft zurück.“ Gemeint ist das Heft des Schülers. Welche Verbesserung macht den Bezug eindeutig?", o:["Der Lehrer gab dem Schüler dessen Heft zurück.","Der Lehrer gab dem Schüler sein eigenes Heft zurück.","Der Lehrer gab sein Heft dem Schüler zurück."], a:0, r:"bz-dieser", x:["Richtig: „dessen“ verweist auf das zuletzt genannte Nomen, den Schüler.","„sein eigenes“ bleibt mehrdeutig (Lehrer oder Schüler).","Die Umstellung beseitigt die Mehrdeutigkeit nicht."]},
+  {l:1, tp:["sb"], q:"Welcher Satz ist vollständig?", o:["Weil die Figur isoliert ist, verstummt sie.","Weil die Figur isoliert ist.","Die Figur, die isoliert ist."], a:0, r:"sb-frag", x:["Richtig: Nebensatz und Hauptsatz.","Ein Nebensatz allein ist ein Satzfragment.","Es fehlt das Prädikat des Hauptsatzes."]},
+  {l:1, tp:["sb"], q:"Welcher Satz hat eine korrekte Verbklammer?", o:["Er hat den Text gestern gründlich gelesen.","Er hat gelesen den Text gestern gründlich.","Er den Text gestern gründlich gelesen hat."], a:0, r:"sb-klammer", x:["Richtig: „hat“ an zweiter Stelle, „gelesen“ am Ende.","Das Partizip gehört ans Satzende.","Im Hauptsatz steht das gebeugte Verb an zweiter Stelle."]},
+  {l:2, tp:["sb"], q:"Welcher Satz enthält einen Satzbruch?", o:["Die Schüler, die den Text gelesen haben, sie verstehen ihn besser.","Die Schüler, die den Text gelesen haben, verstehen ihn besser.","Wer den Text gelesen hat, versteht ihn besser."], a:0, r:"sb-bruch", x:["Richtig erkannt: Das Subjekt wird mit „sie“ doppelt aufgenommen.","Korrekt.","Korrekt."]},
+  {l:2, tp:["sb"], q:"Welcher Ausdruck ist ein vollständiger Satz?", o:["Der Roman, 2019 erschienen, wurde viel gelesen.","Der Roman, der 2019 erschien und viel gelesen.","Der 2019 erschienene und viel gelesene Roman."], a:0, r:"sb-verb", x:["Richtig: Der Hauptsatz hat ein Prädikat (wurde gelesen).","Es fehlt das Prädikat des Hauptsatzes.","Nur eine Nominalgruppe ohne Prädikat."]},
+  {l:3, tp:["sb"], q:"Wie verbessert man diesen Schachtelsatz am besten? „Die Autorin, die, weil sie, als sie jung war, arm war, viel schrieb, wurde bekannt.“", o:["In mehrere Sätze aufteilen: Die Autorin war in ihrer Jugend arm. Deshalb schrieb sie viel und wurde bekannt.","Mehr Kommas setzen.","Alle Nebensätze an den Anfang stellen.","Nichts – der Satz ist gut verständlich."], a:0, r:"sb-schachtel", x:["Richtig: Die Beziehungen werden klar, ohne dass Inhalt verloren geht.","Die Kommas sind schon korrekt – das Problem ist die Verschachtelung.","Das macht den Satz nicht verständlicher.","Drei ineinander geschachtelte Nebensätze sind schwer verständlich."]},
+  {l:1, tp:["wv"], q:"Welcher Satz ist zeitlich korrekt?", o:["Nachdem er gegessen hatte, ging er spazieren.","Nachdem er gegessen hat, ging er spazieren.","Nachdem er aß, ging er spazieren."], a:0, r:"wv-nachdem", x:["Richtig: Präteritum im Hauptsatz → Plusquamperfekt im nachdem-Satz.","Perfekt passt nur zu einem Hauptsatz im Präsens.","„nachdem“ verlangt Vorzeitigkeit, also keine gleiche Zeitstufe."]},
+  {l:1, tp:["wv"], q:"„___ ich klein war, hatte ich Angst im Dunkeln.“", o:["Als","Wenn","Wann"], a:0, r:"wv-als", x:["Richtig: ein abgeschlossener Zeitraum in der Vergangenheit → als.","„wenn“ stünde bei Wiederholtem („immer wenn“).","„wann“ ist ein Fragewort."]},
+  {l:2, tp:["wv"], q:"In welchem Satz drückt „während“ einen Gegensatz aus?", o:["Während Tim gern liest, spielt seine Schwester lieber Fußball.","Während des Unterrichts klingelte das Telefon.","Während wir aßen, regnete es."], a:0, r:"wv-waehrend", x:["Richtig: Zwei Personen werden gegenübergestellt.","Hier ist „während“ eine Präposition der Zeit.","Gleichzeitigkeit (temporal)."]},
+  {l:2, tp:["wv"], q:"Welcher Satz ist korrekt?", o:["Er fährt nicht mit dem Bus, sondern mit dem Rad.","Er fährt mit dem Bus, sondern mit dem Rad.","Er fährt nicht mit dem Bus, sondern er fährt nicht mit dem Rad."], a:0, r:"wv-sondern", x:["Richtig: „sondern“ ersetzt nach der Verneinung das Verneinte.","Ohne Verneinung kein „sondern“.","Das ergibt keinen Sinn."]},
+  {l:2, tp:["wv"], q:"Welche Konjunktion drückt aus, dass etwas bis heute andauert?", o:["seit","nachdem","bevor","sobald"], a:0, r:"wv-bevor", x:["Richtig: „seit“ markiert den Beginn eines andauernden Zustands.","„nachdem“: Vorzeitigkeit.","„bevor“: Nachzeitigkeit.","„sobald“: unmittelbar danach."]},
+  {l:3, tp:["wv"], q:"Der Hauptsatz steht im Präsens. Welcher Satz ist zeitlich korrekt?", o:["Nachdem sie angekommen ist, ruft sie an.","Nachdem sie angekommen war, ruft sie an.","Nachdem sie ankommt, ruft sie an."], a:0, r:"wv-nachdem", x:["Richtig: Präsens im Hauptsatz → Perfekt im nachdem-Satz.","Plusquamperfekt gehört zu einem Hauptsatz in der Vergangenheit.","„nachdem“ verlangt Vorzeitigkeit, nicht dieselbe Zeitstufe."]},
+  {l:1, tp:["st"], q:"Welcher Satz ist standardsprachlich?", o:["Er ist größer als sein Bruder.","Er ist größer wie sein Bruder.","Er ist größer als wie sein Bruder."], a:0, r:"st-vgl", x:["Richtig: Komparativ + als.","Umgangssprachlich.","Umgangssprachlich."]},
+  {l:1, tp:["st"], q:"Welcher Satz passt in eine Textanalyse?", o:["Die Metapher verdeutlicht die Isolation der Figur.","Die Metapher macht die Isolation der Figur halt klar.","Die Metapher zeigt voll die Isolation der Figur."], a:0, r:"st-register", x:["Richtig: präzises Verb, sachliches Register.","„halt“ und „klar machen“ sind umgangssprachlich.","„voll“ ist umgangssprachlich."]},
+  {l:1, tp:["st"], q:"Welcher Satz ist präziser?", o:["Der Autor kritisiert die Konsumgesellschaft.","Der Autor macht was gegen die Konsumgesellschaft.","Der Autor hat was mit der Konsumgesellschaft."], a:0, r:"st-verb", x:["Richtig: präzises Verb.","Unpräzise und umgangssprachlich.","Unpräzise und umgangssprachlich."]},
+  {l:2, tp:["st"], q:"Welcher Satz ist im Verbalstil formuliert?", o:["Die Lehrerin bewertet die Arbeiten.","Die Lehrerin nimmt eine Bewertung der Arbeiten vor.","Die Bewertung der Arbeiten erfolgt durch die Lehrerin."], a:0, r:"st-nomen", x:["Richtig: Die Handlung steckt im Verb.","Funktionsverbgefüge – schwerfällig.","Nominalstil mit Passivumschreibung – schwerfällig."]},
+  {l:2, tp:["st"], q:"Welcher Relativanschluss ist korrekt?", o:["die Zeit, in der wir leben","die Zeit, wo wir leben","die Zeit, wo wir drin leben"], a:0, r:"st-wo", x:["Richtig: Zeitangabe → „in der“.","„wo“ steht standardsprachlich nur bei Ortsangaben.","Umgangssprachlich."]},
+  {l:2, tp:["st"], q:"Welcher Satz enthält eine doppelte Verneinung?", o:["Keiner hat nichts gemerkt.","Keiner hat etwas gemerkt.","Alle haben nichts gemerkt."], a:0, r:"st-neg", x:["Richtig erkannt: „keiner“ und „nichts“.","Korrekt: eine Verneinung.","Nur eine Verneinung (nichts)."]},
+  {l:1, tp:["kh"], q:"Welcher Satz leitet ein Gegenargument ein?", o:["Dagegen spricht, dass die Kosten hoch sind.","Daraus folgt, dass die Kosten hoch sind.","Ein Beispiel dafür sind die hohen Kosten.","Zusammenfassend sind die Kosten hoch."], a:0, r:"kh-gegen", x:["Richtig: „Dagegen spricht“ leitet die Gegenposition ein.","Folgerung, kein Gegenargument.","Beispiel.","Zusammenfassung."]},
+  {l:1, tp:["kh"], q:"„Viele Jugendliche nutzen täglich soziale Medien. ___ verbringen sie weniger Zeit mit Büchern.“ Welcher Anschluss passt?", o:["Dadurch","Dagegen","Erstens","Beispielsweise"], a:0, r:"kh-verweis", x:["Richtig: „dadurch“ nennt die Folge des Vorangehenden.","Kein Gegensatz.","Hier beginnt keine Aufzählung.","Kein Beispiel."]},
+  {l:2, tp:["kh"], q:"Welcher Text ist kohärent?", o:["Die Stadt baut neue Radwege. Dadurch fahren mehr Menschen Rad.","Die Stadt baut neue Radwege. Trotzdem fahren dadurch mehr Menschen Rad.","Die Stadt baut neue Radwege. Erstens fahren mehr Menschen Rad, beispielsweise."], a:0, r:"kh-verweis", x:["Richtig: klarer Anschluss mit „dadurch“.","„trotzdem“ und „dadurch“ widersprechen sich.","Die Verknüpfungswörter passen nicht zueinander."]},
+  {l:2, tp:["kh"], q:"Worauf verweist „dies“? „Die Schule verbietet Handys im Unterricht. Dies stößt bei vielen Schülern auf Kritik.“", o:["auf das Handyverbot insgesamt","auf die Schule","auf die Schüler","auf den Unterricht"], a:0, r:"kh-verweis", x:["Richtig: „dies“ fasst den ganzen Sachverhalt zusammen.","„dies“ verweist auf den Sachverhalt, nicht auf die Schule.","Die Schüler üben die Kritik.","Der Unterricht ist nur ein Teil des Sachverhalts."]},
+  {l:3, tp:["kh"], q:"Welche Formulierung eignet sich als Schluss einer Erörterung?", o:["Abwägend lässt sich festhalten, dass die Vorteile überwiegen.","Erstens überwiegen die Vorteile.","Dagegen überwiegen die Vorteile.","Beispielsweise überwiegen die Vorteile."], a:0, r:"kh-zus", x:["Richtig: abwägender, zusammenfassender Abschluss.","„Erstens“ beginnt eine Aufzählung.","„Dagegen“ leitet eine Gegenposition ein.","„Beispielsweise“ leitet ein Beispiel ein."]},
+  {l:3, tp:["kh"], q:"„Die Umfrage umfasste nur zwanzig Personen. ___ sind die Ergebnisse kaum verallgemeinerbar.“", o:["Somit","Dennoch","Andererseits","Beispielsweise"], a:0, r:"kh-folge", x:["Richtig: Die kleine Stichprobe begründet die Folgerung.","„Dennoch“ widerspricht der Logik.","Kein Gegenargument.","Kein Beispiel."]}
+];
+/*DATA-END*/
+
+  // ---------- Hilfen ----------
+  const topicOf = k => k.split("-")[0];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const ri = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+  const shuffleArr = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  const LEVEL_NAMES = ["gemischt","leicht","mittel","schwer"];
+  const FORM_NAMES = {fill:"Auswählen", build:"Satz bauen", korr:"Korrigieren", mc:"Beurteilen"};
+  const plural = (n, one, many) => n + " " + (n===1 ? one : many);
+  const ucf = s => s.charAt(0).toUpperCase()+s.slice(1);
+
+  function parse(src){
+    const gaps=[];
+    const s = src.replace(/\[([^\]]+)\]/g, (m, body) => {
+      const at = body.indexOf("@");
+      const optStr = body.slice(0, at), meta = body.slice(at+1);
+      const ti = meta.indexOf("~");
+      const rule = ti<0 ? meta : meta.slice(0, ti), note = ti<0 ? "" : meta.slice(ti+1);
+      const opts = optStr.split("|").map(o => ({v:o.replace(/^\*/,"").replace(/⟦/g,"[").replace(/⟧/g,"]"), ok:o.startsWith("*")}));
+      gaps.push({opts, rule, note, topic:topicOf(rule)});
+      return "\u0001"+(gaps.length-1)+"\u0001";
+    });
+    const tokens = s.split(" ").map(tok => {
+      const parts = [];
+      tok.split(/(\u0001\d+\u0001)/).forEach(x => { if(!x) return; const g=/^\u0001(\d+)\u0001$/.exec(x); if(g) parts.push({g:+g[1]}); else parts.push({t:x}); });
+      return {parts};
+    });
+    return {tokens, gaps};
+  }
+  const corrOpt = g => g.opts.find(o=>o.ok).v;
+  const tok = s => s.trim().split(/ +/);
+  const joinTok = arr => arr.join(" ").replace(/ ,/g, ",");
+  const sentOf = arr => { const j = joinTok(arr); if(!j) return ""; return ucf(j) + (arr[arr.length-1]==="," ? "" : "."); };
+  const PI = ITEMS.map(it => Object.assign(parse(it.t), {l:it.l}));
+  const BI = BUILD.map(b => ({l:b.l, tp:b.tp, p:b.p, r:b.r, x:b.x, sols:b.s.map(tok), dis:b.d ? b.d.split("|") : []}));
+  const MI = MC.map(m => Object.assign({}, m));
+
+  // ---------- Zustand ----------
+  let topics = new Set(["kv","ko"]), level = 2, form = "fill";
+  let task = null, taskCounter = 0;
+  const stats = {solved:0, first:0, streak:0, shown:0};
+  const history = []; globalThis.__sbHist = history;
+  const recent = [];
+
+  function gapInfo(p){
+    const present = new Set(); let err = false;
+    p.gaps.forEach(g => { if(topics.has(g.topic)){ present.add(g.topic); if(g.opts.some(o=>!o.ok)) err = true; } });
+    return {present, ok: err};
+  }
+  function tpInfo(it){ const present = new Set(it.tp.filter(k=>topics.has(k))); return {present, ok: present.size>0}; }
+  function chooseItem(f){
+    const src = f==="build" ? BI : f==="mc" ? MI : PI;
+    const info = f==="build"||f==="mc" ? tpInfo : gapInfo;
+    let c = src.map((p,i)=>({p,i,a:info(p)})).filter(x=>x.a.ok);
+    if(!c.length) return null;
+    let byLvl = level ? c.filter(x=>x.p.l===level) : c;
+    if(!byLvl.length) byLvl = c;
+    const key = f + ":";
+    let pool = byLvl.filter(x=>!recent.includes(key+x.i));
+    if(!pool.length) pool = byLvl;
+    const w = pool.map(x => Math.pow(x.a.present.size, 2));
+    let r = Math.random()*w.reduce((a,b)=>a+b,0);
+    for(let k=0;k<pool.length;k++){ r -= w[k]; if(r<=0) return pool[k]; }
+    return pool[pool.length-1];
+  }
+
+  function newTask(){
+    if(task && !task.done && task.touched) logHistory(task, "open");
+    const ch = chooseItem(form);
+    if(!ch){ $("feedback").innerHTML = fb("info", "Für diese Schwerpunkte gibt es in der Aufgabenform „"+FORM_NAMES[form]+"“ keine Aufgaben. Bitte eine andere Aufgabenform oder weitere Schwerpunkte wählen."); return; }
+    recent.push(form+":"+ch.i); while(recent.length>14) recent.shift();
+    const p = ch.p;
+    task = {num:++taskCounter, idx:ch.i, p, lvl:p.l, form, topics:[...ch.a.present], hint:0, wrong:false, done:false, shown:false, touched:false,
+      badG:new Set(), badW:new Set()};
+    if(form==="fill" || form==="korr"){
+      task.gAct = p.gaps.map(g => topics.has(g.topic));
+      task.gSel = p.gaps.map(()=>null);
+      task.ord = p.gaps.map(g => shuffleArr(g.opts.map((o,i)=>i)));
+      task.gMark = new Set(); task.wMark = new Set();
+      if(form==="korr") setupKorr(task);
+    } else if(form==="build"){
+      const words = p.sols[0].map(w=>({w, d:false})).concat(p.dis.map(w=>({w, d:true})));
+      task.tiles = shuffleArr(words.map((t,i)=>Object.assign({id:i}, t)));
+      task.built = []; task.off = new Set(); task.badT = new Set();
+    } else {
+      task.perm = shuffleArr(p.o.map((o,i)=>i));
+      task.bad = new Set(); task.elim = new Set();
+    }
+    $("feedback").innerHTML = "";
+    renderTask(); renderWay();
+  }
+  function setupKorr(t){
+    const p = t.p; let errs = 0;
+    t.gShow = p.gaps.map((g,gi) => {
+      const okI = g.opts.findIndex(o=>o.ok), bad = g.opts.map((o,i)=>o.ok?-1:i).filter(i=>i>=0);
+      if(t.gAct[gi] && bad.length && Math.random()<0.6){ errs++; return bad[ri(0,bad.length-1)]; }
+      return okI;
+    });
+    if(!errs){
+      const c = p.gaps.map((g,gi)=>gi).filter(gi=>t.gAct[gi] && p.gaps[gi].opts.some(o=>!o.ok));
+      const gi = c[ri(0,c.length-1)], g = p.gaps[gi];
+      t.gShow[gi] = g.opts.findIndex(o=>!o.ok);
+    }
+  }
+
+  // ---------- Darstellung ----------
+  function renderTask(){
+    const t = task;
+    $("taskNum").textContent = "Aufgabe " + t.num;
+    $("taskLevel").textContent = LEVEL_NAMES[t.lvl];
+    $("taskLevel").className = "chip l"+t.lvl;
+    $("taskTopics").innerHTML = t.topics.map(k=>`<span class="chip tp">${TOPICS[k].s}</span>`).join(" ");
+    const ctx = {fill:"Wähle in jeder Lücke die Möglichkeit, die logisch und grammatisch passt.",
+      korr:"Tippe jedes falsche Wort an. Ein zweiter Tipp hebt die Markierung auf.",
+      build:t.p.p || "",
+      mc:"Wähle die richtige Antwort."}[t.form];
+    $("taskCtx").textContent = ctx;
+    $("sentLbl").textContent = t.done ? "Lösung" : {fill:"Satz zum Ergänzen", korr:"Satz zum Korrigieren", build:"Dein Satz", mc:"Frage"}[t.form];
+    renderBody();
+    $("btnCheck").disabled = t.done || t.form==="mc";
+    $("btnCheck").parentNode.hidden = t.form==="mc";
+    $("btnHint").disabled = t.done;
+    $("btnSolve").disabled = t.done;
+    const b = $("statusBadge"); b.classList.remove("running","done");
+    if(!t.done){ b.classList.add("running"); $("statusText").textContent = "Aufgabe offen"; }
+    else if(t.shown) $("statusText").textContent = "Lösung angezeigt";
+    else { b.classList.add("done"); $("statusText").textContent = "gelöst"; }
+  }
+  function renderBody(){
+    const t = task;
+    if(t.form==="fill" || t.form==="korr"){ renderSentence(); $("extra").innerHTML = ""; return; }
+    if(t.form==="build"){ renderBuild(); return; }
+    renderMc();
+  }
+  function renderSentence(){
+    const t = task, p = t.p, n = p.tokens.length;
+    let h = "", gn = 0; const gNum = {};
+    p.gaps.forEach((g,gi)=>{ if(t.gAct[gi]) gNum[gi] = ++gn; });
+    p.tokens.forEach((tk,i) => {
+      tk.parts.forEach((pt,j) => { h += pt.g!=null ? renderGap(pt.g, gNum[pt.g]) : renderText(pt.t, i, j); });
+      if(i<n-1) h += " ";
+    });
+    $("sent").innerHTML = h;
+  }
+  function renderGap(gi, num){
+    const t = task, g = t.p.gaps[gi], c = corrOpt(g);
+    if(!t.gAct[gi]){
+      if(t.form==="korr" && !t.done) return `<button class="w${t.wMark.has("x"+gi)?" mk":""}${t.badW.has("x"+gi)?" bad":""}" data-w="x${gi}">${esc(c)}</button>`;
+      return esc(c);
+    }
+    if(t.form==="fill"){
+      if(t.done){ const sel = t.gSel[gi]; const mine = !t.shown && sel!=null && g.opts[sel].ok; return `<span class="fix${mine?" mine":""}">${esc(c)}</span>`; }
+      const sup = t.hint>=2 ? `<span class="gn">${num}</span>` : "";
+      return `<span class="gap${t.badG.has(gi)?" bad":""}" role="group" aria-label="Lücke ${num}">${t.ord[gi].map(oi=>`<button class="opt${t.gSel[gi]===oi?" sel":""}" data-g="${gi}" data-o="${oi}">${esc(g.opts[oi].v)}</button>`).join("")}</span>${sup}`;
+    }
+    const shown = g.opts[t.gShow[gi]];
+    if(t.done) return shown.ok ? esc(shown.v) : `<span class="fixold">${esc(shown.v)}</span><span class="fix">${esc(c)}</span>`;
+    const hint = t.hint>=3 && !shown.ok;
+    return `<button class="w${t.gMark.has(gi)?" mk":""}${t.badG.has(gi)?" bad":""}${hint?" hint":""}" data-g="${gi}">${esc(shown.v)}</button>`;
+  }
+  function renderText(txt, i, j){
+    const t = task;
+    if(t.form!=="korr" || t.done || !/[A-Za-zÄÖÜäöüß0-9]/.test(txt)) return esc(txt);
+    const m = /^([„“"(]*)(.*?)([.,;:!?“")]*)$/.exec(txt);
+    const id = i+"-"+j;
+    return esc(m[1]) + `<button class="w${t.wMark.has(id)?" mk":""}${t.badW.has(id)?" bad":""}" data-w="${id}">${esc(m[2])}</button>` + esc(m[3]);
+  }
+  function renderBuild(){
+    const t = task;
+    if(t.done){
+      const sol = t.shown ? t.p.sols[0] : t.built.map(id=>t.tiles.find(x=>x.id===id).w);
+      $("sent").innerHTML = `<span class="fix${t.shown?"":" mine"}">${esc(sentOf(sol))}</span>`;
+      $("extra").innerHTML = "";
+      return;
+    }
+    const tileBtn = (tl, placed) => `<button class="tw${placed?" placed":""}${tl.w===","?" punct":""}${t.badT.has(tl.id)?" bad":""}${t.off.has(tl.id)?" off":""}" data-t="${tl.id}"${t.off.has(tl.id)?" disabled":""}>${esc(tl.w)}</button>`;
+    const built = t.built.map(id=>t.tiles.find(x=>x.id===id));
+    $("sent").innerHTML = `<div class="build-line${built.length?"":" empty"}">${built.map(tl=>tileBtn(tl,true)).join("")}</div><div class="built-preview">${esc(sentOf(built.map(x=>x.w)))}</div>`;
+    const bank = t.tiles.filter(tl=>!t.built.includes(tl.id));
+    $("extra").innerHTML = `<div class="bank-lbl">WORTKARTEN</div><div class="bank">${bank.map(tl=>tileBtn(tl,false)).join("") || '<span class="note" style="margin:0">Alle Karten eingesetzt.</span>'}</div>`;
+  }
+  function renderMc(){
+    const t = task, p = t.p;
+    $("sent").innerHTML = `<div class="q-text">${esc(p.q)}</div>`;
+    $("extra").innerHTML = `<div class="mc-grid">${t.perm.map(oi=>{
+      let cls = "";
+      if(t.done && oi===p.a) cls = " ok"; else if(t.bad.has(oi)) cls = " bad"; else if(t.elim.has(oi)) cls = " elim";
+      const dis = t.done || t.bad.has(oi) || t.elim.has(oi);
+      return `<button class="mc-opt${cls}" data-m="${oi}"${dis?" disabled":""}>${esc(p.o[oi])}</button>`;
+    }).join("")}</div>`;
+  }
+
+  // ---------- Eingabe ----------
+  function onTap(e){
+    const t = task; if(!t || t.done) return;
+    const b = e.target.closest("button"); if(!b) return;
+    t.touched = true;
+    let sel = null;
+    if(b.dataset.t!=null){
+      const id = +b.dataset.t;
+      if(t.off.has(id)) return;
+      const pos = t.built.indexOf(id);
+      if(pos>=0) t.built.splice(pos,1); else t.built.push(id);
+      t.badT.delete(id);
+      renderBuild(); return;
+    }
+    if(b.dataset.m!=null){ answerMc(+b.dataset.m); return; }
+    if(b.dataset.o!=null){ const gi=+b.dataset.g; t.gSel[gi]=+b.dataset.o; t.badG.delete(gi); sel=`[data-g="${gi}"][data-o="${b.dataset.o}"]`; }
+    else if(b.dataset.g!=null){ const gi=+b.dataset.g; if(t.gMark.has(gi)) t.gMark.delete(gi); else t.gMark.add(gi); t.badG.delete(gi); sel=`[data-g="${gi}"]`; }
+    else if(b.dataset.w!=null){ const id=b.dataset.w; if(t.wMark.has(id)) t.wMark.delete(id); else t.wMark.add(id); t.badW.delete(id); sel=`[data-w="${id}"]`; }
+    renderSentence();
+    const nb = sel && $("sent").querySelector(sel); if(nb) nb.focus();
+  }
+  $("sent").addEventListener("click", onTap);
+  $("extra").addEventListener("click", onTap);
+
+  // ---------- Prüfen ----------
+  function fb(type, html){ return `<div class="fb ${type}">${html}</div>`; }
+  function check(){
+    const t = task; if(!t || t.done || t.form==="mc") return;
+    const p = t.p, lines = [];
+    let ok = true;
+    if(t.form==="fill"){
+      t.badG.clear();
+      const open = p.gaps.map((g,gi)=>gi).filter(gi=>t.gAct[gi] && t.gSel[gi]==null);
+      if(open.length){ $("feedback").innerHTML = fb("info", `Wähle zuerst in jeder Lücke eine Möglichkeit (noch ${plural(open.length,"Lücke","Lücken")} offen).`); return; }
+      p.gaps.forEach((g,gi)=>{ if(t.gAct[gi] && !g.opts[t.gSel[gi]].ok) t.badG.add(gi); });
+      if(t.badG.size){ ok=false; lines.push(`${plural(t.badG.size,"Lücke ist","Lücken sind")} falsch gewählt (rot markiert).`); }
+    } else if(t.form==="korr"){
+      t.badG.clear(); t.badW.clear();
+      const E = p.gaps.map((g,gi)=>gi).filter(gi=>t.gAct[gi] && !p.gaps[gi].opts[t.gShow[gi]].ok);
+      const found = E.filter(gi=>t.gMark.has(gi)).length, missed = E.length-found;
+      const falseG = [...t.gMark].filter(gi=>!E.includes(gi));
+      falseG.forEach(gi=>t.badG.add(gi)); t.wMark.forEach(id=>t.badW.add(id));
+      const falseN = falseG.length + t.wMark.size;
+      if(missed){ ok=false; lines.push(`${plural(missed,"Fehler wurde","Fehler wurden")} noch nicht gefunden.`); }
+      if(falseN){ ok=false; lines.push(`${plural(falseN,"Wort ist","Wörter sind")} markiert, ${falseN===1?"ist":"sind"} aber richtig (rot).`); }
+    } else {
+      if(!t.built.length){ $("feedback").innerHTML = fb("info","Tippe zuerst Wortkarten an, um den Satz zu bauen."); return; }
+      const words = t.built.map(id=>t.tiles.find(x=>x.id===id));
+      const low = words.map(x=>x.w.toLowerCase()).join(" ");
+      if(p.sols.some(s=>s.join(" ").toLowerCase()===low)){ t.touched = true; solved(); return; }
+      ok = false; t.badT.clear();
+      const dUsed = words.filter(x=>x.d);
+      dUsed.forEach(x=>t.badT.add(x.id));
+      const need = p.sols[0].length, usedGood = words.filter(x=>!x.d).length;
+      if(dUsed.length) lines.push(`${dUsed.map(x=>"„"+esc(x.w)+"“").join(", ")} ${dUsed.length===1?"passt":"passen"} nicht in diesen Satz (rot markiert).`);
+      if(usedGood<need) lines.push(`Es ${need-usedGood===1?"fehlt":"fehlen"} noch ${plural(need-usedGood,"Karte","Karten")}.`);
+      if(!dUsed.length && usedGood===need) lines.push("Alle Karten stimmen, aber die Reihenfolge noch nicht. Achte auf die Stellung des gebeugten Verbs und auf das Komma.");
+      renderBuild();
+    }
+    t.touched = true;
+    if(ok){ solved(); return; }
+    t.wrong = true; stats.streak = 0;
+    $("feedback").innerHTML = fb("bad", "Noch nicht ganz richtig.") + lines.map(x=>fb("hint",x)).join("");
+    if(t.form!=="build") renderSentence();
+    renderStats();
+  }
+  function answerMc(oi){
+    const t = task, p = t.p;
+    if(oi===p.a){ solved(); return; }
+    t.wrong = true; stats.streak = 0; t.bad.add(oi);
+    $("feedback").innerHTML = fb("bad", "Nicht richtig.") + fb("hint", esc(p.x[oi]));
+    renderMc(); renderStats();
+  }
+  function solved(){
+    const t = task;
+    t.done = true; stats.solved++;
+    const firstTry = !t.wrong && t.hint===0;
+    if(firstTry) stats.first++;
+    stats.streak++;
+    logHistory(t, firstTry ? "first" : (t.hint>0 ? "help" : "ok"));
+    $("feedback").innerHTML = fb("good", firstTry ? "Richtig – im ersten Versuch!" : "Richtig!") + fb("info","Im Tab „Erklärung“ steht die Begründung.");
+    renderTask(); renderWay(); renderStats();
+  }
+  function showSolution(){
+    const t = task; if(!t || t.done) return;
+    t.done = true; t.shown = true; t.touched = true;
+    stats.shown++; stats.streak = 0;
+    logHistory(t, "shown");
+    $("feedback").innerHTML = fb("info", "Lösung: Die richtige Antwort steht oben, die Begründung im Tab „Erklärung“.");
+    renderTask(); renderWay(); renderStats();
+  }
+
+  // ---------- Tipps ----------
+  const TOPIC_Q = {
+    kv:"<b>Kausal:</b> Welche Beziehung besteht – Grund, Folge, Zweck, Gegengrund, Bedingung oder Mittel? Und welche Wortstellung verlangt der Konnektor (Verb am Ende, an 2. Stelle, direkt danach)?",
+    ko:"<b>Kongruenz:</b> Suche das Wort, nach dem sich die Form richtet – das Subjekt (wer oder was?) bzw. das Bezugswort (Genus, Numerus, Kasus).",
+    ir:"<b>Indirekte Rede:</b> Wird eine fremde Aussage wiedergegeben? Dann Konjunktiv I – und Konjunktiv II, wenn der Konjunktiv I wie der Indikativ aussieht.",
+    zi:"<b>Zitieren:</b> Wird ein ganzer Satz oder nur ein Satzteil zitiert? Bleibt das Zitat unverändert? Wo stehen Beleg und Satzpunkt?",
+    bz:"<b>Bezug:</b> Worauf bezieht sich das Pronomen bzw. die Wortgruppe – ist das eindeutig? Wer ist das Subjekt des Hauptsatzes?",
+    sb:"<b>Satzbau:</b> Hat der Satz einen Hauptsatz mit gebeugtem Verb an der richtigen Stelle? Passt das Satzende zum Anfang?",
+    wv:"<b>Temporal/Gegensatz:</b> Was geschieht zuerst? Einmalig oder wiederholt? Wird etwas verneint und ersetzt?",
+    st:"<b>Stil:</b> Ist die Form standardsprachlich und präzise – oder umgangssprachlich bzw. umständlich?",
+    kh:"<b>Kohärenz:</b> Wie hängt der Satz mit dem vorigen zusammen – Folge, Gegenargument, Beispiel, Aufzählung oder Zusammenfassung?"
+  };
+  function hint(){
+    const t = task; if(!t || t.done) return;
+    t.hint = Math.min(3, t.hint+1); t.touched = true;
+    const p = t.p, msgs = [];
+    if(t.form==="fill" || t.form==="korr"){
+      const actG = p.gaps.map((g,gi)=>gi).filter(gi=>t.gAct[gi]);
+      if(t.hint===1){
+        if(t.form==="korr"){ const n = actG.filter(gi=>!p.gaps[gi].opts[t.gShow[gi]].ok).length; msgs.push(`Im Satz ${n===1?"steckt":"stecken"} ${plural(n,"Fehler","Fehler")}.`); }
+        Object.keys(TOPICS).forEach(k=>{ if(actG.some(gi=>p.gaps[gi].topic===k)) msgs.push(TOPIC_Q[k]); });
+      } else if(t.hint===2){
+        const list = t.form==="fill" ? actG : actG.filter(gi=>!p.gaps[gi].opts[t.gShow[gi]].ok);
+        msgs.push((t.form==="fill"?"Leitfragen zu den Lücken:":"Leitfragen zu den Fehlern:") + "<ol>" + list.map(gi=>`<li>${esc(R[p.gaps[gi].rule].q)}</li>`).join("") + "</ol>");
+      } else {
+        if(t.form==="fill") msgs.push("Begründungen:<ol>" + actG.map(gi=>{ const g=p.gaps[gi]; return `<li>${esc(R[g.rule].n)}${g.note?": "+esc(g.note):""}</li>`; }).join("") + "</ol>");
+        else msgs.push("Die falschen Wörter sind jetzt unterstrichen.");
+      }
+      $("feedback").innerHTML = msgs.map(x=>fb("hint",x)).join("");
+      renderSentence(); return;
+    }
+    if(t.form==="build"){
+      if(t.hint===1) msgs.push(esc(R[p.r].q));
+      else if(t.hint===2){ t.tiles.forEach(tl=>{ if(tl.d){ t.off.add(tl.id); const k=t.built.indexOf(tl.id); if(k>=0) t.built.splice(k,1); } }); msgs.push("Die Karten, die nicht passen, sind jetzt ausgegraut."); }
+      else {
+        const sol = p.sols[0], half = Math.ceil(sol.length/2), used = new Set(), start = [];
+        for(let k=0;k<half;k++){ const tl = t.tiles.find(x=>!x.d && !used.has(x.id) && x.w===sol[k]); used.add(tl.id); start.push(tl.id); }
+        t.built = start;
+        msgs.push(`Der Satzanfang ist eingesetzt: „${esc(joinTok(sol.slice(0,half)))} …“`);
+      }
+      $("feedback").innerHTML = msgs.map(x=>fb("hint",x)).join("");
+      renderBuild(); return;
+    }
+    if(t.hint===1) msgs.push(esc(R[p.r].q));
+    else {
+      const left = p.o.map((o,i)=>i).filter(i=>i!==p.a && !t.bad.has(i) && !t.elim.has(i));
+      if(left.length>1 || (left.length===1 && t.hint===2)){ const e = left[ri(0,left.length-1)]; t.elim.add(e); msgs.push(`Diese Antwort scheidet aus: „${esc(p.o[e])}“ – ${esc(p.x[e])}`); }
+      else msgs.push(esc(R[p.r].x));
+    }
+    $("feedback").innerHTML = msgs.map(x=>fb("hint",x)).join("");
+    renderMc();
+  }
+
+  // ---------- Erklärung ----------
+  function solutionHTML(t, tag){
+    const T = tag || "mark", p = t.p;
+    if(t.form==="build") return esc(sentOf(p.sols[0])) + (p.sols.length>1 ? `<span class="alt">Ebenfalls richtig: ${p.sols.slice(1).map(s=>esc(sentOf(s))).join(" · ")}</span>` : "");
+    if(t.form==="mc") return esc(p.q) + `<span class="alt">Richtig: ${esc(p.o[p.a])}</span>`;
+    const n = p.tokens.length; let h = "";
+    p.tokens.forEach((tk,i)=>{
+      tk.parts.forEach(pt=>{ if(pt.g!=null){ const v=esc(corrOpt(p.gaps[pt.g])); h += t.gAct[pt.g] ? `<${T}>${v}</${T}>` : v; } else h += esc(pt.t); });
+      if(i<n-1) h += " ";
+    });
+    return h;
+  }
+  function plainText(t){
+    const p = t.p;
+    if(t.form==="build") return sentOf(p.sols[0]);
+    if(t.form==="mc") return p.q;
+    return p.tokens.map(tk=>tk.parts.map(x=>x.g!=null?corrOpt(p.gaps[x.g]):x.t).join("")).join(" ");
+  }
+  function explainList(t){
+    const p = t.p, rows = [];
+    if(t.form==="build"){
+      const r = R[p.r];
+      rows.push({cls:"", n:1, h:`<em>${esc(TOPICS[topicOf(p.r)].s)}</em><small>Regel</small>`, b:`<b>${esc(r.n)}</b> – ${esc(p.x)}<span class="x">${esc(r.x)}</span>`, plain:r.n});
+      if(p.dis.length) rows.push({cls:" no", n:2, h:`nicht passend<small>Wortkarten</small>`, b:esc(p.dis.map(w=>"„"+w+"“").join(", ")), plain:""});
+      return rows;
+    }
+    if(t.form==="mc"){
+      const r = R[p.r];
+      p.o.forEach((o,i)=>rows.push({cls:i===p.a?" ok":" no", n:i+1, h:`${i===p.a?"✓ richtig":"✗ falsch"}`, b:`<em>${esc(o)}</em><span class="x">${esc(p.x[i])}</span>`, plain:""}));
+      rows.push({cls:"", n:"=", h:`<b>${esc(r.n)}</b>`, b:`<span class="x" style="margin:0">${esc(r.x)}</span>`, plain:r.n});
+      return rows;
+    }
+    let nr = 0;
+    p.tokens.forEach(tk=>tk.parts.forEach(pt=>{
+      if(pt.g==null || !t.gAct[pt.g]) return;
+      const g = p.gaps[pt.g], r = R[g.rule];
+      const wrong = g.opts.filter(o=>!o.ok).map(o=>o.v);
+      rows.push({cls:"", n:++nr, h:`<em>${esc(corrOpt(g))}</em><small>${TOPICS[g.topic].s} · nicht: ${esc(wrong.join(", "))}</small>`,
+        b:`<b>${esc(r.n)}</b>${g.note?" – "+esc(g.note):""}<span class="x">${esc(r.x)}</span>`, plain:r.n});
+    }));
+    return rows;
+  }
+  function renderWay(){
+    const box = $("wayBox"), t = task;
+    if(!t || !t.done){ box.innerHTML = `<div class="empty-hint">Die Erklärung erscheint, sobald die Aufgabe gelöst oder die Lösung angezeigt wurde.</div>`; return; }
+    const rows = explainList(t);
+    box.innerHTML = `<div class="solution">${solutionHTML(t)}</div>
+      <div class="steps">${rows.map(r=>`<div class="step${r.cls}"><span class="n">${r.n}</span><span class="h">${r.h}</span><span class="b">${r.b}</span></div>`).join("")}</div>`;
+  }
+
+  // ---------- Verlauf ----------
+  function printTask(t){
+    const p = t.p;
+    if(t.form==="build") return `<div class="rs-what">${esc(p.p)}</div><div class="rs-s">Wortkarten: ${t.tiles.map(x=>esc(x.w)).join(" · ")}</div>`;
+    if(t.form==="mc") return `<div class="rs-what">Wähle die richtige Antwort.</div><div class="rs-s">${esc(p.q)}<br>${t.perm.map((oi,k)=>`${String.fromCharCode(97+k)}) ${esc(p.o[oi])}`).join("<br>")}</div>`;
+    let h = ""; const n = p.tokens.length;
+    p.tokens.forEach((tk,i)=>{
+      tk.parts.forEach(pt=>{
+        if(pt.g==null){ h += esc(pt.t); return; }
+        const g = p.gaps[pt.g];
+        if(!t.gAct[pt.g]) h += esc(corrOpt(g));
+        else if(t.form==="fill") h += `<span class="rs-pg">[${t.ord[pt.g].map(oi=>esc(g.opts[oi].v)).join(" | ")}]</span>`;
+        else h += esc(g.opts[t.gShow[pt.g]].v);
+      });
+      if(i<n-1) h += " ";
+    });
+    return `<div class="rs-what">${t.form==="fill"?"Wähle die passende Möglichkeit.":"Finde und verbessere die Fehler."}</div><div class="rs-s">${h}</div>`;
+  }
+  function logHistory(t, status){
+    const ex = history.find(h=>h.num===t.num);
+    const rules = explainList(t).map(r=>r.plain).filter((v,i,a)=>v && a.indexOf(v)===i).join(" · ");
+    const rec = {num:t.num, status, topics:t.topics.slice(), form:t.form, plain:plainText(t),
+      kind:FORM_NAMES[t.form]+" · "+t.topics.map(k=>TOPICS[k].s).join(", "), taskHTML:printTask(t),
+      solHTML:`<div class="rs-s">${solutionHTML(t,"b")}</div><div class="rs-rules">${esc(rules)}</div>`};
+    if(ex) Object.assign(ex, rec); else history.push(rec);
+    const label = {first:["gelöst im 1. Versuch","s-first"], ok:["gelöst","s-ok"], help:["mit Hilfen gelöst","s-help"], shown:["Lösung angesehen","s-shown"], open:["abgebrochen","s-open"]};
+    $("histBody").innerHTML = history.slice().reverse().map(h=>
+      `<tr><td class="mono">${h.num}</td><td>${h.topics.map(k=>TOPICS[k].s).join(", ")}</td><td>${FORM_NAMES[h.form]}</td><td class="sx">${esc(h.plain.length>90?h.plain.slice(0,88)+" …":h.plain)}</td><td class="st ${label[h.status][1]}">${label[h.status][0]}</td></tr>`).join("");
+  }
+  function renderStats(){
+    $("roSolved").textContent = stats.solved; $("roFirst").textContent = stats.first;
+    $("roStreak").textContent = stats.streak; $("roShown").textContent = stats.shown;
+  }
+
+  // ---------- Bedienung ----------
+  function setupToggle(id, attr, cb){
+    $(id).querySelectorAll("button").forEach(bt=>bt.addEventListener("click",()=>{
+      $(id).querySelectorAll("button").forEach(x=>x.classList.remove("active"));
+      bt.classList.add("active"); cb(bt.dataset[attr]);
+    }));
+  }
+  $("topicToggle").querySelectorAll("button").forEach(bt=>bt.addEventListener("click",()=>{
+    const c = bt.dataset.tp;
+    if(topics.has(c)){
+      if(topics.size===1){ $("feedback").innerHTML = fb("info","Mindestens ein Schwerpunkt muss ausgewählt bleiben."); return; }
+      topics.delete(c);
+    } else topics.add(c);
+    syncTopics(); newTask();
+  }));
+  function syncTopics(){ $("topicToggle").querySelectorAll("button").forEach(b=>{ const on=topics.has(b.dataset.tp); b.classList.toggle("active",on); b.setAttribute("aria-pressed",on); }); }
+  $("btnAll").addEventListener("click", ()=>{ topics = new Set(Object.keys(TOPICS)); syncTopics(); newTask(); });
+  setupToggle("levelToggle","level", v=>{ level=+v; newTask(); });
+  const formBtns = [...document.querySelectorAll("#formToggle button, #formToggle2 button")];
+  formBtns.forEach(bt=>bt.addEventListener("click",()=>{ formBtns.forEach(x=>x.classList.toggle("active", x===bt)); form = bt.dataset.form; newTask(); }));
+  $("btnNew").addEventListener("click", ()=>newTask());
+  $("btnCheck").addEventListener("click", check);
+  $("btnHint").addEventListener("click", hint);
+  $("btnSolve").addEventListener("click", showSolution);
+  document.querySelectorAll(".tabbtn").forEach(bt=>bt.addEventListener("click",()=>{
+    document.querySelectorAll(".tabbtn").forEach(x=>x.classList.toggle("active", x===bt));
+    document.querySelectorAll(".tabpanel").forEach(x=>x.classList.toggle("active", x.id==="tab-"+bt.dataset.tab));
+  }));
+  $("btnGuide").addEventListener("click", e=>{ e.preventDefault(); $("guideBackdrop").classList.add("open"); });
+  $("closeGuide").addEventListener("click", ()=>$("guideBackdrop").classList.remove("open"));
+  $("guideBackdrop").addEventListener("click", e=>{ if(e.target.id==="guideBackdrop") $("guideBackdrop").classList.remove("open"); });
+  $("btnCl").addEventListener("click", e=>{ e.preventDefault(); $("clBackdrop").classList.add("open"); });
+  $("closeCl").addEventListener("click", ()=>$("clBackdrop").classList.remove("open"));
+  $("clBackdrop").addEventListener("click", e=>{ if(e.target.id==="clBackdrop") $("clBackdrop").classList.remove("open"); });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("guideBackdrop").classList.remove("open"); $("clBackdrop").classList.remove("open"); } });
+
+  renderStats();
+  newTask();
+})();
+</script>
+
+<script>
+(function(){
+  const hdr = document.querySelector("header");
+  if(!hdr) return;
+  const set = () => document.documentElement.style.setProperty("--hdr", Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) + "px");
+  addEventListener("resize", set); addEventListener("scroll", set, {passive:true}); set();
+})();
+</script>
+
+<div class="modal-backdrop" id="glBackdrop">
+  <div class="modal-box gl-wide" role="dialog" aria-modal="true" aria-labelledby="glTitle">
+    <div class="modal-head">
+      <h2><span class="gl-num" id="glNum"></span><span id="glTitle"></span></h2>
+      <button class="modal-close" id="glClose" aria-label="Schließen">×</button>
+    </div>
+    <div class="modal-body gl-body" id="glBody"></div>
+    <div class="gl-nav">
+      <button class="btn ghost" id="glPrev">← Vorheriges Thema</button>
+      <span class="sp" id="glPos"></span>
+      <button class="btn" id="glNext">Nächstes Thema →</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const GL = [
+  {t:"Kausale Verknüpfungen im Überblick", h:`
+<p>„Kausal“ im weiteren Sinn meint alle Verknüpfungen, die einen <strong>Begründungszusammenhang</strong> ausdrücken. Für jede Beziehung gibt es drei Möglichkeiten: einen Nebensatz, ein verbindendes Wort im Hauptsatz oder eine Präposition.</p>
+<div class="gl-tw"><table class="gl-table"><thead><tr><th>Beziehung</th><th>Nebensatz (Verb am Ende)</th><th>Hauptsatz (Konjunktion/Adverb)</th><th>Präposition</th></tr></thead><tbody>
+<tr><td>Grund (kausal)</td><td><em>weil, da, zumal</em></td><td><em>denn; nämlich</em></td><td><em>wegen, aufgrund</em> + Gen.</td></tr>
+<tr><td>Folge (konsekutiv)</td><td><em>sodass, so …, dass, wodurch</em></td><td><em>deshalb, daher, folglich, also</em></td><td><em>infolge</em> + Gen.</td></tr>
+<tr><td>Zweck (final)</td><td><em>damit; um … zu</em></td><td><em>dazu, dafür</em></td><td><em>zwecks, für</em></td></tr>
+<tr><td>Gegengrund (konzessiv)</td><td><em>obwohl, obgleich</em></td><td><em>trotzdem, dennoch</em></td><td><em>trotz</em> + Gen.</td></tr>
+<tr><td>Bedingung (konditional)</td><td><em>wenn, falls</em></td><td><em>sonst, andernfalls</em></td><td><em>bei, im Falle</em></td></tr>
+<tr><td>Mittel (instrumental)</td><td><em>indem</em></td><td><em>dadurch, so</em></td><td><em>durch, mithilfe</em></td></tr>
+<tr><td>Gegensatz (adversativ)</td><td><em>während, wohingegen</em></td><td><em>aber, doch, jedoch, allerdings</em></td><td><em>entgegen</em></td></tr>
+</tbody></table></div>
+<div class="gl-ex">Weil es regnete<b>,</b> fiel das Spiel aus. · Es regnete<b>,</b> deshalb fiel das Spiel aus. · Wegen des Regens fiel das Spiel aus.</div>`},
+  {t:"Wortstellung bei Konnektoren", h:`
+<p>Der Konnektor bestimmt, wo das gebeugte Verb steht. Hier entstehen die meisten Fehler.</p>
+<ol class="gl-steps">
+<li><strong>Nebensatz-Konjunktionen</strong> (<em>weil, da, obwohl, dass, sodass, damit, wenn, indem</em>): Das gebeugte Verb steht <strong>am Ende</strong>. <em>…, weil sie krank <b>war</b>.</em></li>
+<li><strong>Hauptsatz-Konjunktionen</strong> (<em>und, aber, denn, oder, sondern, doch</em>): Sie stehen vor dem Satz, das Verb bleibt <strong>an zweiter Stelle</strong>, nichts wird umgestellt. <em>…, denn es <b>regnete</b>.</em></li>
+<li><strong>Adverbien</strong> (<em>deshalb, daher, trotzdem, folglich, allerdings</em>): Sie sind ein Satzglied. Stehen sie vorn, folgt <strong>direkt das Verb</strong>. <em>…, deshalb <b>kam</b> er zu spät.</em> Sie können auch im Mittelfeld stehen: <em>…, er kam deshalb zu spät.</em></li>
+</ol>
+<div class="gl-box gl-warn"><strong>Typische Fehler:</strong> <em>weil es regnete stark</em> (→ weil es stark regnete) · <em>denn regnete es</em> (→ denn es regnete) · <em>deshalb er kam zu spät</em> (→ deshalb kam er zu spät). Steht der Nebensatz vorn, beginnt der Hauptsatz mit dem Verb: <em>Weil sie krank war, <b>blieb</b> sie zu Hause.</em></div>`},
+  {t:"Logisch korrekt begründen", h:`
+<ul>
+<li><strong>Richtung prüfen:</strong> Im weil-Satz steht die Ursache. <em>Die Straße ist nass, weil es geregnet hat</em> – nicht umgekehrt.</li>
+<li><strong>Folge oder Absicht?</strong> <em>sodass</em> nennt eine Folge, <em>damit</em> eine Absicht. <em>Es schneite, sodass die Schule ausfiel</em> – der Schnee hat keine Absicht.</li>
+<li><strong>um … zu</strong> nur bei gleichem Subjekt: <em>Ich gebe dir das Buch, damit du es liest</em> (nicht: um es zu lesen).</li>
+<li><strong>Abfolge ist keine Ursache:</strong> Aus <em>nachdem</em> folgt nur die Reihenfolge. Wer behauptet „danach, also deswegen“, begeht einen Fehlschluss.</li>
+<li><strong>Gemeinsames Auftreten ist keine Ursache:</strong> <em>Wer viel liest, hat bessere Noten</em> zeigt einen Zusammenhang, aber nicht, was was bewirkt. Vorsichtig formulieren: <em>geht einher mit, hängt zusammen mit</em>.</li>
+<li><strong>Scheinbegründungen vermeiden:</strong> Zirkelschluss (<em>gerecht, weil fair</em>), Berufung auf Beliebtheit (<em>gut, weil Bestseller</em>).</li>
+</ul>
+<h4>Formulierungen für Analyse und Erörterung</h4>
+<div class="gl-ex">Durch die Häufung kurzer Sätze <b>wirkt</b> die Szene gehetzt.<br>Die Wiederholung betont die Ausweglosigkeit, <b>wodurch</b> die Spannung steigt.<br>Daraus folgt, dass … · Dies führt dazu, dass … · Dies liegt daran, dass …</div>`},
+  {t:"Kongruenz von Subjekt und Verb", h:`
+<p>Das gebeugte Verb stimmt in <strong>Person</strong> und <strong>Numerus</strong> mit dem Subjekt überein. Frage zuerst: <em>Wer oder was?</em></p>
+<div class="gl-tw"><table class="gl-table"><thead><tr><th>Fall</th><th>Regel</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td>Subjekt mit Attribut</td><td>nach dem Kern des Subjekts</td><td><em>Die Zahl der Teilnehmer <b>ist</b> gestiegen.</em></td></tr>
+<tr><td>Subjekte mit <em>und</em></td><td>Plural</td><td><em>Der Roman und die Novelle <b>gehören</b> zur Epik.</em></td></tr>
+<tr><td><em>entweder … oder</em> (Singular)</td><td>Singular</td><td><em>Entweder der Bus oder die Bahn <b>bringt</b> uns hin.</em></td></tr>
+<tr><td><em>jeder, einer</em></td><td>Singular</td><td><em>Jeder der Schüler <b>hat</b> ein Buch. Einer der Gründe <b>ist</b> …</em></td></tr>
+<tr><td>verschiedene Personen</td><td>1. vor 2. vor 3. Person</td><td><em>Du und ich <b>haben</b> … · Du und er <b>habt</b> …</em></td></tr>
+</tbody></table></div>
+<div class="gl-box gl-warn">Häufigster Fehler: Das Verb richtet sich nach dem Nomen, das direkt davor steht – <em>Die Zahl der Teilnehmer <s>sind</s> …</em></div>`},
+  {t:"Kongruenz im Satz: Pronomen, Apposition, Nominalgruppe", h:`
+<h4>Relativpronomen</h4>
+<p>Genus und Numerus nach dem <strong>Bezugswort</strong>, Kasus nach der <strong>Funktion im Relativsatz</strong>.</p>
+<div class="gl-ex">der Roman, <b>den</b> wir lesen (Akk.) · die Figuren, <b>deren</b> Handeln … · der Autor, <b>dessen</b> Werke … · Er hört Stimmen, <b>was</b> alle beunruhigt.<br>Sie ist eine der Autorinnen, <b>die</b> das Publikum <b>spalten</b>.</div>
+<h4>Personalpronomen</h4>
+<p>Nach dem grammatischen Geschlecht: <em>das Publikum → es, die Regierung → sie, das Komitee → es</em>.</p>
+<h4>Apposition</h4>
+<p>Gleicher Kasus wie das Bezugswort: <em>mit Frau Weber, <b>der</b> neuen Schulleiterin · Wir trafen Herrn Lehmann, <b>den</b> früheren Bürgermeister.</em></p>
+<h4>Nominalgruppe, Rektion, n-Deklination</h4>
+<ul>
+<li>Artikel, Adjektiv und Nomen stimmen überein: <em>mit seinem neuen Buch</em>.</li>
+<li>Präpositionen bestimmen den Kasus: <em>mit</em> + Dativ, <em>wegen, trotz, aufgrund</em> + Genitiv (standardsprachlich).</li>
+<li>Schwache Maskulina: <em>der Präsident – des/dem/den Präsidenten</em>, ebenso <em>Student, Kollege, Mensch, Held</em>.</li>
+</ul>`},
+  {t:"Sätze verbessern: Beispiele", h:`
+<p>Präzise Sätze machen den Zusammenhang <strong>ausdrücklich</strong>. Vergleiche:</p>
+<div class="gl-tw"><table class="gl-table"><thead><tr><th>Unpräzise</th><th>Präzise</th></tr></thead><tbody>
+<tr><td>Die Familie ist arm. Der Vater arbeitet nachts.</td><td><em>Weil die Familie kaum Geld hat, arbeitet der Vater zusätzlich nachts.</em></td></tr>
+<tr><td>Es gibt viele Ellipsen und der Text wirkt gehetzt.</td><td><em>Durch die vielen Ellipsen wirkt der Text gehetzt.</em></td></tr>
+<tr><td>Die Figur schweigt, weil sie verletzt wird.</td><td><em>Die Figur schweigt, obwohl sie verletzt wird</em> – oder: <em>Weil sie immer wieder verletzt wird, verstummt die Figur.</em> (Was genau ist gemeint?)</td></tr>
+<tr><td>Die Ergebnisse der Studie zeigt, dass …</td><td><em>Die Ergebnisse der Studie <b>zeigen</b>, dass …</em></td></tr>
+<tr><td>Er ist einer der Autoren, der provoziert.</td><td><em>Er ist einer der Autoren, <b>die provozieren</b>.</em></td></tr>
+</tbody></table></div>
+<div class="gl-box">Arbeitsschritt beim Überarbeiten: (1) Welche Beziehung will ich ausdrücken? (2) Passender Konnektor? (3) Verbstellung? (4) Subjekt gefunden – stimmt die Verbform?</div>`},  {t:"Indirekte Rede", h:`
+<p>Fremde Aussagen werden in Textwiedergabe und Analyse in der <strong>indirekten Rede</strong> wiedergegeben. Der Konjunktiv zeigt: Das ist nicht meine Aussage.</p>
+<div class="gl-tw"><table class="gl-table"><thead><tr><th>Regel</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td>Konjunktiv I (Stamm + -e)</td><td><em>Er sagt, er sei krank / er habe keine Zeit / er komme später.</em></td></tr>
+<tr><td>Ersatz durch Konjunktiv II, wenn Konj. I = Indikativ</td><td><em>sie haben → sie hätten · sie kommen → sie kämen</em></td></tr>
+<tr><td>würde + Infinitiv, wenn auch Konj. II nicht eindeutig</td><td><em>sie arbeiten → sie würden arbeiten</em></td></tr>
+<tr><td>Vergangenheit: Konjunktiv I Perfekt</td><td><em>Sie gibt an, sie sei gestern gekommen / habe es gesehen.</em></td></tr>
+<tr><td>Fragen mit ob / Fragewort</td><td><em>Sie fragte, ob er komme. Er wollte wissen, wann der Zug fahre.</em></td></tr>
+<tr><td>Aufforderungen mit sollen/mögen</td><td><em>„Warte!“ → Sie sagte, er solle warten.</em></td></tr>
+<tr><td>Pronomen, Ort und Zeit anpassen</td><td><em>„Ich komme morgen.“ → Sie sagte, sie komme am nächsten Tag.</em></td></tr>
+</tbody></table></div>
+<div class="gl-box">Auch nach <em>dass</em> steht in der Textwiedergabe der Konjunktiv: <em>Der Autor räumt ein, dass er sich geirrt habe.</em></div>`},
+  {t:"Zitate einbinden", h:`
+<ol class="gl-steps">
+<li><strong>Ganzer Satz:</strong> mit Doppelpunkt einleiten, Schlusszeichen innerhalb der Anführungszeichen. <em>Die Figur sagt: „Ich gehe.“ (Z. 3)</em></li>
+<li><strong>Satzteil:</strong> ohne Doppelpunkt in den eigenen Satz einbauen, Satzpunkt nach dem Beleg. <em>Der Raum wirkt „dunkel und eng“ (Z. 5).</em></li>
+<li><strong>Grammatisch einpassen:</strong> nur den unveränderten Teil zitieren und den eigenen Satz anpassen. <em>Die Arbeiter klagen, sie hätten „keine Wahl“ (Z. 4).</em></li>
+<li><strong>Änderungen</strong> in eckigen Klammern, <strong>Auslassungen</strong> mit […]. <em>Er bezeichnet sich als „[einen] Fremde[n]“ (Z. 9).</em></li>
+<li><strong>Zitat im Zitat:</strong> halbe Anführungszeichen. <em>„Das Wort ‚Heimat‘ ist entscheidend.“</em></li>
+</ol>
+<div class="gl-box gl-warn">Ein Zitat darf nie stillschweigend verändert werden – weder Endungen noch Wortstellung.</div>`},
+  {t:"Eindeutiger Bezug", h:`
+<ul>
+<li><strong>Pronomen:</strong> Kommen mehrere Nomen infrage, Nomen wiederholen oder mit <em>dieser/diese, dessen/deren</em> auf das zuletzt Genannte verweisen. <em>Der Vater sprach mit dem Sohn, als dieser nach Hause kam.</em></li>
+<li><strong>Partizip- und Infinitivgruppen</strong> beziehen sich auf das Subjekt des Hauptsatzes. Falsch: <em>Aus dem Fenster schauend, fiel mir der Baum auf.</em> Richtig: <em>Als ich aus dem Fenster schaute, fiel mir der Baum auf.</em></li>
+<li><strong>Relativsätze</strong> direkt hinter das Bezugswort: <em>Das Buch, das ich dir empfohlen habe, liegt auf dem Tisch.</em></li>
+<li><strong>Mehrdeutige Satzglieder</strong> (<em>den Mann mit dem Fernglas</em>) durch Umstellen oder einen Nebensatz klären.</li>
+</ul>`},
+  {t:"Satzbaufehler", h:`
+<div class="gl-tw"><table class="gl-table"><thead><tr><th>Fehler</th><th>Beispiel</th><th>Verbesserung</th></tr></thead><tbody>
+<tr><td>Satzfragment</td><td>Die Figur verstummt. Weil niemand zuhört.</td><td><em>Die Figur verstummt, weil niemand zuhört.</em></td></tr>
+<tr><td>Satzbruch</td><td>Der Autor, der viele Beispiele nennt, er überzeugt.</td><td><em>Der Autor, der viele Beispiele nennt, überzeugt.</em></td></tr>
+<tr><td>Verbklammer verletzt</td><td>Sie haben gelesen den Roman.</td><td><em>Sie haben den Roman gelesen.</em></td></tr>
+<tr><td>fehlendes Prädikat</td><td>Der Text, der 2019 erschien und oft zitiert.</td><td><em>Der Text, der 2019 erschien, wird oft zitiert.</em></td></tr>
+<tr><td>Verbstellung nach Nebensatz</td><td>Obwohl es regnete, wir gingen raus.</td><td><em>Obwohl es regnete, gingen wir raus.</em></td></tr>
+<tr><td>Schachtelsatz</td><td>Die Autorin, die, weil sie, als sie jung war, arm war, viel schrieb, …</td><td><em>Die Autorin war in ihrer Jugend arm. Deshalb schrieb sie viel …</em></td></tr>
+</tbody></table></div>`},
+  {t:"Temporal und Gegensatz", h:`
+<div class="gl-tw"><table class="gl-table"><thead><tr><th>Konnektor</th><th>Bedeutung</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td><em>nachdem</em></td><td>Vorzeitigkeit; Zeitenfolge beachten</td><td><em>Nachdem er gegessen hatte, ging er. · Nachdem er gegessen hat, geht er.</em></td></tr>
+<tr><td><em>als</em> / <em>wenn</em></td><td>einmalig in der Vergangenheit / wiederholt, Gegenwart, Zukunft</td><td><em>Als ich ankam, … · Immer wenn ich ankam, …</em></td></tr>
+<tr><td><em>bevor, sobald, seit, bis</em></td><td>Nachzeitigkeit, unmittelbar danach, andauernd, Endpunkt</td><td><em>Seit sie in Berlin wohnt, geht sie oft ins Theater.</em></td></tr>
+<tr><td><em>während</em></td><td>Gleichzeitigkeit oder Gegensatz</td><td><em>Während Tim liest, spielt seine Schwester.</em></td></tr>
+<tr><td><em>wohingegen</em></td><td>nur Gegensatz</td><td><em>Er liest viel, wohingegen sie Sport treibt.</em></td></tr>
+<tr><td><em>sondern</em> / <em>aber</em></td><td>ersetzt nach Verneinung / schränkt ein</td><td><em>nicht ins Kino, sondern ins Theater · schwer, aber lösbar</em></td></tr>
+<tr><td><em>stattdessen</em></td><td>Adverb, Verb folgt direkt</td><td><em>Er sagte ab; stattdessen schrieb er eine E-Mail.</em></td></tr>
+</tbody></table></div>`},
+  {t:"Stil und Register", h:`
+<div class="gl-tw"><table class="gl-table"><thead><tr><th>Umgangssprachlich / umständlich</th><th>Standardsprachlich / präzise</th></tr></thead><tbody>
+<tr><td>größer wie</td><td><em>größer als</em> (aber: <em>so groß wie</em>)</td></tr>
+<tr><td>der Tag, wo …</td><td><em>der Tag, an dem …</em> (wo nur bei Orten)</td></tr>
+<tr><td>Keiner hat nichts gemerkt.</td><td><em>Keiner hat etwas gemerkt.</em></td></tr>
+<tr><td>Sie tut lesen. · Wir sind am Lesen.</td><td><em>Sie liest. · Wir lesen gerade.</em></td></tr>
+<tr><td>wegen dem Regen</td><td><em>wegen des Regens</em></td></tr>
+<tr><td>brachte zur Durchführung · nimmt eine Bewertung vor</td><td><em>führte durch · bewertet</em></td></tr>
+<tr><td>macht Kritik · macht klar · krass · checken</td><td><em>kritisiert · verdeutlicht · erschreckend · verstehen</em></td></tr>
+</tbody></table></div>`},
+  {t:"Kohärenz: Sätze verbinden", h:`
+<p>Ein Text wirkt zusammenhängend, wenn jeder Satz erkennbar an den vorigen anschließt.</p>
+<div class="gl-tw"><table class="gl-table"><thead><tr><th>Funktion</th><th>Anschlüsse</th></tr></thead><tbody>
+<tr><td>Rückverweis</td><td><em>dies, diese Entwicklung, darin, dabei</em></td></tr>
+<tr><td>Folge</td><td><em>dadurch, somit, folglich, daraus folgt, dass …</em></td></tr>
+<tr><td>Gegenargument</td><td><em>dagegen spricht, andererseits, allerdings, demgegenüber</em></td></tr>
+<tr><td>Beispiel, Beleg</td><td><em>beispielsweise, so zeigt etwa, ein Beleg dafür ist</em></td></tr>
+<tr><td>Aufzählung</td><td><em>erstens, zweitens, darüber hinaus, außerdem, schließlich</em></td></tr>
+<tr><td>Abschluss</td><td><em>insgesamt, zusammenfassend lässt sich sagen, abwägend lässt sich festhalten</em></td></tr>
+</tbody></table></div>
+<div class="gl-ex">Die Mieten steigen stark. <b>Dadurch</b> ziehen viele Familien aufs Land. <b>Dagegen spricht</b> allerdings, dass dort Arbeitsplätze fehlen. <b>Insgesamt</b> …</div>`}
+  ];
+  const g = id => document.getElementById(id);
+  const bd = g("glBackdrop"), box = bd.querySelector(".modal-box");
+  let idx = 0;
+  g("glCount").textContent = GL.length + " Themen";
+  function show(i){
+    idx = Math.max(0, Math.min(GL.length - 1, i));
+    g("glNum").textContent = (idx + 1) + ".";
+    g("glTitle").innerHTML = GL[idx].t;
+    g("glBody").innerHTML = GL[idx].h;
+    g("glPos").textContent = "Thema " + (idx + 1) + " von " + GL.length;
+    g("glPrev").disabled = idx === 0;
+    g("glNext").disabled = idx === GL.length - 1;
+    box.scrollTop = 0;
+    bd.classList.add("open");
+  }
+  g("glList").innerHTML = GL.map((b, i) => '<button type="button" class="gl-item" data-i="' + i + '"><span class="nr">' + (i + 1) + '</span>' + b.t + '<span class="go">›</span></button>').join("");
+  g("glToggle").addEventListener("click", () => { const open = g("glToggle").getAttribute("aria-expanded") !== "true"; g("glToggle").setAttribute("aria-expanded", String(open)); g("glPanel").hidden = !open; });
+  g("glList").addEventListener("click", e => { const b = e.target.closest(".gl-item"); if (b) show(+b.dataset.i); });
+  g("glPrev").addEventListener("click", () => show(idx - 1));
+  g("glNext").addEventListener("click", () => show(idx + 1));
+  g("glClose").addEventListener("click", () => bd.classList.remove("open"));
+  bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); });
+  document.addEventListener("keydown", e => {
+    if (!bd.classList.contains("open")) return;
+    if (e.key === "Escape") bd.classList.remove("open");
+    if (e.key === "ArrowRight" && idx < GL.length - 1) show(idx + 1);
+    if (e.key === "ArrowLeft" && idx > 0) show(idx - 1);
+  });
+})();
+</script>
+<script id="bk-kit">
+/* ===== Baustein QR-Code + Auswertung als PDF (einheitlich nach Leitfaden, keine Bibliotheken) ===== */
+(()=>{
+'use strict';
+const QR=(()=>{
+  const ECC=[7,10,15,20,26,18,20,24,30,18],NB=[1,1,1,1,1,2,2,2,2,4];
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+  const dataCw=v=>Math.floor(raw(v)/8)-ECC[v-1]*NB[v-1];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+  const divisor=d=>{const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r};
+  const rem=(data,div)=>{const r=new Array(div.length).fill(0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>{r[i]^=mul(c,f)})}return r};
+  const bit=(x,i)=>((x>>>i)&1)!==0;
+  function make(text){
+    const bytes=[...new TextEncoder().encode(text)];
+    let ver=0;for(let v=1;v<=10;v++){if(4+(v<10?8:16)+8*bytes.length<=dataCw(v)*8){ver=v;break}}
+    if(!ver)throw new Error('Text zu lang');
+    const bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+    put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
+    const cap=dataCw(ver)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(let p=0xEC;bits.length<cap;p^=0xEC^0x11)put(p,8);
+    const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+    const nb=NB[ver-1],el=ECC[ver-1],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),div=divisor(el),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const e=rem(d,div);if(i<ns)d.push(0);blocks.push(d.concat(e))}
+    const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)all.push(b[i])});
+    const size=ver*4+17,m=[],fn=[];for(let i=0;i<size;i++){m.push(new Array(size).fill(false));fn.push(new Array(size).fill(false))}
+    const sf=(x,y,d)=>{m[y][x]=d;fn[y][x]=true};
+    for(let i=0;i<size;i++){sf(6,i,i%2===0);sf(i,6,i%2===0)}
+    const finder=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size)sf(xx,yy,d!==2&&d!==4)}};
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    let pos=[];if(ver>1){const n=Math.floor(ver/7)+2,step=Math.ceil((ver*4+4)/(n*2-2))*2;pos=[6];for(let p=size-7;pos.length<n;p-=step)pos.splice(1,0,p)}
+    pos.forEach((px,i)=>pos.forEach((py,j)=>{if((i===0&&j===0)||(i===0&&j===pos.length-1)||(i===pos.length-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)sf(px+dx,py+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}));
+    const fmt=mask=>{const d=(1<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412;
+      for(let i=0;i<=5;i++)sf(8,i,bit(b,i));sf(8,7,bit(b,6));sf(8,8,bit(b,7));sf(7,8,bit(b,8));for(let i=9;i<15;i++)sf(14-i,8,bit(b,i));
+      for(let i=0;i<8;i++)sf(size-1-i,8,bit(b,i));for(let i=8;i<15;i++)sf(8,size-15+i,bit(b,i));sf(8,size-8,true)};
+    fmt(0);
+    if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const c=bit(b,i),a=size-11+i%3,bb=Math.floor(i/3);sf(a,bb,c);sf(bb,a,c)}}
+    let k=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let v=0;v<size;v++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-v:v;if(!fn[y][x]&&k<all.length*8){m[y][x]=bit(all[k>>>3],7-(k&7));k++}}}
+    const MF=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply=mk=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!fn[y][x]&&MF[mk](x,y))m[y][x]=!m[y][x]};
+    const pen=()=>{let p=0;
+      for(let t=0;t<2;t++)for(let a=0;a<size;a++){let run=1;for(let b=1;b<size;b++){const c=t?m[b][a]:m[a][b],d=t?m[b-1][a]:m[a][b-1];if(c===d){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+      for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=m[y][x];if(c===m[y][x+1]&&c===m[y+1][x]&&c===m[y+1][x+1])p+=3}
+      let dark=0;m.forEach(r=>r.forEach(c=>{if(c)dark++}));p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p};
+    let best=0,bp=1e9;for(let mk=0;mk<8;mk++){apply(mk);fmt(mk);const p=pen();if(p<bp){bp=p;best=mk}apply(mk)}
+    apply(best);fmt(best);return m;
+  }
+  function svg(text,px){const m=make(text),n=m.length,q=4,tot=n+2*q;let d='';
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m[y][x])d+=`M${x+q},${y+q}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${tot} ${tot}" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="${tot}" height="${tot}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+  return{make,svg};
+})();
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const BK={runs:[],cfg:null,nm:'',ku:'',esc,today,_id:0};
+window.BK=BK;
+
+/* ---------- Diagramme für den Ausdruck: Helligkeit umkehren (weißer Hintergrund, dunkle Linien) ---------- */
+function invertCanvas(src){
+  const w=src.width,h=src.height;if(!w||!h)return '';
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.drawImage(src,0,0);
+  let d;try{d=x.getImageData(0,0,w,h)}catch(_){return ''}
+  const p=d.data;
+  for(let i=0;i<p.length;i+=4){
+    if(p[i+3]===0)continue;
+    const r=p[i],g=p[i+1],b=p[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(mx<46&&mx-mn<16){p[i]=p[i+1]=p[i+2]=255;continue}          // dunkler Hintergrund → weiß
+    const s=255-(mx+mn);                                             // Helligkeit spiegeln, Farbton behalten
+    const R=r+s,G=g+s,B=b+s;
+    p[i]=R<0?0:R>255?255:R;p[i+1]=G<0?0:G>255?255:G;p[i+2]=B<0?0:B>255?255:B;
+  }
+  x.putImageData(d,0,0);
+  return c.toDataURL('image/png');
+}
+/* Linienfarbe wie im invertierten Diagramm (für Legenden) */
+BK.ink=hex=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(hex).trim());if(!m)return hex;const n=parseInt(m[1],16),r=n>>16,g=(n>>8)&255,b=n&255,s=255-(Math.max(r,g,b)+Math.min(r,g,b));
+  return '#'+[r+s,g+s,b+s].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')};
+BK.cimg=cv=>{try{return cv&&cv.width?invertCanvas(cv):''}catch(_){return ''}};
+const SVGP=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','font-style','text-anchor','dominant-baseline','visibility','display','letter-spacing'];
+BK.simg=svg=>new Promise(res=>{
+  try{
+    const r=svg.getBoundingClientRect(),W=Math.max(1,Math.round(r.width||svg.clientWidth||300)),H=Math.max(1,Math.round(r.height||svg.clientHeight||200));
+    const cl=svg.cloneNode(true),a=[svg,...svg.querySelectorAll('*')],b=[cl,...cl.querySelectorAll('*')];
+    a.forEach((n,i)=>{const cs=getComputedStyle(n);b[i].setAttribute('style',SVGP.map(k=>k+':'+cs.getPropertyValue(k)).join(';'))});
+    cl.setAttribute('width',W);cl.setAttribute('height',H);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    if(!cl.getAttribute('viewBox')&&svg.viewBox&&svg.viewBox.baseVal&&svg.viewBox.baseVal.width){const v=svg.viewBox.baseVal;cl.setAttribute('viewBox',`${v.x} ${v.y} ${v.width} ${v.height}`)}
+    const im=new Image(),sc=2;
+    im.onload=()=>{const c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const x=c.getContext('2d');x.scale(sc,sc);x.drawImage(im,0,0,W,H);res(invertCanvas(c))};
+    im.onerror=()=>res('');
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));
+  }catch(_){res('')}
+});
+BK.imgTag=(src,alt)=>src?`<img class="bk-img" src="${src}" alt="${esc(alt||'Diagramm')}">`:'<p class="bk-small">Diagramm nicht verfügbar.</p>';
+BK.leg=items=>items&&items.length?`<div class="bk-leg">${items.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`:'';
+/* Tabelle der Seite sauber übernehmen (ohne Knöpfe, Eingaben als Text) */
+BK.tbl=(t,opt)=>{
+  opt=opt||{};if(!t)return '';
+  const c=t.cloneNode(true);
+  c.querySelectorAll('button,script,.empty-hint').forEach(n=>{const tr=n.closest('tr');if(n.classList.contains('empty-hint')&&tr)tr.remove();else n.remove()});
+  c.querySelectorAll('input,select,textarea').forEach(n=>{const v=n.tagName==='SELECT'?(n.options[n.selectedIndex]||{}).text:(n.type==='checkbox'?(n.checked?'✓':''):n.value);n.replaceWith(document.createTextNode(v||''))});
+  c.querySelectorAll('[style]').forEach(n=>{n.style.color='';n.style.background='';n.style.backgroundColor=''});
+  c.removeAttribute('id');c.className='bk-t';
+  if(opt.reverse){const tb=c.tBodies[0];if(tb)[...tb.rows].reverse().forEach(r=>tb.appendChild(r))}
+  const rows=c.tBodies[0]?c.tBodies[0].rows.length:0;
+  if(!rows&&opt.emptyText)return `<p class="bk-small">${opt.emptyText}</p>`;
+  return c.outerHTML;
+};
+BK.condRows=list=>`<table class="bk-t"><tbody>${list.filter(x=>x&&x[1]!==''&&x[1]!=null).map(([k,v])=>`<tr><th style="width:42%">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
+BK.sec=(h,body,long)=>`<div class="bk-sec${long?' bk-long':''}">${h?`<h3 class="bk-h3">${h}</h3>`:''}${body}</div>`;
+
+/* Reiter kurz sichtbar machen, Diagramme neu zeichnen lassen (resize), fn ausführen, zurücksetzen */
+BK.showing=(panels,fn)=>{
+  panels=(Array.isArray(panels)?panels:[panels]).map(p=>typeof p==='string'?document.querySelector(p):p).filter(Boolean);
+  const keep=panels.map(p=>p.style.display);panels.forEach(p=>p.style.display='block');
+  window.dispatchEvent(new Event('resize'));
+  let r;try{r=fn()}finally{panels.forEach((p,i)=>p.style.display=keep[i]);window.dispatchEvent(new Event('resize'))}
+  return r;
+};
+BK.ro=sel=>[...document.querySelectorAll(sel||'.readout')].filter(r=>r.querySelector('.k')&&r.querySelector('.v')).map(r=>[r.querySelector('.k').innerHTML,r.querySelector('.v').innerHTML]);
+BK.COL=['#4fd1c5','#ffb454','#7fd68a','#e4785b','#b79cf2','#6cb6ff','#f2a3c7','#c9d36a'];
+
+/* Einstellungen der linken Spalte als Tabelle (sichtbare Bereiche, ohne Grundlagen/Darstellung/Beispiele) */
+BK.side=(root,skip)=>{
+  root=typeof root==='string'?document.querySelector(root):(root||document.querySelector('.sidebar'));const rows=[];if(!root)return rows;
+  skip=skip||/^(Darstellung|Beispiel|Diagramm|Grundlagen)/;
+  const vis=e=>e&&e.offsetParent!==null&&!e.closest('[hidden]');
+  root.querySelectorAll('section.block').forEach(sec=>{
+    if(!vis(sec)||sec.querySelector('.gl-toggle'))return;
+    const h2=sec.querySelector('h2'),h=h2?h2.firstChild.textContent.trim():'';if(skip.test(h))return;
+    sec.querySelectorAll('.mode-toggle,.seg').forEach(mt=>{if(!vis(mt))return;const a=mt.querySelector('button.active,button.on');if(a)rows.push([h,a.textContent.trim()])});
+    sec.querySelectorAll('select').forEach(x=>{if(!vis(x))return;const lab=x.id&&sec.querySelector('label[for="'+x.id+'"]');rows.push([(lab?lab.textContent:h).trim(),x.selectedOptions[0]?x.selectedOptions[0].text:''])});
+    sec.querySelectorAll('.row').forEach(r=>{if(!vis(r))return;const l=r.querySelector('label'),v=r.querySelector('.val');if(l&&v)rows.push([l.textContent.trim(),v.textContent.trim()])});
+    sec.querySelectorAll('label.sw').forEach(sw=>{if(!vis(sw))return;const i=sw.querySelector('input'),t=sw.querySelector('.sw-text');if(!i||!t)return;rows.push([t.childNodes[0].textContent.trim(),i.checked?'ein':'aus'])});
+  });
+  return rows.map(([k,v])=>[BK.esc(k),BK.esc(v)]);
+};
+
+/* ---------- QR-Schaltfläche ---------- */
+BK.qr=(url,what)=>{
+  const hd=document.querySelector('header');if(!hd||document.querySelector('.bk-qr'))return;
+  const b=el('button','bk-qr','<span class="bk-qs"></span><span><b>Auf dem Mobilgerät öffnen</b>QR-Code antippen zum Vergrößern</span>');
+  b.type='button';b.title='QR-Code vergrößern';b.setAttribute('aria-haspopup','dialog');
+  const st=hd.querySelector('#statusBadge,#status,.status'),grp=el('div','bk-hr');
+  if(st&&st.parentNode===hd){hd.insertBefore(grp,st);grp.appendChild(b);grp.appendChild(st)}else{hd.appendChild(grp);grp.appendChild(b)}
+  b.querySelector('.bk-qs').innerHTML=QR.svg(url,66);
+  const ov=el('div','bk-ov',`<div class="bk-qrbox" role="dialog" aria-modal="true" aria-label="QR-Code zu dieser Seite"><div class="bk-qbig"></div><p class="bk-url">${esc(decodeURI(url.replace(/^https?:\/\//,'')))}</p><p class="bk-qhint">Mit der Kamera scannen, um diese ${esc(what||'Simulation')} auf dem eigenen Gerät zu öffnen.</p><button type="button" class="bk-b bk-qclose">Schließen</button></div>`);
+  document.body.appendChild(ov);ov.querySelector('.bk-qbig').innerHTML=QR.svg(url,520);
+  const open=()=>{ov.classList.add('open');ov.querySelector('.bk-qclose').focus()},shut=()=>{ov.classList.remove('open');b.focus()};
+  b.addEventListener('click',open);ov.querySelector('.bk-qclose').addEventListener('click',shut);
+  ov.addEventListener('click',e=>{if(e.target===ov)shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))shut()});
+};
+
+/* ---------- Läufe ---------- */
+BK.addRun=r=>{if(!r)return;r.id=++BK._id;BK.runs.push(r);if(BK.runs.length>(BK.cfg&&BK.cfg.maxRuns||16))BK.runs.shift();return r};
+BK.clearRuns=()=>{BK.runs=[]};
+
+/* ---------- Dialog „Auswertung als PDF“ ---------- */
+let dlg,C=null,cur=[];
+function hostEl(){
+  let h=C.printHost?document.querySelector(C.printHost):document.getElementById('bkPrint');
+  if(!h){h=el('div');h.id='bkPrint';document.body.appendChild(h)}
+  h.classList.add('bk-print-host');return h;
+}
+function ensure(){
+  if(dlg)return;
+  dlg=el('div','bk-ov',`<div class="bk-dlg" role="dialog" aria-modal="true" aria-labelledby="bkDlgT">
+    <div class="bk-dhead"><h2 id="bkDlgT">Auswertung als PDF</h2><button type="button" class="bk-x" aria-label="Schließen">×</button></div>
+    <div class="bk-dh" id="bkSelH"></div>
+    <div id="bkSel"></div>
+    <div class="bk-runs" id="bkOpts"></div>
+    <div class="bk-dh">Angaben (optional)</div>
+    <div class="bk-row"><input id="bkName" placeholder="Name" autocomplete="off" maxlength="60" aria-label="Name"><input id="bkKurs" placeholder="Kurs" autocomplete="off" maxlength="40" aria-label="Kurs"></div>
+    <p class="bk-hint" id="bkHint"></p>
+    <p class="bk-hint"><b>So speicherst du das PDF:</b> Nach „PDF erstellen“ öffnet sich der Druckdialog des Browsers. Dort als Drucker bzw. Ziel <b>„Als PDF speichern“</b> wählen und auf „Speichern“ tippen (am iPad: Teilen → „In Dateien sichern“). Es wird nichts gedruckt oder übertragen.</p>
+    <div class="bk-btns"><button type="button" class="bk-b pri" id="bkGo">PDF erstellen</button><button type="button" class="bk-b" id="bkCancel">Abbrechen</button></div></div>`);
+  document.body.appendChild(dlg);
+  const shut=()=>dlg.classList.remove('open');
+  dlg.querySelector('.bk-x').addEventListener('click',shut);dlg.querySelector('#bkCancel').addEventListener('click',shut);
+  dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open')){e.stopPropagation();shut()}},true);
+  dlg.querySelector('#bkSel').addEventListener('change',()=>{if(C&&C.sim)dlg.querySelector('#bkGo').disabled=!dlg.querySelector('#bkSel input:checked')});
+  dlg.querySelector('#bkGo').addEventListener('click',go);
+  window.addEventListener('afterprint',()=>document.body.classList.remove('bk-pr'));
+}
+BK.open=over=>{
+  C=Object.assign({},BK.cfg,over||{});ensure();
+  const sel=dlg.querySelector('#bkSel'),btn=dlg.querySelector('#bkGo');
+  dlg.querySelector('#bkSelH').textContent=C.sim?'Welche Läufe sollen ins PDF?':'Statistik';
+  sel.className=C.sim?'bk-runs':'bk-stat';
+  const oe=dlg.querySelector('#bkOpts');
+  oe.innerHTML=C.sim&&C.opts?C.opts.map(o=>`<label><input type="checkbox" data-opt="${o.id}"${o.checked===false?'':' checked'}><span>${o.label}</span></label>`).join(''):'';
+  dlg.querySelector('#bkHint').innerHTML=C.hint||'';
+  if(C.sim){
+    cur=runList();
+    sel.innerHTML=cur.length?cur.map(r=>`<label><input type="checkbox" value="${esc(r.id)}" checked><i style="background:${r.color||'var(--teal,#4fd1c5)'}"></i><span>${r.label}</span></label>`).join(''):`<p class="bk-none">${C.noRuns||'Noch kein Lauf abgeschlossen.'}</p>`;
+    btn.disabled=!cur.length;
+  }else{
+    const s=C.stats();
+    sel.innerHTML=s.items.map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join('');
+    btn.disabled=!s.ready;
+  }
+  dlg.querySelector('#bkName').value=BK.nm;dlg.querySelector('#bkKurs').value=BK.ku;
+  dlg.classList.add('open');setTimeout(()=>btn.focus(),30);
+};
+const runList=()=>{let l=C.runs?C.runs():BK.runs.slice();if(C.live){const lv=C.live();if(lv){lv.id=lv.id||'live';l=l.concat([lv])}}return l};
+async function go(){
+  const c=C,btn=dlg.querySelector('#bkGo');
+  BK.nm=dlg.querySelector('#bkName').value.trim().slice(0,60);BK.ku=dlg.querySelector('#bkKurs').value.trim().slice(0,40);
+  btn.disabled=true;
+  let body='';
+  try{
+    if(c.sim){
+      const ids=[...dlg.querySelectorAll('#bkSel input:checked')].map(i=>i.value);
+      const runs=cur.filter(r=>ids.includes(String(r.id)));
+      const opts={};dlg.querySelectorAll('#bkOpts input').forEach(i=>{opts[i.dataset.opt]=i.checked});
+      if(c.pre)body+=await c.pre(runs,opts);
+      for(const r of runs){const h=await (typeof r.html==='function'?r.html():r.html);body+=`<div class="bk-run"><h2 class="bk-h2">${r.label}</h2>${h||''}</div>`}
+      if(c.extra)body+=await c.extra(runs);
+    }else{
+      const s=c.stats();
+      body+=`<h2 class="bk-h2">Statistik</h2><table class="bk-sum"><tbody>${s.items.map(([k,v],i)=>i%2?'':`<tr><td>${k}:</td><td><b>${v}</b></td>${s.items[i+1]?`<td>${s.items[i+1][0]}:</td><td><b>${s.items[i+1][1]}</b></td>`:''}</tr>`).join('')}</tbody></table>`;
+      if(s.note)body+=`<p class="bk-small">${s.note}</p>`;
+      body+=await c.build();
+    }
+  }catch(err){body+=`<p>Fehler beim Erstellen: ${esc(err.message)}</p>`}
+  const host=hostEl();
+  host.innerHTML=`<div class="bk-sheet"><div class="bk-kick">${esc(c.kick||(c.sim?'Simulation':'Übung'))}</div><h1 class="bk-h1">${c.printTitle}</h1>
+  <table class="bk-meta"><tr><td>Name: <span class="bk-line">${esc(BK.nm)}&nbsp;</span></td><td>Kurs: <span class="bk-line">${esc(BK.ku)}&nbsp;</span></td><td>Datum: <span class="bk-line">${today()}&nbsp;</span></td></tr></table>
+  ${body}
+  <div class="bk-foot">${c.footName} V${c.version} · Bastian Baumgart · deutsch.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0${c.sim||c.simNote?' · Simulierte Daten zu Lehrzwecken':''}</div></div>`;
+  dlg.classList.remove('open');btn.disabled=false;
+  document.body.classList.add('bk-pr');
+  const imgs=[...host.querySelectorAll('img')].filter(i=>!i.complete);
+  await Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r})));
+  setTimeout(()=>window.print(),80);
+}
+
+/* ---------- Einrichtung ---------- */
+BK.button=(p,over)=>{
+  const c=Object.assign({},BK.cfg,over||{});
+  const b=el('button',(p.cls||c.btnClass||'btn')+' bk-pdfbtn',p.label||(c.sim?'Ausgabe als PDF':'Zusammenfassung als PDF'));b.type='button';
+  b.addEventListener('click',()=>BK.open(over));
+  const ref=typeof p.ref==='string'?document.querySelector(p.ref):p.ref;if(!ref)return b;
+  if(p.wrap){const w=el('div','bk-pdfrow');w.appendChild(b);ref.insertAdjacentElement(p.pos||'afterend',w)}
+  else ref.insertAdjacentElement(p.pos||'afterend',b);
+  return b;
+};
+BK.setup=cfg=>{
+  BK.cfg=cfg;
+  if(cfg.url)BK.qr(cfg.url,cfg.what||(cfg.sim?'Simulation':'Übung'));
+  (cfg.buttons||[]).forEach(p=>BK.button(p,p.over));
+};
+
+/* Aufgaben mit richtiger Lösung und Vermerk, ob richtig gelöst */
+const VERD={first:['ok','✓ richtig gelöst – im 1. Versuch'],clean:['ok','✓ richtig gelöst – ohne Fehlversuch'],ok:['ok','✓ richtig gelöst – nach Fehlversuch'],help:['ok','✓ richtig gelöst – mit Hilfen'],
+  shown:['bad','✗ nicht selbst gelöst – Lösung angesehen'],selfbad:['bad','✗ nicht richtig gelöst (Selbstkontrolle: Fehler)'],bad:['bad','✗ nicht richtig gelöst'],open:['open','– nicht beendet (abgebrochen)']};
+BK.verdict=(st,tries)=>{const v=VERD[st]||['open',String(st||'–')];let t=v[1];if(st==='ok'&&tries>1)t='✓ richtig gelöst – nach '+(tries-1)+' Fehlversuch'+(tries>2?'en':'');return {cls:v[0],txt:t}};
+BK.tasks=list=>{
+  list=(list||[]).filter(Boolean).slice().sort((a,b)=>(a.no||0)-(b.no||0));
+  if(!list.length)return '<p class="bk-small">Keine Aufgaben bearbeitet.</p>';
+  const n={ok:0,bad:0,open:0};list.forEach(i=>n[BK.verdict(i.st,i.tries).cls]++);
+  return `<h2 class="bk-h2">Aufgaben mit Lösung</h2><p class="bk-small">${list.length} Aufgabe${list.length>1?'n':''}: ${n.ok} richtig gelöst · ${n.bad} nicht richtig gelöst bzw. Lösung angesehen · ${n.open} nicht beendet. Zu jeder Aufgabe steht die richtige Lösung.</p>`
+   +list.map(i=>{const v=BK.verdict(i.st,i.tries);return `<div class="bk-sec bk-task bk-task-${v.cls}"><div class="bk-tk"><span><b>Aufgabe ${i.no}</b>${i.kind?' · '+i.kind:''}</span><span class="bk-v bk-v-${v.cls}">${v.txt}</span></div>
+     ${i.task?`<div class="bk-tq">${i.task}</div>`:''}<div class="bk-sol"><span class="bk-sl">Richtige Lösung</span><div class="bk-sb">${i.sol||'–'}</div></div>${i.note?`<div class="bk-tnote">${i.note}</div>`:''}</div>`}).join('');
+};
+
+/* ---------- Trainer mit Zählern und Verlauf (DOM-basiert) ---------- */
+BK.trainer=o=>{
+  const $=id=>document.getElementById(id),n=id=>{const e=$(id);return e?(parseInt(e.textContent,10)||0):0};
+  const fid=o.firstId||'roFirst';
+  const stats=()=>{
+    const so=n('roSolved'),fi=n(fid),se=n('roStreak'),sh=n('roShown'),done=so+sh,q=done?Math.round(fi/done*100):null;
+    return{ready:done>0,items:[['Aufgaben gelöst',so],[o.firstLabel||'beim 1. Versuch richtig',fi],['Serie',se],['Lösung angesehen',sh],['<b>Erfolgsquote</b>',q===null?'–':q+' %']],
+      note:`Erfolgsquote = Anteil der abgeschlossenen Aufgaben (gelöst oder Lösung angesehen), die ${o.firstLabel?'„'+o.firstLabel+'“ waren':'beim ersten Prüfen richtig waren'}. Aufgaben mit „Lösung zeigen“ zählen nicht als richtig.`};
+  };
+  const hb=$(o.histId||'histBody');
+  const bar=$('roSolved')&&$('roSolved').closest('.readout-bar');
+  BK.setup(Object.assign({sim:false,stats,
+    hint:'Die Auswertung enthält alle bearbeiteten Aufgaben aus dem Verlauf mit Ergebnis und Bewertung sowie die Statistik mit der Erfolgsquote.',
+    buttons:bar?[{ref:bar,wrap:true}]:[],
+    build:()=>(o.items?BK.tasks(o.items()):`<h2 class="bk-h2">Bearbeitete Aufgaben</h2><div class="bk-sec bk-long">${BK.tbl(hb&&hb.closest('table'),{reverse:o.reverse!==false,emptyText:'Keine Aufgaben im Verlauf.'})}</div>`)+(o.after?o.after():'')},o));
+};
+})();
+
+</script>
+<script id="bk-page">
+BK.trainer({url:'https://deutsch.mail-baumgart.de/Sprache/Satzbau.html',what:'Übung',footName:'Satzbau-Trainer',version:'1.1',printTitle:'Sätze bilden – Zusammenfassung',
+  hint:'Die Auswertung enthält jede bearbeitete Aufgabe mit der richtigen Lösung, den angewendeten Regeln und dem Vermerk, ob sie richtig gelöst wurde, sowie die Statistik mit der Erfolgsquote.',
+  items:()=>(globalThis.__sbHist||[]).map(h=>({no:h.num,st:h.status,kind:h.kind,task:h.taskHTML,sol:h.solHTML}))});
+(()=>{const st=document.createElement('style');st.textContent=`
+.bk-sheet .rs-what{font-size:9pt;color:#444;margin-bottom:2pt}
+.bk-sheet .rs-s{font-family:'Palatino Linotype',Palatino,Georgia,serif;font-size:11.5pt;line-height:1.55}
+.bk-sheet .rs-s .alt{display:block;font-size:10pt;color:#333}
+.bk-sheet .rs-pg{font-weight:700}
+.bk-sheet .rs-s b{color:#0f766e}
+.bk-sheet .rs-rules{font-size:8.5pt;color:#333;margin-top:3pt}`;document.head.appendChild(st)})();
+</script>
+</body>
+</html>
