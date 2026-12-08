@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operatoren und Aufgabentypen</title>
+<style>
+:root{
+  --bg:#14171a; --panel:#1b1f23; --panel-alt:#20252a; --raise:#262c32;
+  --line:#31383e; --line-soft:#262c31;
+  --text:#e7e4dd; --text-dim:#9aa2a9; --text-faint:#5f6870;
+  --amber:#ffb454; --amber-dim:#8a6535;
+  --teal:#4fd1c5; --teal-dim:#2c5b56;
+  --good:#7fd68a; --good-dim:#35573a;
+  --danger:#e4785b; --danger-dim:#6b3a2d;
+  --violet:#b79cf2; --violet-dim:#4d4170;
+  --screen:#0e1113;
+  --radius:3px;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+body{margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased;}
+.mono{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-variant-numeric:tabular-nums;}
+h1,h2,h3,h4{font-weight:600; margin:0;}
+
+header{padding:22px 28px 18px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+header h1{font-size:20px; letter-spacing:.2px;}
+header .tag{color:var(--text-dim); font-size:13.5px;}
+.back-btn{display:inline-flex; align-items:center; gap:6px; align-self:center; color:var(--text-dim); font-size:13px; text-decoration:none; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel-alt); padding:5px 11px 5px 9px; white-space:nowrap;}
+.back-btn:hover{color:var(--text); border-color:var(--text-faint);}
+.back-btn .ar{color:var(--teal); font-size:14px; line-height:1;}
+.guide-link{color:var(--teal); font-size:13.5px; text-decoration:none; border-bottom:1px solid var(--teal-dim); padding-bottom:1px;}
+.guide-link:hover{border-bottom-color:var(--teal);}
+@media (max-width:600px){ header{padding:18px 16px 14px;} }
+
+nav.tabs-main{position:sticky; top:0; z-index:20; background:var(--bg); display:flex; gap:2px; flex-wrap:wrap; padding:0 28px; border-bottom:1px solid var(--line);}
+nav.tabs-main button{background:none; border:none; color:var(--text-dim); font:inherit; font-size:13.5px; padding:11px 4px; margin-right:24px; cursor:pointer; border-bottom:2px solid transparent; font-weight:500;}
+nav.tabs-main button:hover{color:var(--text);}
+nav.tabs-main button.active{color:var(--text); border-bottom-color:var(--amber);}
+nav.tabs-main button .cnt{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:11px; color:var(--text-faint); margin-left:6px;}
+@media (max-width:600px){ nav.tabs-main{padding:0 16px;} nav.tabs-main button{margin-right:14px;} }
+
+main{max-width:1180px; padding:22px 28px 50px;}
+@media (max-width:600px){ main{padding:18px 16px 40px;} }
+.view{display:none;} .view.active{display:block;}
+section.block{margin-bottom:30px;}
+.block > h2{font-size:12.5px; color:var(--text-dim); font-weight:600; letter-spacing:.2px; padding-bottom:8px; border-bottom:1px solid var(--line-soft); margin-bottom:14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.block > h2 .kurz{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:11.5px; color:var(--amber); border:1px solid var(--amber-dim); border-radius:var(--radius); padding:1px 7px;}
+.lead{font-size:14px; color:var(--text-dim); max-width:80ch; margin:0 0 16px; line-height:1.6;}
+.lead strong{color:var(--text); font-weight:600;}
+.note{font-size:12px; color:var(--text-faint); line-height:1.55; margin-top:12px; max-width:90ch;}
+
+/* Bedienelemente */
+.ctrl-row{display:flex; flex-wrap:wrap; gap:14px 22px; align-items:flex-end; margin-bottom:18px;}
+.ctrl{display:flex; flex-direction:column; gap:5px;}
+.ctrl .lbl{font-size:12px; color:var(--text-dim);}
+.mode-toggle{display:inline-flex; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+.mode-toggle button{background:var(--panel-alt); color:var(--text-dim); border:none; padding:7px 12px; font-size:12.5px; cursor:pointer; font-family:inherit; white-space:nowrap;}
+.mode-toggle button + button{border-left:1px solid var(--line);}
+.mode-toggle button:hover{color:var(--text);}
+.mode-toggle button.active{background:var(--teal-dim); color:var(--text);}
+.mode-toggle button:focus-visible{outline:2px solid var(--teal); outline-offset:-2px;}
+select.sel{font:inherit; font-size:12.5px; color:var(--text); background:var(--panel-alt); border:1px solid var(--line); border-radius:var(--radius); padding:6px 8px;}
+
+.btn{border-radius:var(--radius); border:1px solid var(--line); background:var(--panel-alt); color:var(--text); font-size:13px; padding:8px 14px; cursor:pointer; font-family:inherit; font-weight:500;}
+.btn:hover{border-color:var(--text-faint);}
+.btn.primary{background:var(--teal); border-color:var(--teal); color:#0d1614;}
+.btn.primary:hover{filter:brightness(1.08);}
+.btn.ghost{background:transparent;}
+.btn.check{border-color:var(--teal); color:var(--teal); font-weight:600; padding:9px 22px;}
+.btn.check:hover:not(:disabled){background:var(--teal-dim); color:var(--text);}
+.btn:disabled{opacity:.4; cursor:not-allowed;}
+.btn:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+
+/* Übersicht: Operatorkarten */
+.op-grid{display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(250px,1fr));}
+.op-card{display:flex; flex-direction:column; gap:6px; text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:12px 14px 12px; cursor:pointer; color:inherit; font:inherit; transition:border-color .15s, background .15s;}
+.op-card:hover{border-color:var(--teal); background:var(--panel-alt);}
+.op-card:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+.op-card .top{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
+.op-card .nm{font-family:var(--serif); font-size:18px; color:var(--text); font-weight:600;}
+.op-card p{margin:0; font-size:12.8px; color:var(--text-dim); line-height:1.5;}
+.op-card .go{margin-top:auto; font-size:12px; color:var(--teal);}
+.afb{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:10.5px; color:var(--amber); border:1px solid var(--amber-dim); border-radius:var(--radius); padding:0 5px; white-space:nowrap;}
+.ni{font-size:10.5px; color:var(--violet); border:1px solid var(--violet-dim); border-radius:20px; padding:0 7px; white-space:nowrap;}
+.op-card.dim{opacity:.28;}
+.fam-h{font-size:12px; color:var(--text-faint); margin:18px 0 8px; letter-spacing:.3px; text-transform:uppercase;}
+.fam-h:first-child{margin-top:0;}
+.legend{display:flex; flex-wrap:wrap; gap:8px 18px; font-size:12px; color:var(--text-dim); margin:0 0 14px; align-items:center;}
+
+/* Aufgabenarten */
+.art-grid{display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(320px,1fr));}
+.art{background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:13px 15px;}
+.art h3{font-size:14.5px; margin-bottom:5px;}
+.art p{margin:0 0 8px; font-size:12.8px; color:var(--text-dim); line-height:1.55;}
+.art ol{margin:0 0 8px; padding-left:18px; font-size:12.5px; color:var(--text-dim);}
+.art ol li{margin-bottom:2px;}
+.chips{display:flex; flex-wrap:wrap; gap:5px;}
+.opchip{font:inherit; font-size:12px; color:var(--teal); background:transparent; border:1px solid var(--teal-dim); border-radius:20px; padding:2px 9px; cursor:pointer;}
+.opchip:hover{background:var(--teal-dim); color:var(--text);}
+
+/* Modal */
+.modal-backdrop{display:none; position:fixed; inset:0; background:rgba(8,10,12,.72); z-index:100; align-items:center; justify-content:center; padding:24px 16px;}
+.modal-backdrop.open{display:flex;}
+.modal-box{background:var(--panel); border:1px solid var(--line); border-radius:5px; width:100%; max-width:660px; max-height:86vh; overflow-y:auto; padding:22px 26px 24px;}
+.modal-box.wide{max-width:880px;}
+.modal-head{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px;}
+.modal-head h2{font-size:17px; display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;}
+.modal-head h2 .big{font-family:var(--serif); font-size:24px;}
+.modal-close{background:none; border:none; color:var(--text-dim); font-size:24px; line-height:1; cursor:pointer; padding:2px 6px;}
+.modal-close:hover{color:var(--text);}
+.modal-body h3{font-size:13.5px; color:var(--amber); margin:18px 0 6px; font-weight:600;}
+.modal-body h3:first-child{margin-top:0;}
+.modal-body p, .modal-body li{font-size:13.5px; line-height:1.62; color:var(--text-dim); margin:0 0 6px;}
+.modal-body ul{padding-left:18px; margin:0 0 6px;}
+.modal-body ol{padding-left:20px; margin:0 0 6px;}
+.modal-body strong{color:var(--text); font-weight:600;}
+.def-box{border:1px solid var(--line-soft); border-left:3px solid var(--amber); background:var(--panel-alt); border-radius:3px; padding:9px 12px; margin:4px 0 8px; font-size:13.5px; line-height:1.6; color:var(--text);}
+.def-box small{display:block; color:var(--text-faint); font-size:11.5px; margin-top:4px;}
+.kern-box{border:1px solid var(--line-soft); border-left:3px solid var(--teal); background:var(--panel-alt); border-radius:3px; padding:9px 12px; margin:4px 0 8px; font-size:13.5px; line-height:1.6; color:var(--text);}
+.steps{counter-reset:st; list-style:none; padding-left:0 !important;}
+.steps li{counter-increment:st; position:relative; padding-left:32px; margin-bottom:8px !important;}
+.steps li::before{content:counter(st); position:absolute; left:0; top:1px; width:21px; height:21px; border-radius:50%; border:1px solid var(--teal-dim); color:var(--teal); font-size:11.5px; display:flex; align-items:center; justify-content:center; font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;}
+.ex-box{font-family:var(--serif); font-size:14.5px; color:var(--text); background:var(--screen); border:1px solid var(--line-soft); border-radius:4px; padding:9px 12px; margin:4px 0 8px; line-height:1.7;}
+.ex-box div + div{margin-top:4px;}
+.warn li::marker{color:var(--danger);}
+.abgr{display:flex; flex-direction:column; gap:6px;}
+.abgr div{font-size:13.5px; color:var(--text-dim); line-height:1.55;}
+.bsp{font-family:var(--serif); font-size:16px; color:var(--text); background:var(--screen); border:1px dashed var(--line); border-radius:4px; padding:10px 12px;}
+.mod-nav{display:flex; align-items:center; gap:10px; border-top:1px solid var(--line-soft); padding-top:14px; margin-top:18px;}
+.mod-nav .sp{flex:1; text-align:center; font-size:12px; color:var(--text-faint);}
+.cl-ver{display:flex; align-items:baseline; gap:10px; margin:0 0 6px;}
+.cl-ver .v{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:13px; color:var(--amber); border:1px solid var(--amber-dim); border-radius:var(--radius); padding:1px 7px;}
+.cl-ver .d{font-size:12px; color:var(--text-faint);}
+
+/* Karten für Übungen */
+.screen-card{border:1px solid var(--line); background:var(--screen); border-radius:4px; padding:14px 14px 6px;}
+.screen-top{display:flex; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
+.task-meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
+.task-num{font-size:11.5px; color:var(--text-faint);}
+.chip{font-size:11px; padding:2px 8px; border-radius:20px; border:1px solid var(--line); color:var(--text-dim);}
+.chip.l1{color:var(--good); border-color:var(--good-dim);}
+.chip.l2{color:var(--amber); border-color:var(--amber-dim);}
+.chip.l3{color:var(--danger); border-color:var(--danger-dim);}
+.feedback{display:flex; flex-direction:column; gap:6px; margin:12px 0 4px;}
+.fb{font-size:13px; line-height:1.5; padding:8px 11px; border-radius:4px; border:1px solid var(--line-soft); background:var(--panel);}
+.fb.good{color:var(--good); border-color:var(--good-dim);}
+.fb.bad{color:var(--danger); border-color:var(--danger-dim);}
+.fb.hint{color:var(--amber); border-color:var(--amber-dim);}
+.fb.info{color:var(--text-dim);}
+.fb ul{margin:4px 0 0; padding-left:18px;}
+.fb li{margin-bottom:3px;}
+.readout-bar{display:flex; gap:26px; padding:12px 4px 12px; flex-wrap:wrap; border-top:1px solid var(--line-soft); margin-top:12px;}
+.readout{display:flex; flex-direction:column; gap:2px;}
+.readout .k{font-size:10.5px; color:var(--text-faint);}
+.readout .v{font-size:15px; color:var(--amber);}
+.check-row{display:flex; align-items:center; gap:10px; margin:10px 0 4px; flex-wrap:wrap;}
+
+/* Zuordnen */
+.match{display:grid; grid-template-columns:1fr 250px; gap:16px; align-items:start;}
+@media (max-width:820px){ .match{grid-template-columns:1fr;} }
+.m-list{display:flex; flex-direction:column; gap:8px;}
+.m-row{display:grid; grid-template-columns:26px 1fr 190px; gap:10px; align-items:center; background:var(--panel); border:1px solid var(--line-soft); border-radius:4px; padding:9px 10px; cursor:pointer;}
+.m-row:hover{border-color:var(--text-faint);}
+.m-row.sel{border-color:var(--amber); box-shadow:0 0 0 1px var(--amber-dim);}
+.m-row .n{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; font-size:12px; color:var(--text-faint);}
+.m-row .ex{font-size:13.5px; color:var(--text); line-height:1.5;}
+.m-row.amtl .ex{font-family:var(--serif); font-size:14.5px;}
+.slot{min-height:34px; border:1px dashed var(--line); border-radius:5px; display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-size:15.5px; color:var(--text-faint); padding:3px 8px; text-align:center; background:var(--screen);}
+.slot.filled{border-style:solid; border-color:var(--teal-dim); color:var(--text); background:var(--panel-alt);}
+.m-row.ok .slot{border-color:var(--good); color:var(--good);}
+.m-row.bad .slot{border-color:var(--danger); color:var(--danger); background:var(--danger-dim);}
+.m-row.shown .slot{border-color:var(--amber-dim); color:var(--amber);}
+.m-row.ok, .m-row.shown{cursor:default;}
+.m-row .more{grid-column:2 / 4; font-size:12px; color:var(--teal); background:none; border:none; text-align:left; padding:0; cursor:pointer; font-family:inherit;}
+.m-row .more:hover{text-decoration:underline;}
+@media (max-width:600px){ .m-row{grid-template-columns:22px 1fr;} .m-row .slot{grid-column:2;} }
+.bank-wrap{position:sticky; top:56px; background:var(--panel); border:1px solid var(--line-soft); border-radius:4px; padding:10px 10px 12px;}
+@media (max-width:820px){ .bank-wrap{order:-1; top:0; z-index:15; box-shadow:0 6px 12px rgba(0,0,0,.45);} nav.tabs-main{position:static;} }
+.bank-lbl{font-size:11px; color:var(--text-faint); margin:0 0 8px; letter-spacing:.3px;}
+.bank{display:flex; flex-wrap:wrap; gap:6px;}
+.tw{background:var(--panel-alt); border:1px solid var(--line); color:var(--text); border-radius:5px; font-family:var(--serif); font-size:15.5px; padding:4px 10px; cursor:pointer; line-height:1.3; touch-action:manipulation;}
+.tw:hover{border-color:var(--text-faint);}
+.tw.sel{border-color:var(--amber); background:var(--amber-dim); color:#fff;}
+.tw:focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+.bank .empty{font-size:12.5px; color:var(--text-faint);}
+/* umgekehrte Richtung: Operator → Erklärung */
+.match.rev{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+@media (max-width:820px){ .match.rev{grid-template-columns:1fr;} }
+.m-row.rev{grid-template-columns:26px 1fr;}
+.m-row.rev .opn{font-family:var(--serif); font-size:17px; font-weight:600; color:var(--text);}
+.m-row.rev .slot{grid-column:2; justify-content:flex-start; text-align:left; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size:13px; line-height:1.45; min-height:40px; padding:6px 10px;}
+.m-row.rev.amtl .slot{font-family:var(--serif); font-size:14px;}
+.m-row.rev .more{grid-column:2;}
+.match.rev .bank{flex-direction:column;}
+.tw.ex{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; font-size:13px; line-height:1.45; text-align:left; padding:7px 10px; width:100%;}
+.tw.ex.amtl{font-family:var(--serif); font-size:14px;}
+.match.rev .bank-wrap{max-height:calc(100vh - 80px); overflow-y:auto;}
+@media (max-width:820px){ .match.rev .bank-wrap{max-height:42vh;} }
+
+/* Aufgaben verstehen */
+.task-ctx{font-size:12.5px; color:var(--text-dim); margin:0 0 6px;}
+.task-box{border:1px solid var(--line-soft); border-radius:4px; background:var(--panel); padding:16px 18px 14px; position:relative; margin-bottom:12px;}
+.task-box .lbl{position:absolute; left:10px; top:5px; font-size:10.5px; color:var(--text-faint); letter-spacing:.3px;}
+.task-text{font-family:var(--serif); font-size:20px; line-height:1.6; color:var(--text); padding-top:8px; white-space:pre-line;}
+@media (max-width:600px){ .task-text{font-size:18px;} }
+.task-text .opm{color:var(--amber); font-weight:700; border-bottom:2px solid var(--amber-dim); cursor:pointer;}
+textarea.answer{width:100%; min-height:170px; resize:vertical; font:inherit; font-size:15px; line-height:1.6; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:11px 13px;}
+textarea.answer:focus{outline:none; border-color:var(--teal);}
+textarea.answer::placeholder{color:var(--text-faint);}
+.wc{font-size:11.5px; color:var(--text-faint); margin-left:auto;}
+.crit-list{list-style:none; padding:0; margin:6px 0 0; display:flex; flex-direction:column; gap:5px;}
+.crit-list li{display:grid; grid-template-columns:22px 1fr; gap:8px; font-size:13.5px; line-height:1.5; color:var(--text-dim); align-items:start;}
+.crit-list .mk{font-weight:700; text-align:center;}
+.crit-list li.hit{color:var(--text);} .crit-list li.hit .mk{color:var(--good);}
+.crit-list li.miss .mk{color:var(--danger);}
+.crit-list li.opt .mk{color:var(--text-faint);}
+.crit-list li small{display:block; color:var(--text-faint); font-size:12px;}
+.crit-list label{display:flex; gap:8px; align-items:flex-start; cursor:pointer;}
+.crit-list input{accent-color:var(--teal); width:16px; height:16px; margin:3px 0 0;}
+.sol-box{border:1px solid var(--line-soft); border-radius:4px; background:var(--screen); padding:12px 14px; margin-top:6px;}
+.sol-box h4{font-size:13px; color:var(--amber); margin:0 0 8px;}
+.sol-box h4:not(:first-child){margin-top:14px;}
+.sol-box ol{margin:0; padding-left:20px;}
+.sol-box li{font-size:13.5px; color:var(--text-dim); line-height:1.6; margin-bottom:4px;}
+.mini-def{font-size:13px; color:var(--text-dim); line-height:1.55;}
+.mini-def b{color:var(--amber); font-family:var(--serif); font-size:14.5px;}
+.tabs{display:flex; gap:2px; margin:26px 0 0; border-bottom:1px solid var(--line); overflow-x:auto;}
+.tabs button{background:none; border:none; color:var(--text-dim); font-size:13px; padding:9px 4px; margin-right:22px; cursor:pointer; font-family:inherit; border-bottom:2px solid transparent; font-weight:500; white-space:nowrap;}
+.tabs button.active{color:var(--text); border-bottom-color:var(--amber);}
+.tabpanel{display:none; padding-top:16px;} .tabpanel.active{display:block;}
+.empty-hint{color:var(--text-faint); font-size:13px; padding:18px 4px;}
+.table-wrap{overflow-x:auto; border:1px solid var(--line-soft); border-radius:4px;}
+table.hist{width:100%; border-collapse:collapse; font-size:12.8px;}
+table.hist thead th{text-align:left; font-weight:500; color:var(--text-faint); font-size:11px; padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap;}
+table.hist td{padding:7px 8px; border-bottom:1px solid var(--line-soft); vertical-align:top; color:var(--text-dim);}
+table.hist td.tx{font-family:var(--serif); font-size:13.5px;}
+.s-first{color:var(--good);} .s-ok{color:var(--teal);} .s-help{color:var(--amber);} .s-shown{color:var(--danger);} .s-open{color:var(--text-faint); font-style:italic;}
+
+footer{padding:16px 28px 30px; color:var(--text-faint); font-size:11.5px; border-top:1px solid var(--line-soft);}
+footer p{margin:0;}
+footer a{color:var(--text-dim); text-decoration:none; border-bottom:1px solid var(--line);}
+footer a:hover{color:var(--text); border-bottom-color:var(--text-dim);}
+footer .footer-credit{margin-top:8px; color:var(--text-dim);}
+@media (max-width:600px){ footer{padding:16px 16px 30px;} }
+::-webkit-scrollbar{width:9px; height:9px;}
+::-webkit-scrollbar-thumb{background:var(--line); border-radius:5px;}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
+</style>
+<style id="bk-style">
+/* ===== Baustein QR-Code + Auswertung als PDF (einheitlich nach Leitfaden) ===== */
+.bk-qr{display:flex;align-items:center;gap:7px;background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:4px;padding:2px 8px 2px 2px;color:var(--text-dim,#9aa2a9);font:inherit;font-size:10px;line-height:1.2;text-align:left;cursor:pointer;min-height:0;touch-action:manipulation}
+.bk-qr:hover{border-color:var(--teal,#4fd1c5);color:var(--text,#e7e4dd)}
+.bk-qr b{display:block;color:var(--text,#e7e4dd);font-weight:600;font-size:10.5px}
+.bk-qr svg{width:30px;height:30px;display:block;border-radius:2px}
+.bk-hr{display:flex;align-items:center;gap:12px;margin-left:auto;align-self:center;flex-wrap:wrap;justify-content:flex-end}
+header .back-btn{align-self:baseline}
+header>.tag{flex:1 1 160px;min-width:0}
+.bk-hr .status,.bk-hr #statusBadge,.bk-hr #status{margin-left:0!important}
+.bk-ov{display:none;position:fixed;inset:0;z-index:1000;background:rgba(8,10,12,.82);align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.bk-ov.open{display:flex}
+.bk-qrbox{background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:6px;padding:22px 24px 20px;text-align:center;max-width:94vw}
+.bk-qrbox svg{width:min(62vh,80vw,520px);height:auto;display:block;margin:0 auto;border-radius:4px}
+.bk-qrbox .bk-url{font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;font-size:clamp(14px,2.2vw,22px);color:var(--text,#e7e4dd);margin:16px 0 4px;word-break:break-all}
+.bk-qrbox .bk-qhint{font-size:13px;color:var(--text-dim,#9aa2a9);margin:0 0 14px}
+.bk-b{font:inherit;font-size:14px;color:var(--text,#e7e4dd);background:var(--panel-alt,#20252a);border:1px solid var(--line,#31383e);border-radius:8px;padding:8px 18px;min-height:44px;cursor:pointer;touch-action:manipulation}
+.bk-b:hover{border-color:var(--text-faint,#5f6870)}
+.bk-b.pri{background:var(--teal,#4fd1c5);border-color:var(--teal,#4fd1c5);color:#0e1113;font-weight:650}
+.bk-b:disabled{opacity:.4;cursor:default}
+.bk-dlg{background:var(--panel,#1b1f23);border:1px solid var(--line,#31383e);border-radius:6px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:18px 22px 20px;color:var(--text,#e7e4dd);font-size:14px;line-height:1.5}
+.bk-dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bk-dhead h2{font-size:18px;margin:0;font-weight:650;color:var(--text,#e7e4dd)}
+.bk-x{background:none;border:0;color:var(--text-dim,#9aa2a9);font-size:24px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.bk-x:hover{color:var(--text,#e7e4dd)}
+.bk-dh{color:var(--amber,#ffb454);font-weight:650;font-size:15px;margin:14px 0 8px}
+.bk-dh:first-of-type{margin-top:2px}
+.bk-runs label{display:flex;align-items:center;gap:12px;border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:var(--panel-alt,#20252a);min-height:48px;cursor:pointer}
+.bk-runs input{width:22px;height:22px;accent-color:var(--teal,#4fd1c5);flex:none;margin:0}
+.bk-runs i{width:16px;height:4px;border-radius:2px;flex:none}
+.bk-none{color:var(--text-dim,#9aa2a9);font-size:13.5px;margin:0}
+.bk-stat{display:grid;grid-template-columns:1fr auto;gap:4px 12px;border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;background:var(--panel-alt,#20252a);font-size:14px}
+.bk-stat span:nth-child(even){font-family:ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace;color:var(--amber,#ffb454);text-align:right}
+.bk-row{display:flex;gap:10px}
+.bk-row input{flex:1;min-width:0;font:inherit;font-size:15px;color:var(--text,#e7e4dd);background:var(--screen,#0e1113);border:1px solid var(--line,#31383e);border-radius:8px;padding:10px 12px;min-height:44px}
+.bk-row input::placeholder{color:var(--text-faint,#5f6870)}
+.bk-hint{color:var(--text-dim,#9aa2a9);font-size:13.5px;margin:14px 0 0}
+.bk-hint b{color:var(--text,#e7e4dd)}
+.bk-btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.bk-pdfrow{display:flex;justify-content:flex-end;gap:10px;margin-top:10px;flex-wrap:wrap}
+.bk-print-host{display:none}
+@media (max-width:600px){.bk-qr span:last-child{display:none}.bk-qr{padding:4px}.bk-row{flex-direction:column}}
+@media print{
+  @page{size:A4;margin:14mm}
+  :root,html,body.bk-pr{background:#fff!important;color:#000!important;color-scheme:light!important}
+  body.bk-pr > *:not(.bk-print-host){display:none!important}
+  body.bk-pr .bk-print-host{display:block!important;position:static!important}
+}
+.bk-sheet{--text:#111;--text-dim:#333;--text-faint:#555;--amber:#9a5b00;--teal:#0f766e;--good:#2e7d32;--danger:#b23c17;--line:#999;--line-soft:#bbb;--bg:#fff;--panel:#fff;--panel-alt:#fff;--screen:#fff;color:#000;background:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:10.5pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact;text-align:left}
+.bk-sheet *{color:inherit;text-shadow:none!important;box-shadow:none!important}
+.bk-sheet h1.bk-h1{font-size:17pt;margin:0 0 6pt;font-weight:700;color:#000}
+.bk-sheet .bk-kick{font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#555}
+.bk-sheet table.bk-meta{border-collapse:collapse;width:100%;margin:2pt 0 10pt}
+.bk-sheet table.bk-meta td{border:0!important;padding:3pt 10pt 3pt 0!important;font-size:11pt;background:none!important}
+.bk-sheet .bk-line{border-bottom:1px solid #000;min-width:120pt;display:inline-block}
+.bk-sheet .bk-run + .bk-run{break-before:page;page-break-before:always}
+.bk-sheet .bk-sec{margin:0 0 10pt;break-inside:avoid;page-break-inside:avoid}
+.bk-sheet .bk-sec.bk-long{break-inside:auto;page-break-inside:auto}
+.bk-sheet h2.bk-h2{font-size:12.5pt;margin:12pt 0 4pt;padding-bottom:2pt;border-bottom:1px solid #999;font-weight:700;color:#000;break-after:avoid;page-break-after:avoid}
+.bk-sheet h3.bk-h3{font-size:11pt;margin:8pt 0 3pt;font-weight:700;color:#000;break-after:avoid;page-break-after:avoid}
+.bk-sheet table.bk-t{border-collapse:collapse;width:100%;margin:3pt 0 6pt;break-inside:avoid;page-break-inside:avoid}
+/* Tabellen nie mitten durchtrennen: passt sie nicht mehr auf die Seite, beginnt sie auf der nächsten; nur eine Tabelle, die länger als eine Seite ist, bricht zwischen den Zeilen um */
+.bk-sheet table.bk-t tr{break-inside:avoid;page-break-inside:avoid}
+.bk-sheet table.bk-t th,.bk-sheet table.bk-t td{border:1px solid #888!important;padding:3pt 6pt!important;text-align:left;vertical-align:middle;font-size:9.5pt;white-space:normal!important;background:#fff!important;color:#000!important}
+.bk-sheet table.bk-t th{background:#eee!important;font-weight:700}
+.bk-sheet table.bk-t td *{color:#000!important}
+.bk-sheet table.bk-sum{border-collapse:collapse;margin:2pt 0 4pt}
+.bk-sheet table.bk-sum td{border:0!important;padding:2pt 14pt 2pt 0!important;font-size:10.5pt;background:none!important}
+.bk-sheet .bk-small{font-size:8.5pt;color:#333}
+.bk-sheet .bk-img{display:block;max-width:100%;max-height:120mm;margin:4pt auto;border:1px solid #bbb}
+.bk-sheet .bk-leg{display:flex;flex-wrap:wrap;gap:4pt 14pt;font-size:9pt;margin:2pt 0 4pt}
+.bk-sheet .bk-leg i{display:inline-block;width:16pt;height:3pt;margin-right:5pt;vertical-align:middle;border-radius:1pt}
+.bk-sheet .bk-cond{margin:2pt 0 4pt}
+.bk-sheet svg{color:#000;max-width:100%}
+.bk-sheet{--oxy:#c0392b;--nitro:#1f5fbf;--hal:#2e7d32;--bond:#222;--amber-dim:#9a5b00;--teal-dim:#0f766e;--good-dim:#2e7d32}
+.bk-sheet .bk-task{border:1px solid #aaa;border-left:4pt solid #888;border-radius:3px;padding:5pt 8pt 6pt;margin:0 0 7pt}
+.bk-sheet .bk-task-ok{border-left-color:#2e7d32}.bk-sheet .bk-task-bad{border-left-color:#b23c17}.bk-sheet .bk-task-open{border-left-color:#999}
+.bk-sheet .bk-tk{display:flex;justify-content:space-between;align-items:baseline;gap:8pt;flex-wrap:wrap;font-size:10.5pt;margin-bottom:3pt}
+.bk-sheet .bk-v{font-weight:700;font-size:9.5pt;white-space:nowrap}
+.bk-sheet .bk-v-ok{color:#2e7d32}.bk-sheet .bk-v-bad{color:#b23c17}.bk-sheet .bk-v-open{color:#666}
+.bk-sheet .bk-tq{font-size:10pt;margin:0 0 4pt}
+.bk-sheet .bk-sol{background:#f4f6f5;border-radius:2px;padding:4pt 6pt;font-size:10pt}
+.bk-sheet .bk-sl{display:block;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#555;margin-bottom:2pt}
+.bk-sheet .bk-sb svg,.bk-sheet .bk-tq svg{max-width:100%;height:auto;max-height:60mm}
+.bk-sheet .bk-sb .figure,.bk-sheet .bk-tq .figure{max-width:100%!important;margin:2pt 0;background:none;border:0;padding:0}
+.bk-sheet .bk-sb p{margin:2pt 0}.bk-sheet .bk-sb ul{margin:2pt 0 2pt 14pt;padding:0}
+.bk-sheet .bk-eq{display:flex;flex-wrap:wrap;align-items:center;gap:3pt 8pt}
+.bk-sheet .bk-eq .co{font-weight:700;margin-right:2pt}
+.bk-sheet .bk-eq .sp{display:inline-flex;align-items:center;gap:2pt}
+.bk-sheet .bk-eq svg{max-height:32mm;width:auto}
+.bk-sheet .bk-tnote{font-size:9pt;color:#333;margin-top:3pt}
+.bk-sheet .bk-foot{margin-top:14pt;border-top:1px solid #888;padding-top:4pt;font-size:8.5pt;color:#444;text-align:center}
+</style>
+
+</head>
+<body>
+<header>
+  <a href="../index.html" class="back-btn" title="Zur Übersicht aller Übungen"><span class="ar" aria-hidden="true">←</span>Zur Übersicht</a>
+  <h1>Operatoren und Aufgabentypen</h1>
+  <span class="tag">Was eine Aufgabe von dir verlangt – und wie du vorgehst</span>
+  <a href="#" class="guide-link" id="btnGuide">Anleitung</a>
+</header>
+
+<nav class="tabs-main" id="mainTabs">
+  <button data-view="uebersicht" class="active">Übersicht der Operatoren<span class="cnt" id="cntOps"></span></button>
+  <button data-view="zuordnen">Übung: Zuordnen</button>
+  <button data-view="aufgaben">Übung: Aufgaben verstehen</button>
+</nav>
+
+<main>
+<!-- ============ ÜBERSICHT ============ -->
+<div class="view active" id="view-uebersicht">
+  <section class="block">
+    <h2><span class="kurz">OP</span>Operatoren im Fach Deutsch</h2>
+    <p class="lead">Operatoren sind die Verben in einer Aufgabenstellung. Sie legen fest, <strong>was</strong> du tun sollst und <strong>wie</strong> dein Ergebnis aussehen muss. Tippe einen Operator an, um die amtliche Definition und eine genaue Schritt-für-Schritt-Vorgehensweise mit Formulierungshilfen, typischen Fehlern und Abgrenzungen zu sehen.</p>
+    <div class="ctrl-row">
+      <div class="ctrl"><span class="lbl">Anforderungsbereich</span>
+        <div class="mode-toggle" id="afbFilter">
+          <button data-afb="" class="active">alle</button><button data-afb="I">AFB I</button><button data-afb="II">AFB II</button><button data-afb="III">AFB III</button>
+        </div></div>
+      <div class="ctrl"><span class="lbl">Ordnung</span>
+        <div class="mode-toggle" id="sortToggle">
+          <button data-sort="fam" class="active">nach Gruppen</button><button data-sort="abc">alphabetisch</button>
+        </div></div>
+    </div>
+    <div class="legend">
+      <span><span class="afb">I/II</span> Anforderungsbereiche</span>
+      <span><span class="ni">NI</span> niedersächsische Ergänzung zur IQB-Liste</span>
+    </div>
+    <div id="opGrid"></div>
+    <p class="note">Anforderungsbereiche: I = Wiedergabe von Kenntnissen, II = Anwenden und Übertragen, III = Reflexion und Urteil. Die Zuordnung ist nicht starr – welcher Bereich verlangt ist, hängt von der konkreten Aufgabe und dem Material ab. Definitionen nach: Niedersächsisches Kultusministerium, Operatoren für das Fach Deutsch (Stand 1. Februar 2024). Erklärungen und Vorgehensweisen sind selbst formuliert.</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="kurz">AT</span>Aufgabentypen im Abitur</h2>
+    <p class="lead">Die Operatoren treten in typischen Kombinationen auf. Die folgenden Aufgabentypen entsprechen den Bildungsstandards für die Allgemeine Hochschulreife; die gestaltende Interpretation ist in Niedersachsen zusätzlich üblich.</p>
+    <div class="art-grid" id="artGrid"></div>
+  </section>
+</div>
+
+<!-- ============ ZUORDNEN ============ -->
+<div class="view" id="view-zuordnen">
+  <section class="block">
+    <h2><span class="kurz">ZU</span>Erklärungen den Operatoren zuordnen</h2>
+    <p class="lead">Ordne in der gewählten Richtung zu: Erklärung → Operator oder Operator → Erklärung. Tippe zuerst eine Zeile an und dann die passende Karte (oder umgekehrt). Ein Tipp auf ein belegtes Feld löst die Zuordnung wieder.</p>
+    <div class="ctrl-row">
+      <div class="ctrl"><span class="lbl">Richtung</span>
+        <div class="mode-toggle" id="mDir"><button data-v="ex" class="active" title="Zu jeder Erklärung den passenden Operator wählen">Erklärung → Operator</button><button data-v="op" title="Zu jedem Operator die passende Erklärung wählen">Operator → Erklärung</button></div></div>
+      <div class="ctrl"><span class="lbl">Erklärungen</span>
+        <div class="mode-toggle" id="mExpl"><button data-v="def" class="active">amtliche Definition</button><button data-v="easy">in einfachen Worten</button></div></div>
+      <div class="ctrl"><span class="lbl">Auswahl</span>
+        <select class="sel" id="mSet">
+          <option value="mix">gemischt</option>
+          <option value="wied">Verwechslungsgefahr: Wiedergeben und Darstellen</option>
+          <option value="erkl">Verwechslungsgefahr: Erklären und Zusammenhänge</option>
+          <option value="anal">Verwechslungsgefahr: Untersuchen und Deuten</option>
+          <option value="urt">Verwechslungsgefahr: Urteilen und Abwägen</option>
+          <option value="prod">Verwechslungsgefahr: Schreiben und Gestalten</option>
+        </select></div>
+      <div class="ctrl"><span class="lbl">Anzahl (gemischt)</span>
+        <div class="mode-toggle" id="mCount"><button data-v="6" class="active">6</button><button data-v="10">10</button><button data-v="99">alle</button></div></div>
+    </div>
+    <div class="screen-card">
+      <div class="screen-top">
+        <button class="btn primary" id="mNew">Neue Runde</button>
+        <button class="btn ghost" id="mHint">Tipp</button>
+        <button class="btn ghost" id="mSolve">Lösung zeigen</button>
+        <span class="task-num mono" id="mNum" style="margin-left:auto"></span>
+      </div>
+      <div class="match">
+        <div class="m-list" id="mList"></div>
+        <div class="bank-wrap"><p class="bank-lbl" id="mBankLbl">Operatoren</p><div class="bank" id="mBank"></div></div>
+      </div>
+      <div class="check-row"><button class="btn check" id="mCheck">Prüfen</button></div>
+      <div class="feedback" id="mFb"></div>
+      <div class="readout-bar" id="mBar">
+        <div class="readout"><span class="k">Runden gelöst</span><span class="v mono" id="mrSolved">0</span></div>
+        <div class="readout"><span class="k">davon im 1. Versuch</span><span class="v mono" id="mrFirst">0</span></div>
+        <div class="readout"><span class="k">Zuordnungen richtig</span><span class="v mono" id="mrPairs">0 / 0</span></div>
+        <div class="readout"><span class="k">Lösung angesehen</span><span class="v mono" id="mrShown">0</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ AUFGABEN VERSTEHEN ============ -->
+<div class="view" id="view-aufgaben">
+  <section class="block">
+    <h2><span class="kurz">AV</span>Aufgaben verstehen</h2>
+    <p class="lead">Lies die Aufgabenstellung genau und beschreibe <strong>in eigenen Worten</strong>, was in deinem Text stehen muss: welche Teile, welche Inhalte, worauf du beim Schreiben achtest. Du musst die Aufgabe nicht lösen, sondern planen. Vorbereitende Schritte wie Text lesen, markieren oder Stichpunkte sammeln zählen hier nicht. Beim Prüfen sucht die Seite nach den wichtigen Bestandteilen deines Textes und zeigt dir Leitfragen zu dem, was noch fehlt.</p>
+    <div class="ctrl-row">
+      <div class="ctrl"><span class="lbl">Schwierigkeit</span>
+        <div class="mode-toggle" id="aLevel"><button data-v="1">leicht</button><button data-v="2" class="active">mittel</button><button data-v="3">schwer</button><button data-v="0">gemischt</button></div></div>
+    </div>
+    <div class="screen-card">
+      <div class="screen-top">
+        <button class="btn primary" id="aNew">Neue Aufgabe</button>
+        <button class="btn ghost" id="aHint">Tipp</button>
+        <button class="btn ghost" id="aSolve">Lösung zeigen</button>
+      </div>
+      <div class="task-meta">
+        <span class="task-num mono" id="aNum">Aufgabe 1</span>
+        <span class="chip" id="aLv">mittel</span>
+      </div>
+      <p class="task-ctx" id="aCtx"></p>
+      <div class="task-box"><span class="lbl">Aufgabenstellung</span><div class="task-text" id="aText"></div></div>
+      <textarea class="answer" id="aAnswer" placeholder="Was muss in deinem Text stehen? Z. B.: „In der Einleitung nenne ich … Im Hauptteil … Dabei belege ich … Am Schluss …“" aria-label="Dein geplantes Vorgehen"></textarea>
+      <div class="check-row"><button class="btn check" id="aCheck">Prüfen</button><span class="wc mono" id="aWc">0 Wörter</span></div>
+      <div class="feedback" id="aFb"></div>
+      <div id="aSol"></div>
+      <div class="readout-bar" id="aBar">
+        <div class="readout"><span class="k">bearbeitet</span><span class="v mono" id="arDone">0</span></div>
+        <div class="readout"><span class="k">vollständig geplant</span><span class="v mono" id="arFull">0</span></div>
+        <div class="readout"><span class="k">davon im 1. Versuch</span><span class="v mono" id="arFirst">0</span></div>
+        <div class="readout"><span class="k">Lösung angesehen</span><span class="v mono" id="arShown">0</span></div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="active" data-tab="hist">Verlauf</button>
+    </div>
+    <div class="tabpanel active" id="tab-hist">
+      <div class="table-wrap"><table class="hist">
+        <thead><tr><th>#</th><th>Operatoren</th><th>Aufgabe</th><th>Bestandteile</th><th>Status</th></tr></thead>
+        <tbody id="aHist"><tr><td colspan="5" class="empty-hint">Noch keine Aufgaben bearbeitet.</td></tr></tbody>
+      </table></div>
+    </div>
+    <p class="note">Die automatische Prüfung erkennt Schlüsselwörter, sie versteht deinen Text nicht. Sie kann also etwas übersehen, das du anders formuliert hast – und sie lässt sich durch bloßes Aufzählen von Begriffen täuschen. Vergleiche deshalb am Ende immer mit der Musterlösung und hake in der Selbstkontrolle ab, was du sinngemäß bedacht hast.</p>
+  </section>
+</div>
+</main>
+
+<!-- Operator-Detail -->
+<div class="modal-backdrop" id="opBackdrop">
+  <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="opTitle">
+    <div class="modal-head"><h2 id="opTitle"></h2><button class="modal-close" id="opClose" aria-label="Schließen">×</button></div>
+    <div class="modal-body" id="opBody"></div>
+    <div class="mod-nav"><button class="btn ghost" id="opPrev">← Vorheriger</button><span class="sp" id="opPos"></span><button class="btn" id="opNext">Nächster →</button></div>
+  </div>
+</div>
+
+<!-- Anleitung -->
+<div class="modal-backdrop" id="guideBackdrop">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-head"><h2 id="guideTitle">Anleitung</h2><button class="modal-close" id="guideClose" aria-label="Schließen">×</button></div>
+    <div class="modal-body">
+      <h3>Übersicht der Operatoren</h3>
+      <p>Alle 22 Operatoren der niedersächsischen Liste für das Fach Deutsch, nach Gruppen oder alphabetisch geordnet und nach Anforderungsbereich filterbar. Ein Tipp auf einen Operator öffnet die <strong>amtliche Definition</strong>, eine Kurzerklärung, die <strong>Vorgehensweise in Schritten</strong>, das erwartete Ergebnis, Formulierungshilfen, typische Fehler, die Abgrenzung zu ähnlichen Operatoren und eine Beispielaufgabe. Darunter stehen die Aufgabentypen im Abitur mit den jeweils typischen Operatoren.</p>
+      <h3>Übung: Zuordnen</h3>
+      <p>Erklärungen und Operatoren werden einander zugeordnet – in zwei Richtungen: Bei <strong>Erklärung → Operator</strong> wird zu jeder Erklärung der passende Operator gesucht, bei <strong>Operator → Erklärung</strong> zu jedem Operator die passende Erklärung. Zuerst eine Zeile antippen, dann die passende Karte (oder umgekehrt). Voreingestellt sind die amtlichen Definitionen; alternativ gibt es selbst formulierte Erklärungen in einfachen Worten. Unter „Auswahl“ lassen sich Gruppen leicht verwechselbarer Operatoren üben, z. B. beurteilen – bewerten – Stellung nehmen. Falsch zugeordnete Felder werden rot markiert und können korrigiert werden. „Tipp“ setzt einen richtigen Operator ein.</p>
+      <h3>Übung: Aufgaben verstehen</h3>
+      <p>Du bekommst eine Aufgabenstellung, wie sie in Klausuren vorkommt, und schreibst frei auf, was in deinem Text stehen muss. Bewertet wird nur, was tatsächlich geschrieben wird – vorbereitende Schritte wie Lesen, Markieren oder Stichpunkte sammeln zählen nicht. „Prüfen“ zeigt, welche Bestandteile schon erkennbar sind; zu fehlenden erscheinen Leitfragen. Du kannst deinen Text ergänzen und erneut prüfen.</p>
+      <p>„Tipp“ hilft in drei Stufen: (1) Operatoren in der Aufgabe markieren, (2) Kurzerklärungen der Operatoren einblenden, (3) Leitfragen zu allen noch fehlenden Bestandteilen. „Lösung zeigen“ blendet ein Muster-Vorgehen und eine Selbstkontrolle ein. Mit Tipp gelöste Aufgaben zählen nicht als „im 1. Versuch“.</p>
+      <p><strong>Wichtig:</strong> Die Seite arbeitet ohne Internetverbindung und ohne künstliche Intelligenz. Sie sucht nach Schlüsselwörtern und Umschreibungen. Sie kann also Formulierungen übersehen und versteht keine Zusammenhänge. Entscheidend ist der Vergleich mit der Musterlösung.</p>
+      <h3>Auswertung</h3>
+      <p>„Zusammenfassung als PDF“ erstellt eine Auswertung beider Übungen mit deinen Texten, den erkannten Bestandteilen und den Musterlösungen.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Versionshinweise -->
+<div class="modal-backdrop" id="clBackdrop">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="clTitle">
+    <div class="modal-head"><h2 id="clTitle">Versionshinweise</h2><button class="modal-close" id="clClose" aria-label="Schließen">×</button></div>
+    <div class="modal-body">
+      <div class="cl-ver"><span class="v">V1.0</span><span class="d">07.12.2026</span></div>
+      <ul>
+        <li>Übersicht aller 22 Operatoren für das Fach Deutsch (Niedersachsen, Stand 2024) mit amtlicher Definition und ausführlicher Vorgehensweise.</li>
+        <li>Aufgabentypen im Abitur mit typischen Operatoren und Aufbau.</li>
+        <li>Zuordnungsübung in beide Richtungen (Erklärung → Operator, Operator → Erklärung), mit amtlichen Definitionen oder einfachen Erklärungen, auch für leicht verwechselbare Gruppen.</li>
+        <li>Übung „Aufgaben verstehen“: beschreiben, was im eigenen Text stehen muss, Prüfung nach Bestandteilen, gestufte Tipps, Muster-Vorgehen und Selbstkontrolle.</li>
+        <li>QR-Code und Auswertung als PDF.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-note">Operatoren und Definitionen: Niedersächsisches Kultusministerium, Operatoren für das Fach Deutsch, Stand 1. Februar 2024. Alle Erklärungen, Vorgehensweisen und Aufgaben sind selbst formuliert.</p>
+  <p class="footer-credit">Bastian Baumgart · Operatoren-Trainer V1.0 · <a href="#" id="btnCl">Versionshinweise</a> · <a href="../impressum.html#impressum">Impressum</a> · <a href="../impressum.html#datenschutz">Datenschutz</a></p>
+</footer>
+
+<script>
+/* ============================================================
+   OPERATOREN – Daten
+   def:  amtliche Definition (Niedersächsisches Kultusministerium,
+         Operatoren für das Fach Deutsch, Stand 1. Februar 2024)
+   easy: eigene, einfache Erklärung (für die Zuordnungsübung)
+   ni:   true = geht über die IQB-Liste hinaus (niedersächsische Tradition)
+   fam:  Gruppe leicht verwechselbarer Operatoren
+   ============================================================ */
+const FAM = {
+  wied: "Wiedergeben und Darstellen",
+  erkl: "Erklären und Zusammenhänge herstellen",
+  anal: "Untersuchen und Deuten",
+  urt:  "Urteilen und Abwägen",
+  prod: "Schreiben und Gestalten"
+};
+
+const OPS = [
+{
+  id:"nennen", n:"(be)nennen", afb:"I", ni:true, fam:"wied",
+  def:"Informationen ohne Kommentierung bezeichnen",
+  easy:"Einzelne Informationen knapp aufführen – ohne Erklärung, ohne Wertung.",
+  kern:"Du führst gezielt Informationen auf, die die Aufgabe verlangt: Begriffe, Figuren, Merkmale, Mittel. Es wird nichts erklärt, gedeutet oder bewertet.",
+  schritte:[
+    "Klären, <strong>wonach genau</strong> gefragt ist (z. B. „drei rhetorische Mittel“, „die Figuren der Szene“) und wie viele Angaben verlangt sind.",
+    "Den Text gezielt nach den passenden Informationen absuchen und markieren.",
+    "Die Informationen mit dem <strong>Fachbegriff</strong> bzw. dem richtigen Namen bezeichnen.",
+    "Knapp aufführen – als kurzer Satz oder Aufzählung; bei Textmerkmalen mit Zeilenangabe."
+  ],
+  produkt:"Kurz und präzise; Aufzählung oder wenige Sätze. Keine Begründung, keine Deutung. Im Abitur kommt der Operator meist nur als Teilschritt vor.",
+  wend:["Im Text treten … auf.","Der Autor verwendet unter anderem … (Z. …), … (Z. …) und … (Z. …).","Folgende Merkmale lassen sich feststellen: …"],
+  fehler:["Zusätzlich erklären oder deuten – das kostet Zeit und wird nicht verlangt.","Ungenaue Alltagswörter statt Fachbegriffen (z. B. „Vergleich mit wie“ statt „Vergleich“ bzw. „Metapher“ verwechseln).","Die verlangte Anzahl nicht beachten."],
+  abgr:[["beschreiben","Beim Beschreiben wird ein Sachverhalt zusammenhängend und genauer dargelegt; beim Nennen genügt die bloße Bezeichnung."]],
+  bsp:"Nennen Sie die Figuren, die in der Szene „Beim Doktor“ auftreten."
+},
+{
+  id:"beschreiben", n:"beschreiben", afb:"I/II", ni:false, fam:"wied",
+  def:"Sachverhalte, Situationen, Vorgänge, Merkmale von Personen bzw. Figuren sachlich darlegen",
+  easy:"Sachlich und genau darlegen, wie etwas ist oder abläuft – ohne zu deuten.",
+  kern:"Du stellst einen Sachverhalt, eine Situation, einen Vorgang oder Merkmale einer Figur genau und sachlich dar, sodass sich der Leser ein klares Bild machen kann. Deutung und Wertung gehören nicht dazu.",
+  schritte:[
+    "Den <strong>Gegenstand</strong> der Beschreibung klar bestimmen (z. B. die Situation zu Beginn der Szene, das Äußere einer Figur, den Aufbau eines Gedichts).",
+    "Am Text die relevanten Einzelheiten sammeln und mit Zeilenangaben notieren.",
+    "Eine <strong>sinnvolle Ordnung</strong> festlegen: zeitlich (Vorgang), räumlich (Situation), vom Allgemeinen zum Besonderen (Merkmale).",
+    "Im <strong>Präsens</strong> und mit sachlicher, genauer Wortwahl formulieren; Fachbegriffe verwenden.",
+    "Aussagen mit Textverweisen absichern; Wertungen und Spekulationen weglassen."
+  ],
+  produkt:"Zusammenhängender, sachlicher Text im Präsens, geordnet nach einem erkennbaren Prinzip, mit Textverweisen.",
+  wend:["Zu Beginn der Szene befindet sich … in …","Die Figur wird als … dargestellt (vgl. Z. …).","Das Gedicht besteht aus … Strophen mit je … Versen; das Reimschema ist …"],
+  fehler:["Unbemerkt ins Deuten oder Bewerten rutschen („Das zeigt, dass …“, „leider“).","Ungeordnet springen, sodass kein klares Bild entsteht.","Erzählendes Präteritum statt Präsens."],
+  abgr:[["darstellen","Darstellen verlangt zusätzlich, Zusammenhänge zwischen Inhalten aufzuzeigen."],["charakterisieren","Charakterisieren geht über das Beschreiben hinaus: Aus den Merkmalen wird die Eigenart einer Figur erschlossen."]],
+  bsp:"Beschreiben Sie die Situation, in der sich Woyzeck zu Beginn der Szene befindet."
+},
+{
+  id:"wiedergeben", n:"wiedergeben", afb:"I/II", ni:true, fam:"wied",
+  def:"Inhalte bzw. einzelne Textgehalte (Kernaussagen/Handlungsschritte) in eigenen Worten, linear und sprachlich angemessen referieren",
+  easy:"Inhalte der Reihe nach und mit eigenen Worten berichten, wie sie im Text vorkommen.",
+  kern:"Du gibst Inhalte oder einzelne Aussagen eines Textes in der Reihenfolge des Textes und in eigenen Worten wieder. Anders als beim Zusammenfassen bleibst du näher am Textverlauf.",
+  schritte:[
+    "Den Text abschnittsweise lesen und die <strong>Handlungsschritte bzw. Kernaussagen</strong> markieren.",
+    "Die Reihenfolge des Textes beibehalten (<strong>linear</strong>).",
+    "Jeden Schritt in <strong>eigenen Worten</strong> formulieren – keine wörtlichen Zitate aneinanderreihen.",
+    "Präsens verwenden; Redebeiträge in <strong>indirekter Rede</strong> (Konjunktiv I) oder umschrieben wiedergeben.",
+    "Sachlich bleiben: keine Deutung, keine Wertung, keine eigenen Ergänzungen."
+  ],
+  produkt:"Sachlicher Text im Präsens, der dem Textverlauf folgt; indirekte Rede statt Zitat; ohne Wertung.",
+  wend:["Zunächst schildert der Autor, dass …","Anschließend erklärt die Figur, sie habe …","Im weiteren Verlauf …; schließlich …"],
+  fehler:["Zitate oder Textsätze fast wörtlich übernehmen.","Direkte Rede statt indirekter Rede.","Eigene Kommentare einstreuen („was natürlich falsch ist“)."],
+  abgr:[["zusammenfassen","Zusammenfassen verlangt stärkere Verdichtung auf das Wesentliche und darf die Reihenfolge nach Sinnzusammenhängen ordnen."]],
+  bsp:"Geben Sie die Argumentation des Autors in den Zeilen 1–24 wieder."
+},
+{
+  id:"zusammenfassen", n:"zusammenfassen", afb:"I/II", ni:false, fam:"wied",
+  def:"Inhalte oder Aussagen komprimiert und sprachlich angemessen wiedergeben",
+  easy:"Das Wesentliche eines Textes stark verkürzt und mit eigenen Worten darlegen.",
+  kern:"Du verdichtest Inhalte oder Aussagen eines Textes auf das Wesentliche. Unwichtige Einzelheiten fallen weg; der Kern wird knapp, sachlich und in eigenen Worten dargestellt.",
+  schritte:[
+    "Den Text vollständig lesen und das <strong>Thema</strong> sowie die zentrale Aussage bestimmen.",
+    "Sinnabschnitte bilden und für jeden Abschnitt die Kernaussage in einem Satz notieren.",
+    "Nebensächliches (Beispiele, Ausschmückungen, Wiederholungen) <strong>weglassen</strong>.",
+    "Mit einem <strong>Basissatz</strong> beginnen (Autor, Titel, Textsorte, Erscheinungsjahr, Thema).",
+    "Die Kernaussagen in einem zusammenhängenden Text verknüpfen – Präsens, eigene Worte, indirekte Rede, keine Wertung."
+  ],
+  produkt:"Deutlich kürzer als das Original, Basissatz am Anfang, zusammenhängender Text im Präsens, sachlich.",
+  wend:["In dem Kommentar „…“ von …, erschienen am … in …, geht es um …","Der Autor vertritt die Auffassung, dass …","Er begründet dies vor allem damit, dass …"],
+  fehler:["Zu lang: Einzelheiten und Beispiele werden mitgenommen.","Basissatz fehlt.","Eigene Meinung oder Deutung einfließen lassen."],
+  abgr:[["wiedergeben","Wiedergeben folgt eng dem Textverlauf; Zusammenfassen verdichtet stärker."]],
+  bsp:"Fassen Sie den Inhalt des Kommentars zusammen."
+},
+{
+  id:"darstellen", n:"darstellen", afb:"I/II", ni:false, fam:"wied",
+  def:"Inhalte, Probleme, Sachverhalte und deren Zusammenhänge aufzeigen",
+  easy:"Inhalte oder Probleme geordnet aufzeigen und dabei sichtbar machen, wie sie zusammenhängen.",
+  kern:"Du zeigst Inhalte, Probleme oder Sachverhalte strukturiert auf und machst deutlich, wie sie zusammenhängen (Ursache – Folge, Voraussetzung, Gegensatz, Entwicklung).",
+  schritte:[
+    "Bestimmen, <strong>was</strong> dargestellt werden soll (z. B. die Beziehung zweier Figuren, ein Problem, eine Position).",
+    "Die relevanten Inhalte aus dem Text sammeln und ordnen.",
+    "Die <strong>Zusammenhänge</strong> herausarbeiten: Was bedingt was? Was steht im Gegensatz? Wie entwickelt sich etwas?",
+    "Einen klaren Aufbau wählen und die Zusammenhänge mit passenden <strong>Verknüpfungen</strong> sichtbar machen (weil, dadurch, im Gegensatz dazu, infolgedessen).",
+    "Sachlich im Präsens schreiben und Aussagen am Text belegen."
+  ],
+  produkt:"Strukturierter Text, in dem die Zusammenhänge sprachlich deutlich werden; mit Textbezug, ohne Wertung.",
+  wend:["Das Verhältnis zwischen … und … ist von … geprägt.","Daraus ergibt sich, dass …","Im Gegensatz dazu …"],
+  fehler:["Nur aufzählen, ohne Zusammenhänge herzustellen.","In die Bewertung abgleiten.","Fehlender Textbezug."],
+  abgr:[["beschreiben","Beschreiben bleibt beim Sachverhalt; Darstellen macht zusätzlich die Zusammenhänge sichtbar."],["erlaeutern","Erläutern verlangt darüber hinaus Veranschaulichung durch zusätzliche Informationen und Beispiele."]],
+  bsp:"Stellen Sie die Beziehung zwischen Woyzeck und dem Hauptmann dar."
+},
+{
+  id:"erlaeutern", n:"erläutern", afb:"II/III", ni:false, fam:"erkl",
+  def:"Materialien, Sachverhalte, Zusammenhänge, Thesen mit zusätzlichen Informationen und Beispielen veranschaulichen",
+  easy:"Einen Sachverhalt oder eine These verständlich machen, indem man zusätzliche Informationen und Beispiele heranzieht.",
+  kern:"Du machst einen Sachverhalt, Zusammenhang oder eine These nachvollziehbar, indem du ihn mit zusätzlichen Informationen (Wissen, Kontext) und konkreten Beispielen veranschaulichst.",
+  schritte:[
+    "Die zu erläuternde Aussage bzw. These genau erfassen und <strong>in eigenen Worten</strong> formulieren.",
+    "Klären, was zum Verständnis fehlt: Begriffe, Hintergründe, Voraussetzungen.",
+    "<strong>Zusätzliche Informationen</strong> heranziehen: Fachwissen, Kontextwissen (Epoche, Biografie, Werkzusammenhang), Begriffserklärungen.",
+    "<strong>Beispiele</strong> auswählen – aus dem Text (mit Beleg) oder aus anderen Texten bzw. der Lebenswelt.",
+    "Aussage, Information und Beispiel so verknüpfen, dass der Zusammenhang deutlich wird (These → Erklärung → Beispiel → Rückbezug)."
+  ],
+  produkt:"Zusammenhängender, gut nachvollziehbarer Text; jede Aussage wird durch Zusatzinformation und mindestens ein Beispiel gestützt.",
+  wend:["Damit ist gemeint, dass …","Dies wird besonders deutlich an …, wo …","Ein Beispiel dafür ist …","Vor dem Hintergrund von … wird verständlich, warum …"],
+  fehler:["Die These nur wiederholen oder umformulieren, ohne etwas hinzuzufügen.","Beispiele ohne Erklärung nebeneinanderstellen.","Kein Bezug mehr zur Ausgangsaussage."],
+  abgr:[["begruenden","Begründen sichert eine Aussage durch Belege ab; Erläutern macht sie durch Zusatzinformationen und Beispiele verständlich."],["darstellen","Darstellen zeigt Zusammenhänge auf; Erläutern veranschaulicht sie zusätzlich."]],
+  bsp:"Erläutern Sie die These, Woyzeck sei Opfer seiner sozialen Verhältnisse."
+},
+{
+  id:"begruenden", n:"begründen", afb:"II/III", ni:true, fam:"erkl",
+  def:"ein Analyseergebnis, eine Meinung, eine Argumentation, ein Urteil oder eine Wertung methodisch korrekt und sachlich fundiert durch Belege, Beispiele absichern",
+  easy:"Eine Aussage oder ein Urteil durch Belege und Beispiele nachvollziehbar absichern.",
+  kern:"Du sicherst eine Aussage (Analyseergebnis, Meinung, Urteil) ab, indem du nachvollziehbare Gründe nennst und diese mit Belegen und Beispielen stützt.",
+  schritte:[
+    "Die zu begründende Aussage klar als <strong>Behauptung</strong> formulieren.",
+    "<strong>Gründe</strong> sammeln: Warum trifft die Aussage zu?",
+    "Jeden Grund mit einem <strong>Beleg</strong> (Zitat, Zeilenangabe) oder einem <strong>Beispiel</strong> stützen.",
+    "Die Verbindung zwischen Beleg und Behauptung ausdrücklich herstellen (Was zeigt der Beleg?).",
+    "Kausal korrekt verknüpfen (weil, da, denn, deshalb) und mit einem Rückbezug abschließen."
+  ],
+  produkt:"Argumentativ aufgebaute Absätze: Behauptung – Begründung – Beleg/Beispiel – Rückbezug.",
+  wend:["Diese Deutung lässt sich damit begründen, dass …","Dafür spricht vor allem …, wie die Textstelle „…“ (Z. …) zeigt.","Folglich …"],
+  fehler:["Belege ohne Erklärung anhängen („Zitat-Dropping“).","Zirkelschluss: Die Behauptung wird mit sich selbst begründet.","Falsche Konnektoren (deshalb statt weil) verkehren die Logik."],
+  abgr:[["erlaeutern","Erläutern veranschaulicht durch Zusatzinformationen; Begründen sichert eine Aussage durch Belege ab."]],
+  bsp:"Begründen Sie Ihre Deutung des Schlussverses."
+},
+{
+  id:"einordnen", n:"einordnen", afb:"I/II", ni:false, fam:"erkl",
+  def:"eine Aussage, einen Text, einen Sachverhalt unter Verwendung von Kontextwissen begründet in einen vorgegebenen Zusammenhang stellen",
+  easy:"Etwas mit Hilfe von Hintergrundwissen begründet in einen vorgegebenen Zusammenhang stellen (z. B. Epoche, Gesamtwerk).",
+  kern:"Du stellst einen Text, eine Szene oder eine Aussage begründet in einen vorgegebenen Zusammenhang – etwa in den Handlungsverlauf des Dramas, eine Epoche oder eine Debatte – und nutzt dafür dein Kontextwissen.",
+  schritte:[
+    "Den <strong>vorgegebenen Zusammenhang</strong> genau bestimmen (Handlung des Gesamtwerks? Epoche? Diskussion?).",
+    "Das eigene <strong>Kontextwissen</strong> dazu aktivieren und knapp notieren.",
+    "Die Stelle verorten: Was geschieht davor, was danach? Bzw.: Welche Merkmale der Epoche/Position zeigen sich?",
+    "Die Einordnung <strong>begründen</strong>: Merkmale des Textes mit Merkmalen des Zusammenhangs verbinden.",
+    "Die Bedeutung der Stelle im Zusammenhang benennen (Funktion für die Handlung, typisch oder untypisch für die Epoche)."
+  ],
+  produkt:"Begründete Verortung mit Bezug auf Text und Kontextwissen; nicht nur Etikett („Das ist Sturm und Drang.“).",
+  wend:["Die Szene steht an einer Gelenkstelle der Handlung: Zuvor …, danach …","Typisch für die Epoche ist …; dies zeigt sich hier an …","Damit lässt sich der Text der Position … zuordnen, weil …"],
+  fehler:["Nur ein Etikett vergeben, ohne Begründung.","Handlung des ganzen Werkes nacherzählen, statt die Stelle zu verorten.","Kontextwissen ohne Bezug zum Text."],
+  abgr:[["beziehung","In Beziehung setzen stellt Zusammenhänge zwischen zwei Größen her; Einordnen stellt eine Größe in einen vorgegebenen Rahmen."]],
+  bsp:"Ordnen Sie die Szene in den Handlungszusammenhang des Dramas ein."
+},
+{
+  id:"beziehung", n:"in Beziehung setzen", afb:"II/III", ni:false, fam:"erkl",
+  def:"Zusammenhänge unter vorgegebenen oder selbst gewählten Gesichtspunkten begründet herstellen",
+  easy:"Zwischen zwei Dingen (Texten, Aussagen, Ergebnissen) unter bestimmten Gesichtspunkten begründet Verbindungen herstellen.",
+  kern:"Du stellst begründete Verbindungen her, meist zwischen deinem Analyseergebnis und einem zweiten Text, einer These oder einem Kontext. Die Gesichtspunkte sind vorgegeben oder du wählst sie selbst.",
+  schritte:[
+    "Die beiden <strong>Bezugsgrößen</strong> klar benennen (z. B. Analyseergebnis zu Text A und Aussage in Material B).",
+    "Die <strong>Gesichtspunkte</strong> festlegen bzw. die vorgegebenen übernehmen.",
+    "Für jeden Gesichtspunkt prüfen: Bestätigt, ergänzt, erweitert oder widerspricht das eine dem anderen?",
+    "Die Beziehung jeweils <strong>begründen</strong> und an beiden Bezugsgrößen belegen.",
+    "Ein Ergebnis formulieren: Welche Erkenntnis bringt die Verbindung?"
+  ],
+  produkt:"Aspektgeleiteter Text, der beide Bezugsgrößen verknüpft; Beziehung wird benannt (bestätigt, widerspricht …) und begründet.",
+  wend:["Die Aussage aus Material 2 bestätigt das Analyseergebnis insofern, als …","Während …, zeigt sich in … dagegen …","Die Verbindung beider Texte macht deutlich, dass …"],
+  fehler:["Beide Größen nur nacheinander darstellen, ohne Verbindung.","Keine Gesichtspunkte – die Verbindung bleibt beliebig.","Behauptete Bezüge ohne Begründung."],
+  abgr:[["vergleichen","Vergleichen arbeitet Gemeinsamkeiten und Unterschiede heraus und wägt sie ab; In Beziehung setzen fragt allgemeiner nach Zusammenhängen (bestätigt, ergänzt, widerspricht)."],["einordnen","Einordnen stellt etwas in einen vorgegebenen Rahmen; In Beziehung setzen verbindet zwei Größen."]],
+  bsp:"Setzen Sie Ihre Ergebnisse in Beziehung zu den Aussagen des Literaturwissenschaftlers in Material 2."
+},
+{
+  id:"analysieren", n:"analysieren", afb:"I/II/III", ni:false, fam:"anal",
+  def:"einen Text als Ganzes oder aspektorientiert unter Wahrung des funktionalen Zusammenhangs von Inhalt, Form und Sprache erschließen und das Ergebnis der Erschließung darlegen",
+  easy:"Einen Text untersuchen und dabei zeigen, wie Inhalt, Aufbau und Sprache zusammenwirken.",
+  kern:"Du erschließt einen Text – im Ganzen oder unter einem vorgegebenen Aspekt. Entscheidend ist der funktionale Zusammenhang: Inhalt, Aufbau und Sprache werden nicht getrennt aufgelistet, sondern in ihrer Wirkung aufeinander bezogen.",
+  schritte:[
+    "Aufgabenstellung prüfen: <strong>Ganzer Text oder ein Aspekt</strong> (z. B. „unter besonderer Berücksichtigung der Sprache“)?",
+    "Text mehrfach lesen, gliedern, Auffälligkeiten markieren; eine erste <strong>Arbeitshypothese</strong> notieren.",
+    "<strong>Einleitung</strong>: Autor, Titel, Textsorte, Entstehungs- bzw. Erscheinungsjahr, Thema; ggf. Einordnung der Stelle.",
+    "<strong>Hauptteil</strong>: Inhalt/Aufbau knapp darstellen, dann Sprache und Form untersuchen – jedes Mittel mit Beleg und <strong>Funktion</strong> (Was bewirkt es? Wozu dient es?).",
+    "Den Zusammenhang von Inhalt, Form und Sprache herausstellen; bei pragmatischen Texten Intention und Adressaten berücksichtigen.",
+    "<strong>Schluss</strong>: Ergebnisse bündeln und auf die Hypothese bzw. den Aspekt zurückführen."
+  ],
+  produkt:"Gegliederter Aufsatz (Einleitung – Hauptteil – Schluss) im Präsens, mit Fachbegriffen, Zitaten und Zeilenangaben; Form-Funktions-Bezug in jedem Absatz.",
+  wend:["Durch die Metapher „…“ (Z. …) wird … veranschaulicht; dies unterstreicht …","Der parataktische Satzbau spiegelt …","Der Autor appelliert an …, indem er …"],
+  fehler:["Stilmittel bloß auflisten („Z. 3 Alliteration, Z. 5 Metapher“) ohne Funktion.","Inhalt nacherzählen statt untersuchen.","Den vorgegebenen Aspekt aus dem Blick verlieren."],
+  abgr:[["interpretieren","Interpretieren baut auf der Analyse auf und führt zu einer schlüssigen Gesamtdeutung."],["charakterisieren","Charakterisieren konzentriert sich auf die Eigenart einer Figur."]],
+  bsp:"Analysieren Sie den Kommentar unter besonderer Berücksichtigung der sprachlichen Gestaltung."
+},
+{
+  id:"interpretieren", n:"interpretieren", afb:"I/II/III", ni:false, fam:"anal",
+  def:"auf der Grundlage einer Analyse im Ganzen oder aspektorientiert Sinnzusammenhänge erschließen und unter Einbeziehung der Wechselwirkung zwischen Inhalt, Form und Sprache zu einer schlüssigen (Gesamt-)Deutung kommen",
+  easy:"Auf der Grundlage einer Analyse den Sinn eines literarischen Textes erschließen und zu einer schlüssigen Gesamtdeutung gelangen.",
+  kern:"Du erschließt auf der Grundlage einer genauen Analyse die Sinnzusammenhänge eines literarischen Textes und gelangst zu einer schlüssigen Gesamtdeutung. Die Deutung muss am Text belegt und aus dem Zusammenspiel von Inhalt, Form und Sprache entwickelt sein.",
+  schritte:[
+    "Text mehrfach lesen und eine <strong>Deutungshypothese</strong> (Interpretationshypothese) formulieren.",
+    "<strong>Einleitung</strong>: Autor, Titel, Textsorte, Entstehungsjahr, Thema, Deutungshypothese.",
+    "<strong>Analyse</strong>: Inhalt, Aufbau, Figuren bzw. lyrisches Ich, Erzähl- oder Sprechsituation, Sprache und Form – jeweils mit Beleg und Funktion.",
+    "Die Ergebnisse auf die Hypothese beziehen: Was bedeuten sie für den <strong>Sinn</strong> des Textes?",
+    "Wo verlangt oder sinnvoll: <strong>Kontext</strong> einbeziehen (Epoche, Werk, Biografie).",
+    "<strong>Schluss</strong>: Gesamtdeutung formulieren, Hypothese bestätigen, präzisieren oder verwerfen."
+  ],
+  produkt:"Gegliederter Interpretationsaufsatz im Präsens mit Deutungshypothese, textnahen Belegen und einer schlüssigen Gesamtdeutung am Ende.",
+  wend:["Das Gedicht lässt sich als Ausdruck von … deuten.","Diese Lesart wird gestützt durch …","Insgesamt zeigt sich, dass …"],
+  fehler:["Deutung ohne Analysegrundlage („Das Gedicht handelt von Liebe.“).","Analyse ohne Deutung – es fehlt der Schritt zum Sinn.","Biografie statt Text in den Mittelpunkt stellen."],
+  abgr:[["analysieren","Analysieren erschließt Inhalt, Form und Sprache; Interpretieren führt zusätzlich zu einer Gesamtdeutung."]],
+  bsp:"Interpretieren Sie das Gedicht „Willkommen und Abschied“ von Johann Wolfgang Goethe."
+},
+{
+  id:"charakterisieren", n:"charakterisieren", afb:"II/III", ni:false, fam:"anal",
+  def:"die jeweilige Eigenart von Figuren und Sachverhalten herausarbeiten",
+  easy:"Herausarbeiten, was für eine Figur (oder einen Sachverhalt) typisch und besonders ist.",
+  kern:"Du arbeitest die Eigenart einer Figur heraus: Aus direkten und indirekten Informationen des Textes erschließt du Wesen, Denken, Verhalten und Beziehungen und fügst sie zu einem stimmigen Gesamtbild zusammen.",
+  schritte:[
+    "Einleitung: Figur, Werk, Autor, Rolle der Figur im Werk.",
+    "<strong>Äußere Merkmale</strong> und Lebensumstände (Alter, Stand, Beruf, soziale Lage) zusammentragen.",
+    "<strong>Verhalten, Sprache und Denken</strong> untersuchen: Was tut und sagt die Figur? Wie spricht sie?",
+    "<strong>Fremdcharakterisierung</strong> (was andere über sie sagen) und <strong>Selbstcharakterisierung</strong> unterscheiden.",
+    "Daraus <strong>Eigenschaften erschließen</strong> und jede mit Textbelegen begründen; Beziehungen zu anderen Figuren einbeziehen.",
+    "Schluss: Gesamtbild der Figur und ggf. Entwicklung bzw. Funktion im Werk."
+  ],
+  produkt:"Gegliederter Text, der von Merkmalen zu begründeten Eigenschaften führt; Eigenschaften werden belegt, nicht bloß behauptet.",
+  wend:["… erweist sich als …, was sich daran zeigt, dass …","Aus Sicht des Doktors erscheint Woyzeck als …","Seine Sprache – abgehackt und bildhaft – verrät …"],
+  fehler:["Eigenschaften ohne Belege behaupten.","Nur äußere Merkmale beschreiben.","Die Handlung nacherzählen statt die Figur zu erfassen."],
+  abgr:[["beschreiben","Beschreiben legt Merkmale dar; Charakterisieren erschließt daraus die Eigenart."]],
+  bsp:"Charakterisieren Sie den Doktor in der vorliegenden Szene."
+},
+{
+  id:"vergleichen", n:"vergleichen", afb:"II/III", ni:false, fam:"anal",
+  def:"nach vorgegebenen oder selbst gewählten Gesichtspunkten Gemeinsamkeiten, Ähnlichkeiten und Unterschiede herausarbeiten und gegeneinander abwägen",
+  easy:"Gemeinsamkeiten und Unterschiede unter bestimmten Gesichtspunkten herausarbeiten und gewichten.",
+  kern:"Du stellst zwei (oder mehr) Texte, Figuren oder Positionen unter bestimmten Gesichtspunkten gegenüber, arbeitest Gemeinsamkeiten, Ähnlichkeiten und Unterschiede heraus und wägst sie gegeneinander ab.",
+  schritte:[
+    "<strong>Vergleichsgegenstände</strong> und <strong>Vergleichsaspekte</strong> bestimmen (vorgegeben oder selbst gewählt, z. B. Thema, Sprecherhaltung, Sprache, Form).",
+    "Eine Vergleichsstruktur wählen: <strong>aspektweise</strong> (empfohlen: Aspekt für Aspekt beide Texte) statt zwei getrennter Blöcke.",
+    "Zu jedem Aspekt Gemeinsamkeiten und Unterschiede belegt herausarbeiten.",
+    "Unterschiede und Gemeinsamkeiten <strong>abwägen</strong>: Was überwiegt? Was ist wesentlich?",
+    "Ergebnis formulieren, ggf. mit Erklärung der Unterschiede (Epoche, Intention)."
+  ],
+  produkt:"Aspektgeleiteter Text mit klaren Vergleichssignalen und einem gewichtenden Ergebnis.",
+  wend:["Beide Gedichte thematisieren …; während Text A jedoch …, …","Im Unterschied zu … / Ähnlich wie …","Insgesamt überwiegen die Unterschiede, da …"],
+  fehler:["Zwei Einzelanalysen hintereinander ohne echten Vergleich.","Nur Unterschiede oder nur Gemeinsamkeiten.","Kein abwägendes Ergebnis."],
+  abgr:[["beziehung","In Beziehung setzen fragt allgemein nach Zusammenhängen; Vergleichen verlangt systematisch Gemeinsamkeiten, Unterschiede und deren Gewichtung."]],
+  bsp:"Vergleichen Sie die Darstellung der Natur in beiden Gedichten."
+},
+{
+  id:"pruefen", n:"(über)prüfen", afb:"II/III", ni:false, fam:"urt",
+  def:"Aussagen und Behauptungen kritisch hinterfragen und ihre Gültigkeit kriterienorientiert und begründet einschätzen",
+  easy:"Eine Behauptung kritisch hinterfragen und anhand von Kriterien einschätzen, ob sie zutrifft.",
+  kern:"Du nimmst eine Aussage oder Behauptung (oft eine These über einen Text) und untersuchst kritisch, ob und inwieweit sie zutrifft. Am Ende steht eine begründete Einschätzung ihrer Gültigkeit.",
+  schritte:[
+    "Die zu prüfende Aussage genau erfassen und <strong>in eigenen Worten</strong> wiedergeben.",
+    "<strong>Kriterien</strong> festlegen: Woran lässt sich die Gültigkeit messen (Textbefunde, Fakten, Logik)?",
+    "Befunde sammeln, die die Aussage <strong>stützen</strong>, und solche, die ihr <strong>widersprechen</strong>.",
+    "Die Befunde am Text bzw. Material belegen.",
+    "Ein begründetes <strong>Ergebnis</strong>: trifft zu / trifft teilweise zu / trifft nicht zu – mit Einschränkungen."
+  ],
+  produkt:"Kriteriengeleitete Prüfung mit stützenden und widersprechenden Befunden und einem klaren, begründeten Ergebnis.",
+  wend:["Die These trifft insofern zu, als …","Gegen diese Auffassung spricht allerdings …","Die Aussage ist daher nur eingeschränkt gültig: …"],
+  fehler:["Die These einfach übernehmen und bestätigen.","Keine Kriterien – die Prüfung bleibt beliebig.","Kein klares Ergebnis."],
+  abgr:[["beurteilen","Beurteilen schätzt einen Sachverhalt oder eine Figur ein; Prüfen schätzt die Gültigkeit einer Aussage ein."]],
+  bsp:"Überprüfen Sie die Behauptung, Woyzecks Tat sei allein aus Eifersucht zu erklären."
+},
+{
+  id:"beurteilen", n:"beurteilen", afb:"II/III", ni:false, fam:"urt",
+  def:"einen Sachverhalt, eine Aussage, eine Figur auf Basis von Kriterien bzw. begründeten Wertmaßstäben einschätzen",
+  easy:"Einen Sachverhalt oder eine Figur anhand offengelegter Kriterien sachlich einschätzen.",
+  kern:"Du schätzt einen Sachverhalt, eine Aussage oder eine Figur ein – und zwar auf der Grundlage von Kriterien bzw. begründeten Maßstäben, die du offenlegst. Das Urteil soll sachlich und nachvollziehbar sein.",
+  schritte:[
+    "Den Gegenstand des Urteils klar benennen.",
+    "<strong>Kriterien bzw. Maßstäbe</strong> festlegen und ausdrücklich nennen (z. B. Schlüssigkeit, Glaubwürdigkeit, moralische Verantwortung, Wirkung auf Adressaten).",
+    "Den Gegenstand anhand jedes Kriteriums <strong>prüfen</strong> und belegen.",
+    "Ggf. verschiedene Seiten berücksichtigen.",
+    "Ein <strong>sachliches, begründetes Urteil</strong> formulieren, das sich aus der Prüfung ergibt."
+  ],
+  produkt:"Sachlich formuliertes, kriteriengestütztes Urteil; die Maßstäbe sind offengelegt.",
+  wend:["Legt man als Maßstab … zugrunde, so …","Gemessen an … erscheint …","Insgesamt ist … als … zu beurteilen, weil …"],
+  fehler:["Bloße Meinung ohne Kriterien („Ich finde ihn unsympathisch.“).","Kriterien nennen, aber nicht anwenden.","Urteil passt nicht zur vorangehenden Prüfung."],
+  abgr:[["bewerten","Bewerten bezieht ausdrücklich eigene Werte und Normen ein und ist betont subjektiv; Beurteilen bleibt sachlich-kriterienbezogen."],["pruefen","Prüfen bezieht sich auf die Gültigkeit einer Aussage."]],
+  bsp:"Beurteilen Sie das Verhalten des Doktors gegenüber Woyzeck."
+},
+{
+  id:"bewerten", n:"bewerten", afb:"II/III", ni:true, fam:"urt",
+  def:"zu einem Sachverhalt bzw. Problem eine eigene, nach vorgegebenen oder selbst gewählten Werten bzw. Normen betont subjektiv formulierte Ansicht vertreten",
+  easy:"Eine eigene, ausdrücklich persönliche Ansicht vertreten und sie an offengelegten Werten oder Normen festmachen.",
+  kern:"Du vertrittst eine eigene, ausdrücklich persönliche Ansicht zu einem Sachverhalt oder Problem. Sie stützt sich auf Werte oder Normen (vorgegeben oder selbst gewählt), die du offenlegst.",
+  schritte:[
+    "Den Sachverhalt bzw. das Problem kurz darstellen.",
+    "Die <strong>Werte bzw. Normen</strong> benennen, auf die du dich stützt (z. B. Menschenwürde, Freiheit, Gerechtigkeit).",
+    "Den Sachverhalt an diesen Werten messen und die Ansicht <strong>begründen</strong>.",
+    "Die eigene Position deutlich als <strong>persönliche</strong> kennzeichnen (Ich-Form ist erlaubt).",
+    "Mit einer klaren Wertung schließen."
+  ],
+  produkt:"Erkennbar subjektive, aber begründete Stellungnahme mit offengelegten Werten.",
+  wend:["Aus meiner Sicht ist … nicht vertretbar, weil …","Für mich steht dabei … im Vordergrund.","Gemessen an der Würde des Menschen …"],
+  fehler:["Werte nicht offenlegen.","Bloße Gefühlsäußerung ohne Begründung.","Mit Beurteilen verwechseln und rein sachlich bleiben, obwohl eine persönliche Wertung verlangt ist."],
+  abgr:[["beurteilen","Beurteilen ist sachlich und kriterienbezogen; Bewerten ist betont subjektiv und wertebezogen."],["stellung","Stellung nehmen verlangt eine differenzierte, sachlich fundierte Einsicht; Bewerten betont die persönliche Wertung."]],
+  bsp:"Bewerten Sie die Experimente des Doktors aus heutiger Sicht."
+},
+{
+  id:"stellung", n:"(kritisch) Stellung nehmen", afb:"II/III", ni:true, fam:"urt",
+  def:"zu einzelnen Meinungen, Textaussagen, Problemstellungen eine in der Sache fundierte, differenzierte und wertende Einsicht formulieren",
+  easy:"Zu einer Meinung oder Textaussage eine sachlich fundierte, differenzierte und wertende eigene Einsicht formulieren.",
+  kern:"Du formulierst zu einer Meinung, Textaussage oder Problemstellung eine eigene, wertende Einsicht. Sie muss sachlich fundiert und differenziert sein, also verschiedene Seiten berücksichtigen.",
+  schritte:[
+    "Die Aussage bzw. Position, zu der Stellung genommen wird, kurz <strong>wiedergeben</strong>.",
+    "Sachliche Grundlagen sammeln: Textbefunde, Wissen, Beispiele.",
+    "<strong>Differenzieren</strong>: Wo stimmt die Aussage, wo nicht? Unter welchen Bedingungen?",
+    "Die eigene <strong>Position</strong> entwickeln und begründen.",
+    "Mit einem wertenden Fazit schließen, das die Differenzierung aufgreift."
+  ],
+  produkt:"Begründete, wertende Stellungnahme, die erkennbar abwägt (nicht schwarz-weiß).",
+  wend:["Der Autor hat insofern recht, als …; allerdings übersieht er …","Ich teile diese Einschätzung nur zum Teil: …","Zusammenfassend …"],
+  fehler:["Nur zustimmen oder ablehnen, ohne zu differenzieren.","Meinung ohne sachliche Grundlage.","Die Ausgangsaussage nicht klären."],
+  abgr:[["auseinandersetzen","Sich auseinandersetzen verlangt eine ausführlichere argumentative Abwägung; Stellung nehmen kann kürzer sein, muss aber wertend und differenziert sein."],["eroertern","Erörtern ist die umfassendste Form: Materialanalyse, Abwägung von Argumenten und Urteil."]],
+  bsp:"Nehmen Sie Stellung zu der Aussage des Autors, digitale Medien machten Jugendliche einsam."
+},
+{
+  id:"auseinandersetzen", n:"sich auseinandersetzen mit", afb:"II/III", ni:false, fam:"urt",
+  def:"eine Aussage, eine Problemstellung argumentativ und urteilend abwägen",
+  easy:"Eine Aussage oder ein Problem argumentativ von mehreren Seiten abwägen und zu einem Urteil kommen.",
+  kern:"Du wägst eine Aussage oder Problemstellung argumentativ ab: Argumente dafür und dagegen werden entwickelt, geprüft und gewichtet, am Ende steht ein begründetes Urteil.",
+  schritte:[
+    "Die Aussage bzw. Problemstellung erfassen und als <strong>Frage</strong> formulieren.",
+    "<strong>Argumente für und gegen</strong> sammeln – aus dem Text, aus Wissen, aus Erfahrung.",
+    "Argumente ausführen: Behauptung – Begründung – Beleg/Beispiel.",
+    "Argumente <strong>gewichten</strong> und aufeinander beziehen (entkräften, einschränken).",
+    "Zu einem begründeten <strong>Urteil</strong> kommen."
+  ],
+  produkt:"Argumentativer Text mit erkennbarer Abwägung und begründetem Urteil.",
+  wend:["Für diese Auffassung spricht zunächst …","Dem lässt sich jedoch entgegenhalten, dass …","Wägt man die Argumente ab, so …"],
+  fehler:["Nur eine Seite betrachten.","Argumente aufzählen, ohne sie auszuführen.","Kein Urteil."],
+  abgr:[["eroertern","Erörtern bezieht ausdrücklich eine Materialanalyse ein und ist meist umfangreicher."],["stellung","Stellung nehmen betont die wertende Einsicht."]],
+  bsp:"Setzen Sie sich mit der Auffassung auseinander, Literatur müsse immer gesellschaftskritisch sein."
+},
+{
+  id:"eroertern", n:"erörtern", afb:"I/II/III", ni:false, fam:"urt",
+  def:"auf der Grundlage einer Materialanalyse oder -auswertung eine These oder Problemstellung unter Abwägung von Argumenten hinterfragen und zu einem Urteil gelangen",
+  easy:"Auf Grundlage von Material eine These oder ein Problem durch Abwägen von Argumenten hinterfragen und zu einem Urteil gelangen.",
+  kern:"Du hinterfragst eine These oder Problemstellung auf der Grundlage einer Materialanalyse bzw. -auswertung. Du wägst Argumente ab und gelangst zu einem begründeten Urteil. Erörtern ist die umfassendste argumentative Aufgabe.",
+  schritte:[
+    "<strong>Material analysieren</strong> bzw. auswerten: These(n), Argumente und Position des Ausgangstextes erfassen.",
+    "Die <strong>Streitfrage</strong> formulieren und eine Gliederungsform wählen: dialektisch (pro und contra) oder linear (steigernd).",
+    "<strong>Einleitung</strong>: Hinführung zum Thema, Fragestellung.",
+    "<strong>Hauptteil</strong>: Argumente ausführen (Behauptung – Begründung – Beleg/Beispiel), Gegenargumente aufgreifen und entkräften, nach Gewicht ordnen.",
+    "Bezug zum Material herstellen: Argumente des Autors aufgreifen, prüfen, ergänzen.",
+    "<strong>Schluss</strong>: begründetes <strong>Urteil</strong>, ggf. Ausblick oder Kompromiss."
+  ],
+  produkt:"Gegliederte Erörterung (Einleitung – Hauptteil – Schluss) mit ausgeführten, gewichteten Argumenten, Materialbezug und klarem Urteil.",
+  wend:["Es stellt sich die Frage, ob …","Ein gewichtiges Argument für … ist …","Diesem Einwand ist entgegenzuhalten, dass …","Nach Abwägung der Argumente komme ich zu dem Schluss, dass …"],
+  fehler:["Material nicht einbeziehen.","Argumente nur behaupten (ohne Begründung und Beispiel).","Pro- und Contra-Seite ohne Gewichtung; das Urteil passt nicht zur Abwägung."],
+  abgr:[["auseinandersetzen","Sich auseinandersetzen ist ebenfalls argumentativ, verlangt aber nicht zwingend eine Materialanalyse."],["verfassen","Verfassen verlangt einen adressatenbezogenen Text (z. B. Kommentar) auf Materialbasis."]],
+  bsp:"Erörtern Sie ausgehend von dem Text die Frage, ob Schülerinnen und Schüler Klassiker lesen sollten."
+},
+{
+  id:"verfassen", n:"verfassen", afb:"I/II/III", ni:false, fam:"prod",
+  def:"auf der Grundlage einer Auswertung von Materialien wesentliche Aspekte eines Sachverhalts oder Problems in informierender oder argumentierender Form adressatenbezogen und zielorientiert darlegen",
+  easy:"Auf Grundlage ausgewerteter Materialien einen eigenen informierenden oder argumentierenden Text für bestimmte Leser schreiben.",
+  kern:"Du schreibst einen eigenen, adressatenbezogenen Text (z. B. Kommentar, Leserbrief, Rede, Lexikonartikel), in dem du wesentliche Aspekte eines Sachverhalts auf der Grundlage ausgewerteter Materialien informierend oder argumentierend darlegst.",
+  schritte:[
+    "<strong>Schreibsituation</strong> klären: Textsorte, Adressat, Ziel, Medium, Umfang, Rolle des Schreibers.",
+    "<strong>Materialien auswerten</strong>: Informationen und Argumente herausfiltern, nach Relevanz ordnen, Widersprüche notieren.",
+    "Einen <strong>Schreibplan</strong> anlegen: Überschrift, Einstieg, Gliederung, Schluss.",
+    "Den Text in der <strong>passenden Textsorte</strong> schreiben: informierend (sachlich, strukturiert) oder argumentierend (Position, Argumente, Appell).",
+    "Materialinhalte <strong>verarbeiten</strong> statt abschreiben; eigenes Wissen ergänzen.",
+    "Überarbeiten: Adressatenbezug, Sprache, Textsortenmerkmale."
+  ],
+  produkt:"Eigenständiger, zusammenhängender Text in der geforderten Textsorte, adressaten- und zielgerecht, mit verarbeiteten Materialinhalten.",
+  wend:["Liebe Mitschülerinnen und Mitschüler, …","Studien zeigen, dass …","Deshalb fordere ich …"],
+  fehler:["Material abschreiben oder nacheinander referieren.","Textsorte und Adressat missachten.","Materialien unkritisch übernehmen."],
+  abgr:[["eroertern","Erörtern ist eine schulische Aufsatzform mit Materialanalyse; Verfassen zielt auf einen Gebrauchstext für bestimmte Leser."],["gestalten","Gestalten ist produktiv-literarisch und knüpft an eine Textvorlage an."]],
+  bsp:"Verfassen Sie auf der Grundlage der Materialien einen Kommentar für die Schülerzeitung zum Thema Handyverbot."
+},
+{
+  id:"gestalten", n:"gestalten", afb:"I/II/III", ni:true, fam:"prod",
+  def:"literarische oder pragmatische Textvorlagen ggf. unter Berücksichtigung textimmanenter bzw. textsortenspezifischer Vorgaben im Anschluss an eine Analyse bzw. Interpretation produktiv erschließen",
+  easy:"Im Anschluss an eine Analyse einen eigenen Text zur Vorlage schreiben (z. B. Brief, innerer Monolog), der zur Vorlage passt.",
+  kern:"Du schreibst auf der Grundlage einer Analyse bzw. Interpretation einen eigenen Text zu einer Vorlage (z. B. inneren Monolog, Brief, Tagebucheintrag, Dialog, Fortsetzung). Er muss zur Vorlage passen (Figur, Situation, Sprache) und die Textsorte beachten.",
+  schritte:[
+    "Die <strong>Vorlage analysieren</strong>: Situation, Figur, Beziehungen, Sprache, Zeitpunkt in der Handlung.",
+    "Die <strong>Vorgaben</strong> klären: Textsorte, Perspektive, Zeitpunkt, Umfang, ggf. Adressat.",
+    "Inhalt planen: Was weiß die Figur zu diesem Zeitpunkt? Was fühlt, denkt, plant sie? Was bleibt offen?",
+    "Den Text so schreiben, dass er <strong>stimmig</strong> ist: Sprache der Figur, Epoche, Textsortenmerkmale.",
+    "Prüfen: Ist der Bezug zur Vorlage erkennbar? Ist der Text plausibel und nicht widersprüchlich?"
+  ],
+  produkt:"Eigener Text in der geforderten Textsorte, der zur Vorlage passt; häufig gefolgt von einer Erläuterung (Reflexion) der Gestaltungsentscheidungen.",
+  wend:["(innerer Monolog) Warum hat sie mich so angesehen? Ich …","(Brief) Lieber …, seit gestern …"],
+  fehler:["Der Text widerspricht der Vorlage (Figur weiß Dinge, die sie nicht wissen kann).","Moderne Umgangssprache in einem Text des 18. Jahrhunderts.","Textsortenmerkmale fehlen (z. B. Datum und Anrede beim Brief)."],
+  abgr:[["entwerfen","Entwerfen verlangt nur ein Konzept in wesentlichen Zügen, ohne anschließende Erläuterung."],["verfassen","Verfassen ist pragmatisch-adressatenbezogen auf Materialbasis."]],
+  bsp:"Gestalten Sie einen inneren Monolog Maries nach der Szene „Mariens Kammer“."
+},
+{
+  id:"entwerfen", n:"entwerfen", afb:"II/III", ni:true, fam:"prod",
+  def:"zu einer literarischen oder pragmatischen Textvorlage nach vorhergehender Analyse unter vorgegebenen oder selbst gewählten zentralen Aspekten in wesentlichen Zügen ein Konzept oder eine eigene Produktion ohne anschließende Erläuterung skizzieren",
+  easy:"Nach einer Analyse ein Konzept oder eine eigene Produktion in wesentlichen Zügen skizzieren – ohne sie anschließend zu erläutern.",
+  kern:"Du skizzierst nach der Analyse einer Vorlage in wesentlichen Zügen ein Konzept oder eine eigene Produktion (z. B. Regiekonzept, Gegenentwurf, Gliederung einer Rede). Eine anschließende Erläuterung wird nicht verlangt.",
+  schritte:[
+    "Die Vorlage <strong>analysieren</strong> und die <strong>zentralen Aspekte</strong> bestimmen (vorgegeben oder selbst gewählt).",
+    "Das Ziel des Entwurfs klären: Was soll entstehen (Konzept, Szene, Gegentext, Inszenierungsidee)?",
+    "Die <strong>wesentlichen Züge</strong> festlegen: Aufbau, Schwerpunkte, Gestaltungsmittel.",
+    "Den Entwurf knapp und übersichtlich skizzieren (Stichpunkte oder kurzer Text sind möglich, wenn die Aufgabe es zulässt).",
+    "Keine Erläuterung anhängen – der Entwurf muss aus sich heraus verständlich sein."
+  ],
+  produkt:"Knappe, gut strukturierte Skizze eines Konzepts oder einer Produktion; die zentralen Aspekte sind erkennbar umgesetzt.",
+  wend:["Bühnenbild: …","Aufbau der Rede: 1. Einstieg mit … 2. …","Die Figur tritt … auf und …"],
+  fehler:["Zu detailliert – statt Skizze ein vollständiger Text.","Zentrale Aspekte der Vorlage nicht berücksichtigt.","Eine lange Begründung anhängen, die nicht verlangt ist."],
+  abgr:[["gestalten","Gestalten verlangt einen ausgearbeiteten eigenen Text; Entwerfen nur ein Konzept in wesentlichen Zügen."]],
+  bsp:"Entwerfen Sie ein Konzept für die Inszenierung der Szene „Freies Feld“."
+}
+];
+
+/* Abituraufgabenarten (Bildungsstandards / gemeinsamer Abituraufgabenpool, ergänzt um die gestaltende Interpretation) */
+const ARTEN = [
+  {t:"Interpretation literarischer Texte", ops:["interpretieren","analysieren","charakterisieren","einordnen","vergleichen","beziehung"],
+   d:"Epischer, dramatischer oder lyrischer Text, oft mit einem zweiten Text oder einer Zusatzaufgabe. Kern: Analyse und Gesamtdeutung, häufig ergänzt um Vergleich oder Einordnung.",
+   bau:["Einleitung mit Deutungshypothese","Analyse von Inhalt, Aufbau, Figuren, Sprache, Form","Deutung, ggf. Kontext","Weiterführende Teilaufgabe (Vergleich, Einordnung)","Schluss: Gesamtdeutung"]},
+  {t:"Analyse pragmatischer Texte", ops:["analysieren","zusammenfassen","darstellen","beurteilen","pruefen"],
+   d:"Sachtext (Kommentar, Rede, Essay, wissenschaftlicher Text). Kern: Argumentation, Intention und sprachliche Mittel untersuchen, oft mit einer beurteilenden Teilaufgabe.",
+   bau:["Einleitung mit Basissatz","Gedankengang und Argumentationsstruktur","Sprachliche Mittel und ihre Funktion","Intention und Adressaten","Teilaufgabe: Beurteilung, Prüfung"]},
+  {t:"Erörterung literarischer Texte", ops:["eroertern","auseinandersetzen","pruefen","analysieren"],
+   d:"Ausgangspunkt ist eine These zu einem literarischen Werk. Kern: These erfassen, am Werk prüfen und abwägend zu einem Urteil kommen.",
+   bau:["These erfassen und erläutern","Argumente aus dem Werk für und gegen die These","Abwägung","Urteil"]},
+  {t:"Erörterung pragmatischer Texte", ops:["eroertern","analysieren","zusammenfassen","stellung","auseinandersetzen"],
+   d:"Sachtext als Ausgangspunkt. Kern: Position und Argumentation des Textes erfassen, dann eigene Argumentation entwickeln und urteilen.",
+   bau:["Analyse/Wiedergabe der Position","Streitfrage","Argumente und Gegenargumente mit Materialbezug","Urteil"]},
+  {t:"Materialgestütztes Verfassen informierender Texte", ops:["verfassen"],
+   d:"Mehrere Materialien (Texte, Grafiken) werden ausgewertet und zu einem informierenden Text für bestimmte Leser verarbeitet (z. B. Lexikonartikel, Informationsbroschüre).",
+   bau:["Schreibsituation klären","Materialien auswerten","Gliederung nach Sachaspekten","Sachlich und adressatengerecht schreiben"]},
+  {t:"Materialgestütztes Verfassen argumentierender Texte", ops:["verfassen","bewerten","stellung"],
+   d:"Mehrere Materialien werden ausgewertet und zu einem argumentierenden Text verarbeitet (z. B. Kommentar, Leserbrief, Rede).",
+   bau:["Schreibsituation klären","Position festlegen","Argumente aus dem Material auswählen und gewichten","Adressatengerecht überzeugen"]},
+  {t:"Gestaltende Interpretation", ops:["gestalten","entwerfen","analysieren","interpretieren"],
+   d:"In Niedersachsen traditionell verankert: Auf der Grundlage einer Analyse entsteht ein eigener Text zur Vorlage (innerer Monolog, Brief, Dialog), oft mit Erläuterung der Gestaltung.",
+   bau:["Vorlage analysieren","Vorgaben klären (Textsorte, Zeitpunkt, Perspektive)","Stimmigen Text schreiben","Ggf. Gestaltungsentscheidungen erläutern"]}
+];
+
+/* ============================================================
+   AUFGABEN VERSTEHEN – Daten
+   Schlüsselwörter (kw) sind reguläre Ausdrücke in „normalisierter“
+   Schreibung: klein, ä→ae, ö→oe, ü→ue, ß→ss.
+   Ein Kriterium gilt als erkannt, wenn eines seiner Muster passt.
+   opt:true = Zusatzpunkt, zählt nicht für „vollständig“.
+   ============================================================ */
+const K = {
+  einl:{t:"Einleitung mit Basisinformationen (Autor, Titel, Textsorte, Thema)",kw:["einleitung","basissatz","\\bautor","\\btitel","textsorte","\\bthema","einfuehr","entstehung","erscheinungs"],h:"Womit beginnt dein Text? Welche Angaben braucht der Leser zuerst?"},
+  hyp:{t:"Deutungshypothese formulieren",kw:["hypothese","deutungsthese","erste deutung","vermutung","arbeitsthese","interpretationsthese","erster eindruck"],h:"Was vermutest du nach dem ersten Lesen über den Sinn – und wo hältst du das fest?"},
+  inhalt:{t:"Inhalt bzw. Aufbau knapp darstellen",kw:["inhalt","aufbau","gliedern","gliederung","handlung","abschnitt","verlauf","struktur","strophe"],h:"Was muss der Leser über Inhalt und Aufbau wissen, bevor du ins Detail gehst?"},
+  sprache:{t:"Sprache und Form untersuchen (Mittel, Wortwahl, Satzbau)",kw:["sprach","stilmittel","rhetorisch","wortwahl","satzbau","metapher","\\bbild","\\bmittel","\\bform","\\breim","metrum","\\bstil"],h:"Woran genau zeigt sich die Gestaltung des Textes?"},
+  funktion:{t:"Funktion bzw. Wirkung der Mittel erklären",kw:["funktion","wirkung","\\bwirk","bewirk","zweck","\\bwozu","effekt","verdeutlich","unterstreich"],h:"Reicht es, ein Mittel zu benennen? Was fehlt noch?"},
+  belege:{t:"Aussagen am Text belegen (Zitate, Zeilenangaben)",kw:["zitat","zitier","beleg","textstelle","\\bzeile","\\bvers","textnah","nachweis","textbezug","\\bstelle"],h:"Wie zeigst du, dass deine Aussagen wirklich im Text stehen?"},
+  deutung:{t:"Ergebnisse deuten und zu einer Gesamtdeutung kommen",kw:["\\bdeut","interpret","\\bsinn","bedeut","gesamtaussage","aussage des (textes|gedichts)","botschaft"],h:"Was bedeuten deine Beobachtungen für den Sinn des Ganzen?"},
+  kontext:{t:"Kontextwissen einbeziehen (Epoche, Werk, Zeit)",kw:["kontext","epoche","hintergrund","zeitgeschicht","historisch","biograf","vormaerz","sturm und drang","aufklaerung","romantik","realismus","gesamtwerk","entstehungszeit"],h:"Welches Wissen über Zeit, Epoche oder Werk könnte helfen?"},
+  schluss:{t:"Schluss: Ergebnisse bündeln",kw:["\\bschluss","fazit","ergebnis","zusammenfass","abschliess","buendel","resuemee","am ende"],h:"Wie endet dein Text?"},
+  urteil:{t:"Eigenes, begründetes Urteil formulieren",kw:["urteil","wertung","eigene meinung","meine meinung","eigene position","eigene sicht","einschaetz","stellung bezieh","position bezieh","entscheid","fazit"],h:"Wozu kommst du am Ende selbst?"},
+  kriterien:{t:"Kriterien bzw. Maßstäbe offenlegen",kw:["kriteri","massstab","massstaeb","gesichtspunkt","\\bnorm","messen","anhand"],h:"Woran misst du dein Urteil?"},
+  abwaegen:{t:"Argumente für und gegen abwägen",kw:["\\bpro\\b","contra","kontra","gegenargument","abwaeg","einerseits","andererseits","dafuer","dagegen","fuer und gegen","beide seiten","gegenposition","einwand"],h:"Betrachtest du nur eine Seite?"},
+  argumente:{t:"Argumente ausführen (Behauptung, Begründung, Beispiel)",kw:["argument","begruend","beispiel","behauptung"],h:"Wie baust du ein einzelnes Argument auf?"},
+  material:{t:"Inhalte des Materials bzw. Ausgangstextes aufgreifen",kw:["material","\\bm ?\\d","quelle","grafik","statistik","ausgangstext","artikel","aufgreif","position des (autors|textes)"],h:"Welche Rolle spielt die Vorlage in deinem Text?"},
+  adressat:{t:"Adressatengerecht schreiben (Leser, Textsorte, Ziel)",kw:["adressat","\\bleser","zielgruppe","publikum","schreibsituation","schreibanlass","schuelerzeitung","mitschueler","\\bzweck","\\bziel"],h:"Für wen schreibst du – und mit welchem Ziel?"},
+  sachlich:{t:"In eigenen Worten, sachlich, im Präsens, ohne Wertung",kw:["eigene(n)? worte","praesens","sachlich","ohne wertung","neutral","nicht werten","keine wertung","indirekte rede","konjunktiv","ohne meinung","keine meinung","objektiv"],h:"In welcher Haltung und Zeitform schreibst du hier?"},
+  verdichten:{t:"Auf das Wesentliche verdichten",kw:["wesentlich","\\bkern","kurz","knapp","verdicht","weglass","unwichtig","komprim","wichtigste"],h:"Was passiert mit Einzelheiten und Beispielen?"},
+  gemeinsam:{t:"Gemeinsamkeiten und Unterschiede herausarbeiten",kw:["gemeinsam","unterschied","aehnlich","gegenueberstell","im gegensatz","\\bwaehrend","\\bbeide"],h:"Was genau suchst du beim Vergleichen?"},
+  aspekte:{t:"Vergleichsaspekte benennen und aspektweise vergleichen",kw:["aspekt","gesichtspunkt","kriteri","kategorie","punkt fuer punkt"],h:"Nach welchen Gesichtspunkten vergleichst du?"},
+  gewichten:{t:"Ergebnis gewichten (Was überwiegt?)",kw:["gewicht","ueberwieg","abwaeg","insgesamt","entscheidend","eher"],h:"Bleibt es bei einer Liste – oder gibt es ein Ergebnis?"},
+  stimmig:{t:"Stimmig zur Vorlage schreiben (Figur, Situation, Sprache)",kw:["stimmig","passend","\\bpass","sprache der figur","plausib","widerspruchsfrei","wissensstand","perspektive","ich-form","ich form","was sie weiss","was er weiss"],h:"Woran misst sich, ob dein Text „funktioniert“?"},
+  textsorte:{t:"Merkmale der geforderten Textsorte beachten",kw:["textsorte","merkmal","innere(r|n)? monolog","\\bbrief","tagebuch","anrede","datum","gedankenstrom","fragen an sich"],h:"Wie sieht ein innerer Monolog (bzw. die Textsorte) typischerweise aus?"},
+  analyse0:{t:"Vorlage zuerst analysieren",kw:["analys","untersuch","vorlage","erschliess","genau lesen","szene lesen"],h:"Womit fängst du an, bevor du selbst schreibst?"},
+  these:{t:"Die These bzw. Aussage in eigenen Worten wiedergeben",kw:["these","aussage","behauptung","klaeren","umformulier","gemeint","verstehen"],h:"Worum geht es in der Aussage überhaupt genau?"},
+  befunde:{t:"Stützende und widersprechende Befunde darlegen",kw:["stuetz","widersprech","dafuer","dagegen","bestaetig","spricht fuer","spricht gegen","widerleg","einschraenk"],h:"Suchst du nur Bestätigung?"},
+  gueltig:{t:"Klares Ergebnis zur Gültigkeit (trifft zu, teilweise, nicht)",kw:["trifft","zutreff","gueltig","teilweise","eingeschraenkt","\\bstimmt","ergebnis","fazit"],h:"Wie lautet am Ende die Antwort auf die Frage „Stimmt das?“"},
+  beispiele:{t:"Zusätzliche Informationen und Beispiele heranziehen",kw:["beispiel","veranschaulich","zusaetzlich","hintergrund","wissen","information"],h:"Womit machst du die These anschaulich?"},
+  eigensch:{t:"Eigenschaften erschließen (Wesen, Verhalten, Denken)",kw:["eigenschaft","charakter","\\bwesen","verhalten","eigenart","typisch","denken","einstellung","haltung"],h:"Was willst du über die Figur am Ende sagen können?"},
+  fremdselbst:{t:"Selbst-/Fremdcharakterisierung und Sprache der Figur",kw:["fremd","selbstcharakter","andere figuren","andere ueber","sprache","redeweise","wie er spricht","wie sie spricht","was er sagt","was sie sagt","aeusserung"],h:"Woher bekommst du Informationen über eine Figur?"},
+  werte:{t:"Eigene Werte/Normen offenlegen, persönliche Wertung",kw:["\\bwert","\\bnorm","persoenlich","ich-form","meine sicht","subjektiv","menschenwuerde","moral","ethi"],h:"Worauf stützt sich eine persönliche Wertung?"},
+  intention:{t:"Intention und Adressaten des Textes berücksichtigen",kw:["intention","absicht","adressat","publikum","zuhoerer","ueberzeug","appell","wirkung auf"],h:"Was will der Text bei wem erreichen?"},
+  argstr:{t:"Gedankengang bzw. Argumentationsstruktur herausarbeiten",kw:["gedankengang","argumentation","these","argument","aufbau","struktur","position"],h:"Wie ist der Text inhaltlich aufgebaut?"},
+  verh:{t:"Beziehung benennen (bestätigt, ergänzt, widerspricht)",kw:["bestaetig","ergaenz","widersprech","\\bstuetz","verbind","beziehung","zusammenhang","erweitert","relativier"],h:"Wie verhalten sich die beiden Größen zueinander?"},
+  verorten:{t:"Stelle im Handlungsverlauf verorten (davor, danach)",kw:["davor","danach","vorher","nachher","zuvor","handlungsverlauf","handlungszusammenhang","im verlauf","wendepunkt","hoehepunkt","vorangehend","folgend"],h:"Was passiert vor und nach der Szene?"},
+  begr:{t:"Die Einordnung begründen",kw:["begruend","\\bweil","\\bdenn\\b","deshalb","daran erkennbar","zeigt sich","belegen"],h:"Reicht eine bloße Zuordnung?"},
+  konzept:{t:"Konzept in wesentlichen Zügen skizzieren, ohne Erläuterung",kw:["konzept","skizz","stichpunkt","\\bgrob","ohne erlaeuter","keine erlaeuter","ueberblick","wesentliche(n)? zuege"],h:"Wie ausführlich muss ein Entwurf sein – und brauchst du eine Begründung?"},
+  diff:{t:"Differenziert urteilen (teils – teils, Bedingungen)",kw:["differenz","teilweise","einerseits","andererseits","zum teil","unter bestimmten","einschraenk","aber auch","sowohl"],h:"Ist die Antwort nur „ja“ oder „nein“?"},
+  position:{t:"Position bzw. These des Autors benennen",kw:["position","\\bthese","meinung des","auffassung","standpunkt","vertritt","hauptaussage","kernaussage"],h:"Was will der Autor eigentlich sagen?"},
+  gliederung:{t:"Aufbau wählen (dialektisch oder linear; Einleitung – Hauptteil – Schluss)",kw:["gliederung","dialektisch","linear","einleitung","hauptteil","steigernd","sanduhr","ping-?pong","aufbau"],h:"Wie ordnest du die Argumente an?"},
+  linear:{t:"Linear, in der Reihenfolge des Textes",kw:["reihenfolge","linear","der reihe nach","nacheinander","im verlauf","chronolog","textverlauf"],h:"In welcher Reihenfolge gibst du wieder?"}
+};
+
+const TASKS = [
+ {
+  "lv": 1,
+  "ctx": "Pragmatischer Text: Kommentar „Schluss mit dem Dauerscrollen“ aus einer Tageszeitung (2025)",
+  "text": "Fassen Sie den Kommentar zusammen.",
+  "ops": [
+   "zusammenfassen"
+  ],
+  "crit": [
+   "einl",
+   "position",
+   "verdichten",
+   "sachlich"
+  ],
+  "plan": [
+   "Basissatz: Autor, Titel, Textsorte, Erscheinungsort und -jahr, Thema.",
+   "Position bzw. Hauptthese des Autors benennen.",
+   "Die wichtigsten Argumente knapp und in sinnvoller Ordnung zusammenfassen – Beispiele und Einzelheiten weglassen.",
+   "Durchgehend sachlich, im Präsens, in eigenen Worten und in indirekter Rede schreiben, ohne eigene Wertung."
+  ]
+ },
+ {
+  "lv": 1,
+  "ctx": "Pragmatischer Text: Glosse über Sprachnachrichten",
+  "text": "Nennen Sie drei sprachliche Mittel, mit denen der Autor Humor erzeugt.",
+  "ops": [
+   "nennen"
+  ],
+  "crit": [
+   {
+    "t": "Genau drei Mittel aufführen",
+    "kw": [
+     "\\bdrei\\b",
+     "\\b3\\b"
+    ],
+    "h": "Wie viele Angaben sind verlangt?"
+   },
+   {
+    "t": "Mittel mit dem Fachbegriff bezeichnen",
+    "kw": [
+     "fachbegriff",
+     "fachsprach",
+     "bezeichn",
+     "\\bbegriff",
+     "stilmittel",
+     "rhetorische"
+    ],
+    "h": "Wie benennst du ein sprachliches Mittel korrekt?"
+   },
+   {
+    "t": "Mit Zeilenangabe bzw. Textstelle",
+    "kw": [
+     "\\bzeile",
+     "\\bz\\.",
+     "textstelle",
+     "\\bstelle",
+     "beleg"
+    ],
+    "h": "Wie findet der Leser das Mittel im Text?"
+   },
+   {
+    "t": "Nicht erklären oder deuten",
+    "kw": [
+     "nicht erklaer",
+     "ohne erklaer",
+     "keine erklaer",
+     "nicht deut",
+     "ohne deut",
+     "keine deut",
+     "ohne kommentar",
+     "nur nennen",
+     "nur aufzaehl",
+     "nicht begruend",
+     "keine begruend",
+     "kein kommentar",
+     "nicht interpret"
+    ],
+    "h": "Was gehört beim Operator „nennen“ ausdrücklich nicht dazu?"
+   }
+  ],
+  "plan": [
+   "Genau drei Mittel aufführen, z. B. Übertreibung, Wortspiel, Ironie.",
+   "Jedes Mittel mit dem Fachbegriff und der Zeilenangabe bzw. einem kurzen Zitat angeben.",
+   "Knapp als Aufzählung oder in einem Satz – keine Erklärung, keine Deutung."
+  ]
+ },
+ {
+  "lv": 1,
+  "ctx": "Georg Büchner: Woyzeck, Szene „Beim Doktor“",
+  "text": "Beschreiben Sie die Situation, in der sich Woyzeck zu Beginn der Szene befindet.",
+  "ops": [
+   "beschreiben"
+  ],
+  "crit": [
+   {
+    "t": "Situation darstellen: Ort, beteiligte Figuren, Anlass",
+    "kw": [
+     "\\bort\\b",
+     "\\braum",
+     "\\bfigur",
+     "anwesend",
+     "situation",
+     "anlass",
+     "\\bwo\\b",
+     "\\bwer\\b",
+     "doktor"
+    ],
+    "h": "Welche W-Fragen klärt eine Situationsbeschreibung?"
+   },
+   {
+    "t": "Sinnvolle Ordnung (z. B. zeitlich oder vom Allgemeinen zum Besonderen)",
+    "kw": [
+     "reihenfolge",
+     "ordnung",
+     "zuerst",
+     "chronolog",
+     "der reihe nach",
+     "nacheinander",
+     "struktur",
+     "geordnet"
+    ],
+    "h": "Wie verhinderst du, dass die Beschreibung durcheinandergeht?"
+   },
+   "sachlich",
+   "belege"
+  ],
+  "plan": [
+   "Ort und Zeitpunkt der Szene angeben.",
+   "Die anwesenden Figuren und den Anlass des Gesprächs nennen.",
+   "Woyzecks Lage und Verhalten zu Beginn genau darstellen.",
+   "In sinnvoller Reihenfolge, sachlich und im Präsens schreiben; Aussagen mit Zeilenangaben belegen, keine Deutung („das zeigt, dass …“)."
+  ]
+ },
+ {
+  "lv": 2,
+  "ctx": "Georg Büchner: Woyzeck, Szene „Beim Hauptmann“",
+  "text": "Charakterisieren Sie den Hauptmann in der vorliegenden Szene.",
+  "ops": [
+   "charakterisieren"
+  ],
+  "crit": [
+   {
+    "t": "Figur einführen (Stand, soziale Rolle, Stellung zu Woyzeck)",
+    "kw": [
+     "\\bstand\\b",
+     "\\brolle",
+     "beruf",
+     "offizier",
+     "stellung",
+     "sozial",
+     "vorgesetzt",
+     "hierarchie"
+    ],
+    "h": "Was muss man über die Figur vorab wissen?"
+   },
+   "eigensch",
+   "fremdselbst",
+   "belege",
+   {
+    "t": "Gesamtbild bzw. Funktion der Figur formulieren",
+    "kw": [
+     "gesamtbild",
+     "insgesamt",
+     "funktion",
+     "fazit",
+     "zusammenfass",
+     "\\bschluss"
+    ],
+    "h": "Womit endet eine Charakterisierung?"
+   }
+  ],
+  "plan": [
+   "Einleitung: Figur, Werk, Autor, Rolle des Hauptmanns.",
+   "Stellung und Lebensumstände darstellen (Offizier, Vorgesetzter Woyzecks).",
+   "Eigenschaften aus Verhalten, Sprache und Denken ableiten (Moralpredigten, Langeweile, Angst vor der Zeit, gespreizte Sprache) – jeweils mit Zitat belegt.",
+   "Selbstbild und Fremdbild unterscheiden.",
+   "Schluss: Gesamtbild und Funktion der Figur (z. B. Vertreter einer leeren bürgerlichen Moral)."
+  ]
+ },
+ {
+  "lv": 2,
+  "ctx": "Pragmatischer Text: Rede einer Abgeordneten zur Klimapolitik vor dem Landtag",
+  "text": "Analysieren Sie die Rede unter besonderer Berücksichtigung der sprachlichen Mittel.",
+  "ops": [
+   "analysieren"
+  ],
+  "crit": [
+   "einl",
+   "argstr",
+   "sprache",
+   "funktion",
+   "intention",
+   "belege",
+   {
+    "t": "Schwerpunkt auf den vorgegebenen Aspekt legen",
+    "kw": [
+     "schwerpunkt",
+     "besonder",
+     "fokus",
+     "vor allem",
+     "\\baspekt",
+     "hauptsaechlich"
+    ],
+    "h": "Was bedeutet „unter besonderer Berücksichtigung“?"
+   }
+  ],
+  "plan": [
+   "Einleitung: Rednerin, Anlass, Datum, Ort, Thema, Adressaten.",
+   "Gedankengang und Argumentationsstruktur knapp darstellen.",
+   "Schwerpunkt: sprachliche Mittel (Wortwahl, rhetorische Figuren, Satzbau, Appelle) – jeweils mit Beleg und Funktion.",
+   "Intention und Wirkung auf die Zuhörer herausarbeiten.",
+   "Schluss: Ergebnisse bündeln und auf die Wirkung der Rede beziehen."
+  ]
+ },
+ {
+  "lv": 2,
+  "ctx": "Johann Wolfgang Goethe: „Willkommen und Abschied“ (1771, überarbeitet 1789)",
+  "text": "Interpretieren Sie das Gedicht.",
+  "ops": [
+   "interpretieren"
+  ],
+  "crit": [
+   "einl",
+   "hyp",
+   "inhalt",
+   "sprache",
+   "funktion",
+   "belege",
+   "deutung",
+   {
+    "opt": true,
+    "t": "Kontext einbeziehen (Sturm und Drang, Erlebnislyrik)",
+    "kw": [
+     "kontext",
+     "epoche",
+     "sturm und drang",
+     "erlebnislyrik",
+     "biograf",
+     "friederike",
+     "hintergrund"
+    ],
+    "h": "Welche Epoche prägt das Gedicht?"
+   }
+  ],
+  "plan": [
+   "Einleitung: Autor, Titel, Entstehung, Gedichtform, Thema; Deutungshypothese.",
+   "Inhalt und Aufbau: Ritt durch die Nacht, Begegnung, Abschied.",
+   "Analyse: lyrisches Ich, Naturbilder (Personifikationen), Metrum, Reim, Satzbau – jeweils mit Zitat bzw. Versangabe und Funktion.",
+   "Deutung: Bedeutung von Liebe, Natur und Gefühl; Hypothese prüfen.",
+   "Kontext: Sturm und Drang, Erlebnislyrik.",
+   "Schluss: Gesamtdeutung."
+  ]
+ },
+ {
+  "lv": 2,
+  "ctx": "Goethe: „Mailied“ und Joseph von Eichendorff: „Mondnacht“",
+  "text": "Vergleichen Sie die Darstellung der Natur in beiden Gedichten.",
+  "ops": [
+   "vergleichen"
+  ],
+  "crit": [
+   {
+    "t": "Beide Gedichte knapp vorstellen",
+    "kw": [
+     "einleitung",
+     "\\bbeide gedichte",
+     "vorstell",
+     "\\bautor",
+     "\\btitel",
+     "epoche"
+    ],
+    "h": "Was muss der Leser über beide Texte wissen?"
+   },
+   "aspekte",
+   "gemeinsam",
+   "belege",
+   "gewichten",
+   {
+    "opt": true,
+    "t": "Unterschiede erklären (Sturm und Drang – Romantik)",
+    "kw": [
+     "sturm und drang",
+     "romantik",
+     "epoche",
+     "kontext"
+    ],
+    "h": "Woher könnten die Unterschiede kommen?"
+   }
+  ],
+  "plan": [
+   "Einleitung: beide Gedichte mit Autor, Titel, Entstehung, Thema.",
+   "Vergleichsaspekte benennen: Naturbild, Verhältnis lyrisches Ich – Natur, Sprache und Bilder, Stimmung.",
+   "Aspektweise vergleichen: Gemeinsamkeiten und Unterschiede mit Belegen.",
+   "Ergebnis gewichten: Was überwiegt?",
+   "Unterschiede mit den Epochen (Sturm und Drang, Romantik) erklären."
+  ]
+ },
+ {
+  "lv": 2,
+  "ctx": "Georg Büchner: Woyzeck, Szene „Freies Feld“",
+  "text": "Ordnen Sie die Szene in den Handlungszusammenhang des Dramas ein.",
+  "ops": [
+   "einordnen"
+  ],
+  "crit": [
+   "verorten",
+   {
+    "t": "Inhalt der Szene knapp wiedergeben",
+    "kw": [
+     "inhalt",
+     "geschieht",
+     "handlung der szene",
+     "szene zeigt",
+     "worum",
+     "passiert"
+    ],
+    "h": "Was muss man über die Szene selbst wissen?"
+   },
+   {
+    "t": "Bedeutung bzw. Funktion der Szene für das Drama",
+    "kw": [
+     "funktion",
+     "bedeut",
+     "\\brolle",
+     "wendepunkt",
+     "vorausdeut",
+     "\\bfolge",
+     "ausloes"
+    ],
+    "h": "Warum steht die Szene genau an dieser Stelle?"
+   },
+   "begr"
+  ],
+  "plan": [
+   "Inhalt der Szene knapp wiedergeben.",
+   "Darstellen, was vor der Szene geschieht und zu dieser Situation geführt hat.",
+   "Darstellen, was sich aus der Szene im weiteren Verlauf ergibt.",
+   "Funktion der Szene benennen (z. B. Vorausdeutung, Steigerung, Wendepunkt).",
+   "Die Einordnung begründen – Szene und Gesamtwerk verbinden."
+  ]
+ },
+ {
+  "lv": 2,
+  "ctx": "Pragmatischer Text: Essay „Die Macht der Gewohnheit“",
+  "text": "1. Geben Sie die Position der Autorin wieder.\n2. Erläutern Sie ihre zentrale These an einem selbst gewählten Beispiel.",
+  "ops": [
+   "wiedergeben",
+   "erlaeutern"
+  ],
+  "crit": [
+   "position",
+   "linear",
+   "sachlich",
+   "these",
+   "beispiele",
+   {
+    "t": "Beispiel ausdrücklich mit der These verknüpfen",
+    "kw": [
+     "verknuepf",
+     "rueckbezug",
+     "\\bbezug",
+     "verbind",
+     "zusammenhang",
+     "\\bzeigt"
+    ],
+    "h": "Steht das Beispiel einfach nur da?"
+   }
+  ],
+  "plan": [
+   "Teil 1: Position und Gedankengang in der Reihenfolge des Textes, in eigenen Worten, sachlich und in indirekter Rede.",
+   "Teil 2: zentrale These benennen und in eigenen Worten klären.",
+   "Zusatzinformationen heranziehen (Begriffe, Hintergründe).",
+   "Ein eigenes, passendes Beispiel ausführen.",
+   "Beispiel und These ausdrücklich verbinden: Was zeigt das Beispiel?"
+  ]
+ },
+ {
+  "lv": 3,
+  "ctx": "Georg Büchner: Woyzeck (gesamtes Drama)",
+  "text": "Überprüfen Sie die These, Woyzeck sei allein ein Opfer seiner sozialen Umstände.",
+  "ops": [
+   "pruefen"
+  ],
+  "crit": [
+   "these",
+   "kriterien",
+   "befunde",
+   "belege",
+   "gueltig",
+   {
+    "t": "Andere Ursachen bedenken (Eifersucht, Wahn, eigene Verantwortung)",
+    "kw": [
+     "eifersucht",
+     "\\bwahn",
+     "psych",
+     "verantwort",
+     "eigene schuld",
+     "andere ursache",
+     "\\ballein\\b",
+     "ausschliesslich"
+    ],
+    "h": "Achte auf das Wort „allein“ in der These."
+   }
+  ],
+  "plan": [
+   "These in eigenen Worten wiedergeben und das Wort „allein“ hervorheben.",
+   "Kriterien nennen (soziale Lage, Abhängigkeit, psychischer Zustand, eigene Entscheidungen).",
+   "Befunde am Text belegen, die die These stützen: Armut, Ausbeutung durch Hauptmann und Doktor, Demütigung durch den Tambourmajor.",
+   "Befunde, die widersprechen bzw. ergänzen: Eifersucht, Wahnvorstellungen, Mord als eigene Tat.",
+   "Ergebnis: Die These trifft zu einem großen Teil zu, ist aber wegen „allein“ einzuschränken."
+  ]
+ },
+ {
+  "lv": 3,
+  "ctx": "Georg Büchner: Woyzeck, Szene „Beim Doktor“",
+  "text": "Beurteilen Sie das Verhalten des Doktors gegenüber Woyzeck.",
+  "ops": [
+   "beurteilen"
+  ],
+  "crit": [
+   {
+    "t": "Verhalten des Doktors zunächst darstellen",
+    "kw": [
+     "verhalten",
+     "darstell",
+     "experiment",
+     "erbsen",
+     "behandel",
+     "umgang",
+     "was er tut"
+    ],
+    "h": "Was muss geklärt sein, bevor man urteilt?"
+   },
+   "kriterien",
+   "belege",
+   "urteil",
+   {
+    "opt": true,
+    "t": "Sachlich urteilen (nicht bloß persönliche Empörung)",
+    "kw": [
+     "sachlich",
+     "nachvollziehbar",
+     "objektiv",
+     "nicht nur meinung",
+     "begruendet"
+    ],
+    "h": "Worin unterscheidet sich beurteilen von bewerten?"
+   }
+  ],
+  "plan": [
+   "Verhalten des Doktors darstellen (Erbsendiät, Behandlung als Versuchsobjekt, Zurechtweisung).",
+   "Kriterien offenlegen: ärztliche Verantwortung, Achtung der Menschenwürde, wissenschaftliche Redlichkeit.",
+   "Verhalten an jedem Kriterium messen und mit Textstellen belegen.",
+   "Sachliches, begründetes Urteil formulieren."
+  ]
+ },
+ {
+  "lv": 3,
+  "ctx": "Georg Büchner: Woyzeck, Szene „Beim Doktor“",
+  "text": "Bewerten Sie die Experimente des Doktors aus heutiger Sicht.",
+  "ops": [
+   "bewerten"
+  ],
+  "crit": [
+   {
+    "t": "Experimente kurz darstellen",
+    "kw": [
+     "experiment",
+     "erbsen",
+     "versuch",
+     "darstell"
+    ],
+    "h": "Worüber genau wertest du?"
+   },
+   "werte",
+   "urteil",
+   {
+    "t": "Heutige Maßstäbe einbeziehen (Forschungsethik, Einwilligung, Menschenrechte)",
+    "kw": [
+     "\\bheute",
+     "heutig",
+     "ethik",
+     "menschenrecht",
+     "einwillig",
+     "forschung",
+     "gegenwart",
+     "aktuell"
+    ],
+    "h": "Was heißt „aus heutiger Sicht“?"
+   }
+  ],
+  "plan": [
+   "Die Experimente knapp darstellen.",
+   "Eigene Werte bzw. heutige Normen offenlegen (Menschenwürde, freiwillige Einwilligung, Forschungsethik).",
+   "Die Experimente daran messen.",
+   "Ein deutlich persönliches, begründetes Urteil formulieren (Ich-Form erlaubt)."
+  ]
+ },
+ {
+  "lv": 3,
+  "ctx": "Aussage aus einer Diskussion: „Klassiker gehören nicht mehr in den Deutschunterricht.“",
+  "text": "Nehmen Sie Stellung zu dieser Aussage.",
+  "ops": [
+   "stellung"
+  ],
+  "crit": [
+   "these",
+   "diff",
+   "argumente",
+   {
+    "t": "Mit Beispielen (Werke, eigene Erfahrungen) untermauern",
+    "kw": [
+     "beispiel",
+     "\\bwerk",
+     "erfahrung",
+     "\\betwa\\b",
+     "z\\.? ?b",
+     "woyzeck",
+     "faust"
+    ],
+    "h": "Womit stützt du deine Sicht konkret?"
+   },
+   "urteil"
+  ],
+  "plan": [
+   "Die Aussage kurz wiedergeben und klären, was mit „Klassiker“ gemeint ist.",
+   "Differenzieren: Wo hat die Aussage recht, wo nicht?",
+   "Die eigene Position mit Argumenten und Beispielen (Werke, eigene Erfahrungen) begründen.",
+   "Wertendes Fazit, das die Differenzierung aufgreift."
+  ]
+ },
+ {
+  "lv": 3,
+  "ctx": "Pragmatischer Text: Zeitungsartikel „Handy weg – Konzentration her?“",
+  "text": "Erörtern Sie ausgehend von dem Text die Frage, ob ein Handyverbot an Schulen sinnvoll ist.",
+  "ops": [
+   "eroertern"
+  ],
+  "crit": [
+   "material",
+   {
+    "t": "Streitfrage formulieren",
+    "kw": [
+     "streitfrage",
+     "fragestellung",
+     "\\bfrage\\b",
+     "\\bob\\b"
+    ],
+    "h": "Welche Frage steht im Zentrum?"
+   },
+   "gliederung",
+   "abwaegen",
+   "argumente",
+   "urteil"
+  ],
+  "plan": [
+   "Einleitung: Hinführung zum Thema und Streitfrage formulieren.",
+   "Position und zentrale Argumente des Artikels knapp darstellen.",
+   "Hauptteil in erkennbarer Gliederung (dialektisch oder linear): Argumente und Gegenargumente ausführen (Behauptung – Begründung – Beispiel) und gewichten; Argumente des Artikels aufgreifen.",
+   "Schluss: begründetes Urteil, ggf. Kompromiss."
+  ]
+ },
+ {
+  "lv": 3,
+  "ctx": "Materialien M1–M4: Umfrage, Interview, Zeitungsbericht, Grafik zum Thema „Vier-Tage-Woche an Schulen“",
+  "text": "Verfassen Sie auf der Grundlage der Materialien einen Kommentar für die Schülerzeitung.",
+  "ops": [
+   "verfassen"
+  ],
+  "crit": [
+   "adressat",
+   "material",
+   {
+    "t": "Merkmale eines Kommentars (Überschrift, klare Meinung, Appell)",
+    "kw": [
+     "ueberschrift",
+     "kommentar",
+     "appell",
+     "\\btitel",
+     "einstieg",
+     "merkmal",
+     "textsorte"
+    ],
+    "h": "Woran erkennt man einen Kommentar?"
+   },
+   {
+    "t": "Materialinhalte verarbeiten statt abschreiben",
+    "kw": [
+     "eigene(n)? worte",
+     "verarbeit",
+     "nicht abschreib",
+     "auswaehl",
+     "relevan",
+     "filter",
+     "\\bgewicht"
+    ],
+    "h": "Wie gehst du mit den Materialien beim Schreiben um?"
+   },
+   {
+    "t": "Eine eigene Position vertreten",
+    "kw": [
+     "position",
+     "meinung",
+     "standpunkt",
+     "\\bthese",
+     "stellung"
+    ],
+    "h": "Was unterscheidet einen Kommentar von einem Bericht?"
+   }
+  ],
+  "plan": [
+   "Passende Überschrift und ein Einstieg, der die Mitschüler anspricht.",
+   "Eigene Position deutlich machen.",
+   "Argumente und Zahlen aus den Materialien auswählen und in eigenen Worten in den Text einbauen – nicht abschreiben.",
+   "Adressatengerecht schreiben (Schülerzeitung, Mitschüler als Leser) und die Merkmale eines Kommentars beachten.",
+   "Schluss mit Fazit oder Appell."
+  ]
+ },
+ {
+  "lv": 3,
+  "ctx": "Georg Büchner: Woyzeck, Szene „Mariens Kammer“ (Bibelszene)",
+  "text": "Gestalten Sie einen inneren Monolog Maries im Anschluss an die Szene und erläutern Sie Ihre Gestaltung.",
+  "ops": [
+   "gestalten",
+   "erlaeutern"
+  ],
+  "crit": [
+   "textsorte",
+   "stimmig",
+   {
+    "t": "Gedanken und Gefühle Maries treffen (Schuld, Angst, Zerrissenheit)",
+    "kw": [
+     "gefuehl",
+     "gedank",
+     "schuld",
+     "angst",
+     "zerriss",
+     "gewissen",
+     "reue",
+     "sehnsucht",
+     "inner"
+    ],
+    "h": "Was geht in Marie in dieser Situation vor?"
+   },
+   {
+    "t": "Gestaltungsentscheidungen anschließend erläutern",
+    "kw": [
+     "erlaeuter",
+     "begruend",
+     "entscheidung",
+     "reflexion",
+     "gestaltung",
+     "warum ich"
+    ],
+    "h": "Die Aufgabe hat zwei Teile – was verlangt der zweite?"
+   }
+  ],
+  "plan": [
+   "Merkmale des inneren Monologs: Ich-Form, Präsens, Gedankensprünge, Fragen an sich selbst, Ausrufe.",
+   "Zeitpunkt direkt nach der Szene; Marie weiß nur, was sie zu diesem Zeitpunkt wissen kann.",
+   "Gedanken und Gefühle: Schuld, Angst vor Woyzeck, Zerrissenheit zwischen ihm und dem Tambourmajor, Bezug auf die Bibelstellen.",
+   "Stimmige Sprache der Figur (einfach, volkstümlich, bildhaft).",
+   "Erläuterung: Gestaltungsentscheidungen begründen und am Text belegen."
+  ]
+ },
+ {
+  "lv": 3,
+  "ctx": "Szenenausschnitt aus einem Drama; Material 2: Aussage eines Literaturwissenschaftlers",
+  "text": "1. Analysieren Sie den Szenenausschnitt unter besonderer Berücksichtigung der Figurenkonstellation.\n2. Setzen Sie Ihre Ergebnisse in Beziehung zu der Aussage in Material 2.",
+  "ops": [
+   "analysieren",
+   "beziehung"
+  ],
+  "crit": [
+   "einl",
+   {
+    "t": "Figurenkonstellation untersuchen (Beziehungen, Machtverhältnisse)",
+    "kw": [
+     "figurenkonstellation",
+     "beziehung",
+     "verhaeltnis",
+     "\\bmacht",
+     "hierarchie",
+     "unterordn",
+     "abhaengig",
+     "konstellation"
+    ],
+    "h": "Was ist mit „Figurenkonstellation“ gemeint?"
+   },
+   "sprache",
+   "belege",
+   {
+    "t": "Aussage aus Material 2 knapp wiedergeben",
+    "kw": [
+     "material 2",
+     "\\bm ?2\\b",
+     "literaturwissenschaftler",
+     "aussage in material"
+    ],
+    "h": "Womit sollst du deine Ergebnisse verbinden?"
+   },
+   "verh"
+  ],
+  "plan": [
+   "Einleitung: Autor, Werk, Textsorte, Einordnung des Ausschnitts.",
+   "Analyse mit Schwerpunkt Figurenkonstellation: Beziehungen, Machtverhältnisse, Gesprächsverhalten, Sprache – mit Belegen und Funktion.",
+   "Aussage aus Material 2 knapp in eigenen Worten wiedergeben.",
+   "Unter klaren Gesichtspunkten darlegen, ob die Aussage die Ergebnisse bestätigt, ergänzt oder ihnen widerspricht.",
+   "Ergebnis formulieren."
+  ]
+ },
+ {
+  "lv": 2,
+  "ctx": "Georg Büchner: Woyzeck, Szene „Freies Feld“",
+  "text": "Entwerfen Sie ein Konzept für die Inszenierung der Szene.",
+  "ops": [
+   "entwerfen"
+  ],
+  "crit": [
+   "konzept",
+   {
+    "t": "Zentrale Inszenierungsaspekte (Bühne, Licht, Ton, Figurenführung)",
+    "kw": [
+     "buehne",
+     "\\blicht",
+     "\\bton\\b",
+     "kostuem",
+     "\\braum",
+     "musik",
+     "requisit",
+     "regie",
+     "inszen",
+     "figurenfuehrung"
+    ],
+    "h": "Woraus besteht eine Inszenierung?"
+   },
+   {
+    "t": "Bezug zur Wirkung bzw. Deutung der Szene",
+    "kw": [
+     "wirkung",
+     "\\bdeut",
+     "atmosph",
+     "stimmung",
+     "bedrohlich",
+     "verdeutlich"
+    ],
+    "h": "Was soll das Konzept beim Zuschauer bewirken?"
+   }
+  ],
+  "plan": [
+   "Konzept in wesentlichen Zügen skizzieren, z. B. in Stichpunkten.",
+   "Bühnenbild, Licht und Ton festlegen.",
+   "Figurenführung: wie Woyzeck sich bewegt und spricht.",
+   "Alles auf die beabsichtigte Wirkung ausrichten (bedrohliche, wahnhafte Stimmung).",
+   "Keine anschließende Erläuterung."
+  ]
+ }
+];
+
+</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const OPI={};OPS.forEach((o,i)=>{OPI[o.id]=i});
+const opById=id=>OPS[OPI[id]];
+const afbHas=(o,a)=>o.afb.split('/').includes(a);
+const afbTag=o=>`<span class="afb" title="Anforderungsbereich">${o.afb}</span>`;
+const niTag=o=>o.ni?'<span class="ni" title="geht über die IQB-Liste hinaus (niedersächsische Tradition)">NI</span>':'';
+const sortName=o=>o.n.replace(/^\((be|über|kritisch)\)\s*/,'').toLowerCase();
+const ALPHA=OPS.slice().sort((a,b)=>sortName(a).localeCompare(sortName(b),'de'));
+
+/* ---------- Haupt-Reiter ---------- */
+const views=['uebersicht','zuordnen','aufgaben'];
+function showView(v){
+  if(!views.includes(v))v='uebersicht';
+  document.querySelectorAll('#mainTabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  views.forEach(x=>$('view-'+x).classList.toggle('active',x===v));
+}
+$('mainTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;showView(b.dataset.view);history.replaceState(null,'','#'+b.dataset.view);window.scrollTo({top:0})});
+$('cntOps').textContent=OPS.length;
+
+/* ---------- Modals ---------- */
+const openBd=id=>{$(id).classList.add('open')};
+const closeBd=id=>{$(id).classList.remove('open')};
+[['guideBackdrop','guideClose'],['clBackdrop','clClose'],['opBackdrop','opClose']].forEach(([bd,cl])=>{
+  $(cl).addEventListener('click',()=>closeBd(bd));
+  $(bd).addEventListener('click',e=>{if(e.target===$(bd))closeBd(bd)});
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')['opBackdrop','guideBackdrop','clBackdrop'].forEach(closeBd);
+  if($('opBackdrop').classList.contains('open')){if(e.key==='ArrowRight')stepOp(1);if(e.key==='ArrowLeft')stepOp(-1)}
+});
+$('btnGuide').addEventListener('click',e=>{e.preventDefault();openBd('guideBackdrop')});
+$('btnCl').addEventListener('click',e=>{e.preventDefault();openBd('clBackdrop')});
+
+/* ---------- Übersicht ---------- */
+let afbF='',sortM='fam';
+function card(o){
+  const dim=afbF&&!afbHas(o,afbF);
+  return `<button type="button" class="op-card${dim?' dim':''}" data-op="${o.id}">
+    <span class="top"><span class="nm">${esc(o.n)}</span>${afbTag(o)}${niTag(o)}</span>
+    <p>${esc(o.easy)}</p><span class="go">Vorgehensweise →</span></button>`;
+}
+function renderGrid(){
+  let h='';
+  if(sortM==='fam'){
+    Object.keys(FAM).forEach(f=>{h+=`<div class="fam-h">${esc(FAM[f])}</div><div class="op-grid">${OPS.filter(o=>o.fam===f).map(card).join('')}</div>`});
+  }else h=`<div class="op-grid">${ALPHA.map(card).join('')}</div>`;
+  $('opGrid').innerHTML=h;
+}
+$('afbFilter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;afbF=b.dataset.afb;$('afbFilter').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderGrid()});
+$('sortToggle').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sortM=b.dataset.sort;$('sortToggle').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderGrid()});
+$('opGrid').addEventListener('click',e=>{const c=e.target.closest('[data-op]');if(c)openOp(c.dataset.op)});
+renderGrid();
+
+$('artGrid').innerHTML=ARTEN.map(a=>`<div class="art"><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p>
+  <ol>${a.bau.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <div class="chips">${a.ops.map(id=>`<button type="button" class="opchip" data-op="${id}">${esc(opById(id).n)}</button>`).join('')}</div></div>`).join('');
+$('artGrid').addEventListener('click',e=>{const c=e.target.closest('[data-op]');if(c)openOp(c.dataset.op)});
+
+/* Detailansicht */
+let curOp=null;
+function navList(){return sortM==='abc'?ALPHA:Object.keys(FAM).flatMap(f=>OPS.filter(o=>o.fam===f))}
+function openOp(id){
+  const o=opById(id);if(!o)return;curOp=id;
+  $('opTitle').innerHTML=`<span class="big">${esc(o.n)}</span>${afbTag(o)}${niTag(o)}`;
+  $('opBody').innerHTML=`
+    <h3>Amtliche Definition</h3><div class="def-box">${esc(o.def)}<small>Niedersächsisches Kultusministerium, Operatoren für das Fach Deutsch (2024)</small></div>
+    <h3>Worum es geht</h3><div class="kern-box">${o.kern}</div>
+    <h3>So gehst du vor</h3><ol class="steps">${o.schritte.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <h3>So sieht das Ergebnis aus</h3><p>${o.produkt}</p>
+    <h3>Hilfreiche Formulierungen</h3><div class="ex-box">${o.wend.map(w=>`<div>${esc(w)}</div>`).join('')}</div>
+    <h3>Typische Fehler</h3><ul class="warn">${o.fehler.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+    ${o.abgr&&o.abgr.length?`<h3>Abgrenzung</h3><div class="abgr">${o.abgr.map(([id2,t])=>`<div><button type="button" class="opchip" data-op="${id2}">${esc(opById(id2).n)}</button> ${esc(t)}</div>`).join('')}</div>`:''}
+    <h3>Beispielaufgabe</h3><div class="bsp">${esc(o.bsp)}</div>`;
+  const L=navList(),i=L.findIndex(x=>x.id===id);
+  $('opPos').textContent=`${i+1} von ${L.length}`;
+  openBd('opBackdrop');$('opBackdrop').querySelector('.modal-box').scrollTop=0;
+}
+function stepOp(d){const L=navList(),i=L.findIndex(x=>x.id===curOp);openOp(L[(i+d+L.length)%L.length].id)}
+$('opPrev').addEventListener('click',()=>stepOp(-1));
+$('opNext').addEventListener('click',()=>stepOp(1));
+$('opBody').addEventListener('click',e=>{const c=e.target.closest('[data-op]');if(c)openOp(c.dataset.op)});
+window.__openOp=openOp;
+
+/* ============================================================
+   ZUORDNEN
+   ============================================================ */
+let mExpl='def',mCount=6,mDir='ex';
+const M={no:0,items:[],place:{},sel:null,selChip:null,tries:0,done:false,shown:false,hint:0};
+const MS={solved:0,first:0,pairsOk:0,pairsAll:0,shown:0,log:[]};
+$('mExpl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mExpl=b.dataset.v;$('mExpl').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));renderMatch()});
+$('mDir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mDir=b.dataset.v;$('mDir').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));newRound()});
+$('mCount').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mCount=+b.dataset.v;$('mCount').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));newRound()});
+$('mSet').addEventListener('change',newRound);
+
+function logOpenRound(){
+  if(M.items.length&&!M.done&&!M.shown&&M.no&&Object.keys(M.place).length)MS.log.push({no:M.no,set:M.setLabel,n:M.items.length,st:'open',tries:M.tries,items:M.items.slice(),wrong:[]});
+}
+function newRound(){
+  logOpenRound();
+  const set=$('mSet').value;
+  let pool=set==='mix'?shuffle(OPS).slice(0,Math.min(mCount,OPS.length)):shuffle(OPS.filter(o=>o.fam===set));
+  M.no++;M.items=pool.map(o=>o.id);M.place={};M.sel=null;M.selChip=null;M.tries=0;M.done=false;M.shown=false;M.hint=0;M.bad=new Set();M.wrongEver=new Set();
+  M.setLabel=$('mSet').selectedOptions[0].text+(mDir==='op'?' · Operator → Erklärung':'');M.order=mDir==='op'?shuffleStable(M.items):shuffle(M.items);M.bankOrder=shuffle(M.items);M.dir=mDir;
+  $('mFb').innerHTML='';renderMatch();
+}
+function renderMatch(){
+  const rev=M.dir==='op',amtl=mExpl==='def';
+  const txt=id=>{const o=opById(id);return amtl?o.def:o.easy};
+  $('mNum').textContent=`Runde ${M.no} · ${M.items.length} Operatoren`;
+  document.querySelector('#view-zuordnen .match').classList.toggle('rev',rev);
+  $('mBankLbl').textContent=rev?'Erklärungen':'Operatoren';
+  const placedIds=new Set(Object.values(M.place));
+  const fin=M.done||M.shown;
+  $('mList').innerHTML=M.order.map((id,i)=>{
+    const o=opById(id),p=M.place[id];
+    let cls='m-row'+(amtl?' amtl':'')+(rev?' rev':'');
+    if(fin){cls+=M.shown&&M.wrongEver.has(id)?' shown':' ok'}
+    else if(M.bad.has(id))cls+=' bad';
+    if(M.sel===id)cls+=' sel';
+    const shown=fin?id:p;
+    const label=shown?esc(rev?txt(shown):opById(shown).n):(rev?'Erklärung wählen …':'?');
+    const slot=`<span class="slot${shown?' filled':''}">${label}</span>`;
+    const head=rev?`<span class="opn">${esc(o.n)}</span>`:`<span class="ex">${esc(txt(id))}</span>`;
+    return `<div class="${cls}" data-row="${id}" role="button" tabindex="0"><span class="n">${i+1}</span>${head}${slot}${fin?`<button type="button" class="more" data-op="${id}">Vorgehensweise zu „${esc(o.n)}“ ansehen →</button>`:''}</div>`;
+  }).join('');
+  const bank=fin?[]:(rev?M.bankOrder:shuffleStable(M.items)).filter(id=>!placedIds.has(id));
+  $('mBank').innerHTML=bank.length?bank.map(id=>`<button type="button" class="tw${rev?' ex'+(amtl?' amtl':''):''}${M.selChip===id?' sel':''}" data-chip="${id}">${esc(rev?txt(id):opById(id).n)}</button>`).join(''):`<span class="empty">${fin?'Runde beendet.':(rev?'Alle Erklärungen zugeordnet – jetzt prüfen.':'Alle Operatoren zugeordnet – jetzt prüfen.')}</span>`;
+  $('mCheck').disabled=fin;$('mHint').disabled=fin;$('mSolve').disabled=fin;
+}
+/* Bank in fester, alphabetischer Reihenfolge – erleichtert das Suchen */
+function shuffleStable(ids){return ids.slice().sort((a,b)=>sortName(opById(a)).localeCompare(sortName(opById(b)),'de'))}
+function place(row,chip){
+  for(const k in M.place)if(M.place[k]===chip)delete M.place[k];
+  M.place[row]=chip;M.bad.delete(row);M.sel=null;M.selChip=null;renderMatch();
+}
+$('mList').addEventListener('click',e=>{
+  const more=e.target.closest('[data-op]');if(more){openOp(more.dataset.op);return}
+  const r=e.target.closest('[data-row]');if(!r||M.done||M.shown)return;
+  const id=r.dataset.row;
+  if(M.place[id]&&!M.selChip){delete M.place[id];M.bad.delete(id);M.sel=id;renderMatch();return}
+  if(M.selChip){place(id,M.selChip);return}
+  M.sel=M.sel===id?null:id;renderMatch();
+});
+$('mList').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-row]')){e.preventDefault();e.target.click()}});
+$('mBank').addEventListener('click',e=>{
+  const c=e.target.closest('[data-chip]');if(!c)return;const id=c.dataset.chip;
+  if(M.sel){place(M.sel,id);return}
+  M.selChip=M.selChip===id?null:id;renderMatch();
+});
+function updMR(){
+  $('mrSolved').textContent=MS.solved;$('mrFirst').textContent=MS.first;$('mrPairs').textContent=MS.pairsOk+' / '+MS.pairsAll;$('mrShown').textContent=MS.shown;
+}
+$('mCheck').addEventListener('click',()=>{
+  if(M.done||M.shown)return;
+  const open=M.items.filter(id=>!M.place[id]);
+  if(open.length){$('mFb').innerHTML=M.dir==='op'?`<div class="fb info">Noch ${open.length} Operator${open.length>1?'en':''} ohne Erklärung. Ordne zuerst alle zu.</div>`:`<div class="fb info">Noch ${open.length} Erklärung${open.length>1?'en':''} ohne Operator. Ordne zuerst alle zu.</div>`;return}
+  M.tries++;
+  const wrong=M.items.filter(id=>M.place[id]!==id);
+  if(!wrong.length){
+    M.done=true;MS.solved++;
+    const st=M.tries===1&&!M.hint?'first':(M.hint?'help':'ok');
+    if(st==='first')MS.first++;
+    MS.pairsOk+=M.items.length-M.wrongEver.size;MS.pairsAll+=M.items.length;
+    MS.log.push({no:M.no,set:M.setLabel,n:M.items.length,st,tries:M.tries,items:M.items.slice(),wrong:[...M.wrongEver]});
+    $('mFb').innerHTML=`<div class="fb good">Alles richtig zugeordnet${st==='first'?' – im ersten Versuch':M.tries>1?` – nach ${M.tries-1} Fehlversuch${M.tries>2?'en':''}`:''}. Unter jeder Erklärung kannst du die Vorgehensweise aufrufen.</div>`;
+    updMR();renderMatch();return;
+  }
+  wrong.forEach(id=>{M.bad.add(id);M.wrongEver.add(id)});
+  const conf=wrong.map(id=>{const o=opById(id),p=opById(M.place[id]);const ab=(p.abgr||[]).find(a=>a[0]===id)||(o.abgr||[]).find(a=>a[0]===p.id);return ab?`<li><b>${esc(p.n)}</b> oder <b>${esc(o.n)}</b>? ${esc(ab[1])}</li>`:''}).filter(Boolean);
+  $('mFb').innerHTML=`<div class="fb bad">${wrong.length} von ${M.items.length} Zuordnungen stimmen noch nicht (rot markiert). Tippe ein rotes Feld an, um die Zuordnung zu lösen, und ordne neu zu.${conf.length?`<ul>${conf.slice(0,3).join('')}</ul>`:''}</div>`;
+  renderMatch();
+});
+$('mHint').addEventListener('click',()=>{
+  if(M.done||M.shown)return;
+  const cand=M.order.filter(id=>M.place[id]!==id);if(!cand.length)return;
+  const id=cand[0];M.hint++;M.wrongEver.add(id);place(id,id);
+  $('mFb').innerHTML=`<div class="fb hint">Tipp: ${M.dir==='op'?`Die Erklärung zu „${esc(opById(id).n)}“`:`„${esc(opById(id).n)}“`} wurde richtig eingesetzt. Mit Tipp gelöste Runden zählen nicht als „im 1. Versuch“.</div>`;
+});
+$('mSolve').addEventListener('click',()=>{
+  if(M.done||M.shown)return;
+  M.shown=true;MS.shown++;
+  const wrong=M.items.filter(id=>M.place[id]!==id);wrong.forEach(id=>M.wrongEver.add(id));
+  MS.pairsOk+=M.items.length-M.wrongEver.size;MS.pairsAll+=M.items.length;
+  MS.log.push({no:M.no,set:M.setLabel,n:M.items.length,st:'shown',tries:M.tries,items:M.items.slice(),wrong:[...M.wrongEver]});
+  $('mFb').innerHTML=`<div class="fb info">Lösung angezeigt. Gelb markiert sind die Zuordnungen, die vorher nicht stimmten.</div>`;
+  updMR();renderMatch();
+});
+$('mNew').addEventListener('click',newRound);
+newRound();
+
+/* ============================================================
+   AUFGABEN VERSTEHEN
+   ============================================================ */
+const norm=s=>' '+String(s).toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[„“"‚‘'’»«]/g,'').replace(/\s+/g,' ')+' ';
+const crit=c=>typeof c==='string'?Object.assign({key:c},K[c]):c;
+const words=s=>(String(s).trim().match(/[A-Za-zÄÖÜäöüß0-9-]{2,}/g)||[]).length;
+const MINW=15;
+let aLevel=2;
+const A={no:0,task:null,checks:0,hint:0,done:false,shown:false,hits:new Set(),self:new Set()};
+const AS={done:0,full:0,first:0,shown:0,hist:[]};
+let lastIdx=-1;
+$('aLevel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;aLevel=+b.dataset.v;$('aLevel').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));newTask()});
+$('aAnswer').addEventListener('input',()=>{const n=words($('aAnswer').value);$('aWc').textContent=n+(n===1?' Wort':' Wörter')});
+
+function opRegex(o){
+  // Formen des Operators in der Aufgabenstellung finden (Imperativ „Analysieren Sie“, „Nehmen Sie … Stellung“ usw.)
+  const m={nennen:'(?:be)?nennen',beschreiben:'beschreiben',wiedergeben:'geben[^.]*?wieder|wiedergeben',zusammenfassen:'fassen[^.]*?zusammen|zusammenfassen',darstellen:'stellen[^.]*?dar|darstellen',erlaeutern:'erläutern',begruenden:'begründen',einordnen:'ordnen[^.]*?ein|einordnen',beziehung:'setzen[^.]*?in Beziehung|in Beziehung setzen',analysieren:'analysieren',interpretieren:'interpretieren',charakterisieren:'charakterisieren',vergleichen:'vergleichen',pruefen:'(?:über)?prüfen',beurteilen:'beurteilen',bewerten:'bewerten',stellung:'nehmen[^.]*?Stellung|Stellung nehmen',auseinandersetzen:'setzen[^.]*?auseinander|auseinandersetzen',eroertern:'erörtern',verfassen:'verfassen',gestalten:'gestalten',entwerfen:'entwerfen'};
+  return m[o];
+}
+function taskHTML(t,mark){
+  let h=esc(t.text);
+  if(mark){t.ops.forEach(id=>{const r=opRegex(id);if(!r)return;h=h.replace(new RegExp('('+r+')','i'),m=>{
+    // bei Formen mit Lücke (z. B. „Nehmen Sie … Stellung“) nur Anfang und Ende markieren
+    const parts=m.split(/(\s.*\s)/);
+    if(parts.length===3)return `<span class="opm" data-op="${id}">${parts[0]}</span>${parts[1]}<span class="opm" data-op="${id}">${parts[2]}</span>`;
+    return `<span class="opm" data-op="${id}">${m}</span>`;})});}
+  return h;
+}
+function pickTask(){
+  const pool=TASKS.map((t,i)=>i).filter(i=>!aLevel||TASKS[i].lv===aLevel);
+  let c=pool.filter(i=>i!==lastIdx&&!AS.hist.slice(-Math.min(6,pool.length-1)).some(h=>h.idx===i));
+  if(!c.length)c=pool.filter(i=>i!==lastIdx);if(!c.length)c=pool;
+  const i=c[Math.floor(Math.random()*c.length)];lastIdx=i;return i;
+}
+function logOpenTask(){
+  if(A.task&&!A.done&&!A.shown&&(A.checks||$('aAnswer').value.trim())){
+    AS.hist.push(histEntry('open'));renderHist();
+  }
+}
+function newTask(){
+  logOpenTask();
+  const idx=pickTask(),t=TASKS[idx];
+  A.no++;A.idx=idx;A.task=t;A.checks=0;A.hint=0;A.done=false;A.shown=false;A.hits=new Set();A.self=new Set();A.crits=t.crit.map(crit);
+  $('aNum').textContent='Aufgabe '+A.no;
+  const lv=['','leicht','mittel','schwer'][t.lv];$('aLv').textContent=lv;$('aLv').className='chip l'+t.lv;
+  $('aCtx').textContent=t.ctx;
+  $('aText').innerHTML=taskHTML(t,false);
+  $('aAnswer').value='';$('aAnswer').disabled=false;$('aWc').textContent='0 Wörter';
+  $('aFb').innerHTML='';$('aSol').innerHTML='';
+  $('aCheck').disabled=false;$('aHint').disabled=false;$('aSolve').disabled=false;
+}
+function evaluate(){
+  const s=norm($('aAnswer').value);
+  const hits=new Set();
+  A.crits.forEach((c,i)=>{if(c.kw.some(k=>{try{return new RegExp(k).test(s)}catch(_){return s.includes(k)}}))hits.add(i)});
+  return hits;
+}
+const req=()=>A.crits.map((c,i)=>i).filter(i=>!A.crits[i].opt);
+function critListHTML(showLabels){
+  return `<ul class="crit-list">${A.crits.map((c,i)=>{
+    const hit=A.hits.has(i);
+    const cls=hit?'hit':(c.opt?'opt':'miss');
+    const mk=hit?'✓':(c.opt?'+':'○');
+    const txt=hit||showLabels?esc(c.t)+(c.opt?' <small>(Zusatz)</small>':''):`<em style="font-style:normal;color:var(--amber)">${esc(c.h)}</em>${c.opt?' <small>(Zusatz)</small>':''}`;
+    return `<li class="${cls}"><span class="mk">${mk}</span><span>${txt}</span></li>`;}).join('')}</ul>`;
+}
+$('aCheck').addEventListener('click',()=>{
+  if(A.done||A.shown)return;
+  const n=words($('aAnswer').value);
+  if(n<MINW){$('aFb').innerHTML=`<div class="fb info">Schreibe etwas ausführlicher (mindestens ${MINW} Wörter, bisher ${n}). Beschreibe Schritt für Schritt, was du tun musst und worauf du achtest.</div>`;return}
+  A.checks++;A.hits=evaluate();
+  const R=req(),got=R.filter(i=>A.hits.has(i)).length;
+  const prep=/\b(lese|lesen|liest|durchles\w*|durchgehe\w*|ueberflieg\w*|markier\w*|unterstreich\w*|sammle|sammeln|notiere|notieren|stichpunkte? (machen|anlegen))\b/.test(norm($('aAnswer').value))?'<div class="fb info">Hinweis: Vorbereitende Schritte wie Lesen, Markieren oder Sammeln werden nicht bewertet. Beschreibe, was in deinem Text stehen muss.</div>':'';
+  if(got===R.length){
+    A.done=true;
+    const st=A.checks===1&&!A.hint?'first':(A.hint?'help':'ok');
+    AS.done++;AS.full++;if(st==='first')AS.first++;
+    $('aFb').innerHTML=`<div class="fb good">Sehr gut – alle ${R.length} wichtigen Bestandteile deines Textes sind erkennbar${st==='first'?', schon beim ersten Prüfen':''}. Vergleiche dein Vorgehen noch mit dem Muster.</div>`+critListHTML(true)+prep;
+    showSolution(st);
+  }else{
+    $('aFb').innerHTML=`<div class="fb ${got?'hint':'bad'}">${got} von ${R.length} wichtigen Bestandteilen erkannt. Die Leitfragen (○) zeigen, woran du noch denken solltest. Ergänze deinen Text und prüfe erneut.</div>`+prep+critListHTML(false);
+  }
+  updAR();
+});
+$('aHint').addEventListener('click',()=>{
+  if(A.done||A.shown)return;
+  A.hint=Math.min(3,A.hint+1);
+  if(A.hint>=1)$('aText').innerHTML=taskHTML(A.task,true);
+  let h='';
+  if(A.hint===1)h=`<div class="fb hint">Tipp 1: Die Operatoren sind markiert. Sie bestimmen, was du tun musst. Tippe einen markierten Operator an, um seine Vorgehensweise nachzulesen.</div>`;
+  if(A.hint>=2)h=`<div class="fb hint">Tipp ${A.hint}: Das verlangen die Operatoren:<ul>${A.task.ops.map(id=>{const o=opById(id);return `<li class="mini-def"><b>${esc(o.n)}</b> – ${esc(o.easy)}</li>`}).join('')}</ul></div>`;
+  if(A.hint>=3){
+    const miss=A.crits.filter((c,i)=>!c.opt&&!A.hits.has(i));
+    h+=`<div class="fb hint">Tipp 3: Leitfragen zu ${A.checks?'den noch fehlenden':'allen'} Bestandteilen:<ul>${miss.map(c=>`<li>${esc(c.h)}</li>`).join('')}</ul></div>`;
+    $('aHint').disabled=true;
+  }
+  $('aFb').innerHTML=h+(A.checks?critListHTML(false):'');
+});
+$('aText').addEventListener('click',e=>{const m=e.target.closest('[data-op]');if(m)openOp(m.dataset.op)});
+$('aSolve').addEventListener('click',()=>{
+  if(A.done||A.shown)return;
+  if($('aAnswer').value.trim())A.hits=evaluate();
+  A.shown=true;AS.done++;AS.shown++;
+  $('aFb').innerHTML=`<div class="fb info">Lösung angezeigt. Vergleiche mit deinem Text und hake in der Selbstkontrolle ab, was du sinngemäß bedacht hast.</div>`;
+  showSolution('shown');updAR();
+});
+function showSolution(st){
+  A.st=st;
+  $('aText').innerHTML=taskHTML(A.task,true);
+  $('aCheck').disabled=true;$('aHint').disabled=true;$('aSolve').disabled=true;
+  const self=A.crits.map((c,i)=>A.hits.has(i)?`<li class="hit"><span class="mk">✓</span><span>${esc(c.t)}${c.opt?' <small>(Zusatz)</small>':''}</span></li>`
+    :`<li class="${c.opt?'opt':'miss'}"><span class="mk"></span><label><input type="checkbox" data-self="${i}">${esc(c.t)}${c.opt?' <small>(Zusatz)</small>':''}</label></li>`).join('');
+  $('aSol').innerHTML=`<div class="sol-box">
+    <h4>Muster-Vorgehen</h4><ol>${A.task.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>
+    <h4>Operatoren in der Aufgabe</h4><div class="chips">${A.task.ops.map(id=>`<button type="button" class="opchip" data-op="${id}">${esc(opById(id).n)}</button>`).join('')}</div>
+    ${A.crits.some((c,i)=>!A.hits.has(i))?`<h4>Selbstkontrolle</h4><p class="mini-def" style="margin:0 0 6px">Automatisch erkannt (✓). Hake an, was du darüber hinaus sinngemäß bedacht hast:</p>`:'<h4>Bestandteile</h4>'}
+    <ul class="crit-list">${self}</ul></div>`;
+  AS.hist.push(histEntry(st));renderHist();
+}
+$('aSol').addEventListener('change',e=>{
+  const c=e.target.closest('[data-self]');if(!c)return;const i=+c.dataset.self;
+  if(c.checked)A.self.add(i);else A.self.delete(i);
+  const h=AS.hist[AS.hist.length-1];if(h&&h.no===A.no){h.self=[...A.self];renderHist()}
+});
+$('aSol').addEventListener('click',e=>{const m=e.target.closest('[data-op]');if(m)openOp(m.dataset.op)});
+function histEntry(st){
+  return {no:A.no,idx:A.idx,st,checks:A.checks,answer:$('aAnswer').value.trim(),hits:[...A.hits],self:[...A.self],crits:A.crits,task:A.task};
+}
+const ST={first:['s-first','vollständig – 1. Versuch'],ok:['s-ok','vollständig – nach Ergänzung'],help:['s-help','vollständig – mit Tipp'],shown:['s-shown','Lösung angesehen'],open:['s-open','abgebrochen']};
+function renderHist(){
+  const tb=$('aHist');
+  if(!AS.hist.length){tb.innerHTML='<tr><td colspan="5" class="empty-hint">Noch keine Aufgaben bearbeitet.</td></tr>';return}
+  tb.innerHTML=AS.hist.slice().reverse().map(h=>{
+    const R=h.crits.filter(c=>!c.opt).length,got=h.crits.filter((c,i)=>!c.opt&&h.hits.includes(i)).length,sf=h.crits.filter((c,i)=>!c.opt&&h.self.includes(i)).length;
+    return `<tr><td class="mono">${h.no}</td><td>${h.task.ops.map(id=>esc(opById(id).n)).join(', ')}</td><td class="tx">${esc(h.task.text)}</td><td class="mono">${got} / ${R}${sf?` <span style="color:var(--text-faint)">(+${sf} selbst)</span>`:''}</td><td class="${ST[h.st][0]}">${ST[h.st][1]}</td></tr>`}).join('');
+}
+function updAR(){$('arDone').textContent=AS.done;$('arFull').textContent=AS.full;$('arFirst').textContent=AS.first;$('arShown').textContent=AS.shown}
+$('aNew').addEventListener('click',newTask);
+newTask();
+
+/* ---------- Start per Adresse (#zuordnen, #aufgaben, #op-erlaeutern) ---------- */
+const hs=location.hash.replace('#','');
+if(hs.startsWith('op-')){showView('uebersicht');openOp(hs.slice(3))}else showView(hs);
+
+/* Daten für die PDF-Auswertung */
+window.__opData={M:()=>{const l=MS.log.slice();if(M.items.length&&!M.done&&!M.shown&&Object.keys(M.place).length)l.push({no:M.no,set:M.setLabel,n:M.items.length,st:'open',tries:M.tries,items:M.items.slice(),wrong:[]});return l},MS,AS,A,opById,esc,ST};
+})();
+
+</script>
+<script id="bk-kit">
+/* ===== Baustein QR-Code + Auswertung als PDF (einheitlich nach Leitfaden, keine Bibliotheken) ===== */
+(()=>{
+'use strict';
+const QR=(()=>{
+  const ECC=[7,10,15,20,26,18,20,24,30,18],NB=[1,1,1,1,1,2,2,2,2,4];
+  const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+  const dataCw=v=>Math.floor(raw(v)/8)-ECC[v-1]*NB[v-1];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+  const divisor=d=>{const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r};
+  const rem=(data,div)=>{const r=new Array(div.length).fill(0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>{r[i]^=mul(c,f)})}return r};
+  const bit=(x,i)=>((x>>>i)&1)!==0;
+  function make(text){
+    const bytes=[...new TextEncoder().encode(text)];
+    let ver=0;for(let v=1;v<=10;v++){if(4+(v<10?8:16)+8*bytes.length<=dataCw(v)*8){ver=v;break}}
+    if(!ver)throw new Error('Text zu lang');
+    const bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};
+    put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
+    const cap=dataCw(ver)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);
+    for(let p=0xEC;bits.length<cap;p^=0xEC^0x11)put(p,8);
+    const data=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+    const nb=NB[ver-1],el=ECC[ver-1],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),div=divisor(el),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const e=rem(d,div);if(i<ns)d.push(0);blocks.push(d.concat(e))}
+    const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)all.push(b[i])});
+    const size=ver*4+17,m=[],fn=[];for(let i=0;i<size;i++){m.push(new Array(size).fill(false));fn.push(new Array(size).fill(false))}
+    const sf=(x,y,d)=>{m[y][x]=d;fn[y][x]=true};
+    for(let i=0;i<size;i++){sf(6,i,i%2===0);sf(i,6,i%2===0)}
+    const finder=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size)sf(xx,yy,d!==2&&d!==4)}};
+    finder(3,3);finder(size-4,3);finder(3,size-4);
+    let pos=[];if(ver>1){const n=Math.floor(ver/7)+2,step=Math.ceil((ver*4+4)/(n*2-2))*2;pos=[6];for(let p=size-7;pos.length<n;p-=step)pos.splice(1,0,p)}
+    pos.forEach((px,i)=>pos.forEach((py,j)=>{if((i===0&&j===0)||(i===0&&j===pos.length-1)||(i===pos.length-1&&j===0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)sf(px+dx,py+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}));
+    const fmt=mask=>{const d=(1<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((d<<10)|r)^0x5412;
+      for(let i=0;i<=5;i++)sf(8,i,bit(b,i));sf(8,7,bit(b,6));sf(8,8,bit(b,7));sf(7,8,bit(b,8));for(let i=9;i<15;i++)sf(14-i,8,bit(b,i));
+      for(let i=0;i<8;i++)sf(size-1-i,8,bit(b,i));for(let i=8;i<15;i++)sf(8,size-15+i,bit(b,i));sf(8,size-8,true)};
+    fmt(0);
+    if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const c=bit(b,i),a=size-11+i%3,bb=Math.floor(i/3);sf(a,bb,c);sf(bb,a,c)}}
+    let k=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let v=0;v<size;v++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-v:v;if(!fn[y][x]&&k<all.length*8){m[y][x]=bit(all[k>>>3],7-(k&7));k++}}}
+    const MF=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+    const apply=mk=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!fn[y][x]&&MF[mk](x,y))m[y][x]=!m[y][x]};
+    const pen=()=>{let p=0;
+      for(let t=0;t<2;t++)for(let a=0;a<size;a++){let run=1;for(let b=1;b<size;b++){const c=t?m[b][a]:m[a][b],d=t?m[b-1][a]:m[a][b-1];if(c===d){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}
+      for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=m[y][x];if(c===m[y][x+1]&&c===m[y+1][x]&&c===m[y+1][x+1])p+=3}
+      let dark=0;m.forEach(r=>r.forEach(c=>{if(c)dark++}));p+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;return p};
+    let best=0,bp=1e9;for(let mk=0;mk<8;mk++){apply(mk);fmt(mk);const p=pen();if(p<bp){bp=p;best=mk}apply(mk)}
+    apply(best);fmt(best);return m;
+  }
+  function svg(text,px){const m=make(text),n=m.length,q=4,tot=n+2*q;let d='';
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m[y][x])d+=`M${x+q},${y+q}h1v1h-1z`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${tot} ${tot}" shape-rendering="crispEdges" role="img" aria-label="QR-Code"><rect width="${tot}" height="${tot}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+  return{make,svg};
+})();
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()};
+const BK={runs:[],cfg:null,nm:'',ku:'',esc,today,_id:0};
+window.BK=BK;
+
+/* ---------- Diagramme für den Ausdruck: Helligkeit umkehren (weißer Hintergrund, dunkle Linien) ---------- */
+function invertCanvas(src){
+  const w=src.width,h=src.height;if(!w||!h)return '';
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.drawImage(src,0,0);
+  let d;try{d=x.getImageData(0,0,w,h)}catch(_){return ''}
+  const p=d.data;
+  for(let i=0;i<p.length;i+=4){
+    if(p[i+3]===0)continue;
+    const r=p[i],g=p[i+1],b=p[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(mx<46&&mx-mn<16){p[i]=p[i+1]=p[i+2]=255;continue}          // dunkler Hintergrund → weiß
+    const s=255-(mx+mn);                                             // Helligkeit spiegeln, Farbton behalten
+    const R=r+s,G=g+s,B=b+s;
+    p[i]=R<0?0:R>255?255:R;p[i+1]=G<0?0:G>255?255:G;p[i+2]=B<0?0:B>255?255:B;
+  }
+  x.putImageData(d,0,0);
+  return c.toDataURL('image/png');
+}
+/* Linienfarbe wie im invertierten Diagramm (für Legenden) */
+BK.ink=hex=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(hex).trim());if(!m)return hex;const n=parseInt(m[1],16),r=n>>16,g=(n>>8)&255,b=n&255,s=255-(Math.max(r,g,b)+Math.min(r,g,b));
+  return '#'+[r+s,g+s,b+s].map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('')};
+BK.cimg=cv=>{try{return cv&&cv.width?invertCanvas(cv):''}catch(_){return ''}};
+const SVGP=['fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','opacity','fill-opacity','stroke-opacity','font-size','font-family','font-weight','font-style','text-anchor','dominant-baseline','visibility','display','letter-spacing'];
+BK.simg=svg=>new Promise(res=>{
+  try{
+    const r=svg.getBoundingClientRect(),W=Math.max(1,Math.round(r.width||svg.clientWidth||300)),H=Math.max(1,Math.round(r.height||svg.clientHeight||200));
+    const cl=svg.cloneNode(true),a=[svg,...svg.querySelectorAll('*')],b=[cl,...cl.querySelectorAll('*')];
+    a.forEach((n,i)=>{const cs=getComputedStyle(n);b[i].setAttribute('style',SVGP.map(k=>k+':'+cs.getPropertyValue(k)).join(';'))});
+    cl.setAttribute('width',W);cl.setAttribute('height',H);cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    if(!cl.getAttribute('viewBox')&&svg.viewBox&&svg.viewBox.baseVal&&svg.viewBox.baseVal.width){const v=svg.viewBox.baseVal;cl.setAttribute('viewBox',`${v.x} ${v.y} ${v.width} ${v.height}`)}
+    const im=new Image(),sc=2;
+    im.onload=()=>{const c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const x=c.getContext('2d');x.scale(sc,sc);x.drawImage(im,0,0,W,H);res(invertCanvas(c))};
+    im.onerror=()=>res('');
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl));
+  }catch(_){res('')}
+});
+BK.imgTag=(src,alt)=>src?`<img class="bk-img" src="${src}" alt="${esc(alt||'Diagramm')}">`:'<p class="bk-small">Diagramm nicht verfügbar.</p>';
+BK.leg=items=>items&&items.length?`<div class="bk-leg">${items.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`:'';
+/* Tabelle der Seite sauber übernehmen (ohne Knöpfe, Eingaben als Text) */
+BK.tbl=(t,opt)=>{
+  opt=opt||{};if(!t)return '';
+  const c=t.cloneNode(true);
+  c.querySelectorAll('button,script,.empty-hint').forEach(n=>{const tr=n.closest('tr');if(n.classList.contains('empty-hint')&&tr)tr.remove();else n.remove()});
+  c.querySelectorAll('input,select,textarea').forEach(n=>{const v=n.tagName==='SELECT'?(n.options[n.selectedIndex]||{}).text:(n.type==='checkbox'?(n.checked?'✓':''):n.value);n.replaceWith(document.createTextNode(v||''))});
+  c.querySelectorAll('[style]').forEach(n=>{n.style.color='';n.style.background='';n.style.backgroundColor=''});
+  c.removeAttribute('id');c.className='bk-t';
+  if(opt.reverse){const tb=c.tBodies[0];if(tb)[...tb.rows].reverse().forEach(r=>tb.appendChild(r))}
+  const rows=c.tBodies[0]?c.tBodies[0].rows.length:0;
+  if(!rows&&opt.emptyText)return `<p class="bk-small">${opt.emptyText}</p>`;
+  return c.outerHTML;
+};
+BK.condRows=list=>`<table class="bk-t"><tbody>${list.filter(x=>x&&x[1]!==''&&x[1]!=null).map(([k,v])=>`<tr><th style="width:42%">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
+BK.sec=(h,body,long)=>`<div class="bk-sec${long?' bk-long':''}">${h?`<h3 class="bk-h3">${h}</h3>`:''}${body}</div>`;
+
+/* Reiter kurz sichtbar machen, Diagramme neu zeichnen lassen (resize), fn ausführen, zurücksetzen */
+BK.showing=(panels,fn)=>{
+  panels=(Array.isArray(panels)?panels:[panels]).map(p=>typeof p==='string'?document.querySelector(p):p).filter(Boolean);
+  const keep=panels.map(p=>p.style.display);panels.forEach(p=>p.style.display='block');
+  window.dispatchEvent(new Event('resize'));
+  let r;try{r=fn()}finally{panels.forEach((p,i)=>p.style.display=keep[i]);window.dispatchEvent(new Event('resize'))}
+  return r;
+};
+BK.ro=sel=>[...document.querySelectorAll(sel||'.readout')].filter(r=>r.querySelector('.k')&&r.querySelector('.v')).map(r=>[r.querySelector('.k').innerHTML,r.querySelector('.v').innerHTML]);
+BK.COL=['#4fd1c5','#ffb454','#7fd68a','#e4785b','#b79cf2','#6cb6ff','#f2a3c7','#c9d36a'];
+
+/* Einstellungen der linken Spalte als Tabelle (sichtbare Bereiche, ohne Grundlagen/Darstellung/Beispiele) */
+BK.side=(root,skip)=>{
+  root=typeof root==='string'?document.querySelector(root):(root||document.querySelector('.sidebar'));const rows=[];if(!root)return rows;
+  skip=skip||/^(Darstellung|Beispiel|Diagramm|Grundlagen)/;
+  const vis=e=>e&&e.offsetParent!==null&&!e.closest('[hidden]');
+  root.querySelectorAll('section.block').forEach(sec=>{
+    if(!vis(sec)||sec.querySelector('.gl-toggle'))return;
+    const h2=sec.querySelector('h2'),h=h2?h2.firstChild.textContent.trim():'';if(skip.test(h))return;
+    sec.querySelectorAll('.mode-toggle,.seg').forEach(mt=>{if(!vis(mt))return;const a=mt.querySelector('button.active,button.on');if(a)rows.push([h,a.textContent.trim()])});
+    sec.querySelectorAll('select').forEach(x=>{if(!vis(x))return;const lab=x.id&&sec.querySelector('label[for="'+x.id+'"]');rows.push([(lab?lab.textContent:h).trim(),x.selectedOptions[0]?x.selectedOptions[0].text:''])});
+    sec.querySelectorAll('.row').forEach(r=>{if(!vis(r))return;const l=r.querySelector('label'),v=r.querySelector('.val');if(l&&v)rows.push([l.textContent.trim(),v.textContent.trim()])});
+    sec.querySelectorAll('label.sw').forEach(sw=>{if(!vis(sw))return;const i=sw.querySelector('input'),t=sw.querySelector('.sw-text');if(!i||!t)return;rows.push([t.childNodes[0].textContent.trim(),i.checked?'ein':'aus'])});
+  });
+  return rows.map(([k,v])=>[BK.esc(k),BK.esc(v)]);
+};
+
+/* ---------- QR-Schaltfläche ---------- */
+BK.qr=(url,what)=>{
+  const hd=document.querySelector('header');if(!hd||document.querySelector('.bk-qr'))return;
+  const b=el('button','bk-qr','<span class="bk-qs"></span><span><b>Auf dem Mobilgerät öffnen</b>QR-Code antippen zum Vergrößern</span>');
+  b.type='button';b.title='QR-Code vergrößern';b.setAttribute('aria-haspopup','dialog');
+  const st=hd.querySelector('#statusBadge,#status,.status'),grp=el('div','bk-hr');
+  if(st&&st.parentNode===hd){hd.insertBefore(grp,st);grp.appendChild(b);grp.appendChild(st)}else{hd.appendChild(grp);grp.appendChild(b)}
+  b.querySelector('.bk-qs').innerHTML=QR.svg(url,66);
+  const ov=el('div','bk-ov',`<div class="bk-qrbox" role="dialog" aria-modal="true" aria-label="QR-Code zu dieser Seite"><div class="bk-qbig"></div><p class="bk-url">${esc(decodeURI(url.replace(/^https?:\/\//,'')))}</p><p class="bk-qhint">Mit der Kamera scannen, um diese ${esc(what||'Simulation')} auf dem eigenen Gerät zu öffnen.</p><button type="button" class="bk-b bk-qclose">Schließen</button></div>`);
+  document.body.appendChild(ov);ov.querySelector('.bk-qbig').innerHTML=QR.svg(url,520);
+  const open=()=>{ov.classList.add('open');ov.querySelector('.bk-qclose').focus()},shut=()=>{ov.classList.remove('open');b.focus()};
+  b.addEventListener('click',open);ov.querySelector('.bk-qclose').addEventListener('click',shut);
+  ov.addEventListener('click',e=>{if(e.target===ov)shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('open'))shut()});
+};
+
+/* ---------- Läufe ---------- */
+BK.addRun=r=>{if(!r)return;r.id=++BK._id;BK.runs.push(r);if(BK.runs.length>(BK.cfg&&BK.cfg.maxRuns||16))BK.runs.shift();return r};
+BK.clearRuns=()=>{BK.runs=[]};
+
+/* ---------- Dialog „Auswertung als PDF“ ---------- */
+let dlg,C=null,cur=[];
+function hostEl(){
+  let h=C.printHost?document.querySelector(C.printHost):document.getElementById('bkPrint');
+  if(!h){h=el('div');h.id='bkPrint';document.body.appendChild(h)}
+  h.classList.add('bk-print-host');return h;
+}
+function ensure(){
+  if(dlg)return;
+  dlg=el('div','bk-ov',`<div class="bk-dlg" role="dialog" aria-modal="true" aria-labelledby="bkDlgT">
+    <div class="bk-dhead"><h2 id="bkDlgT">Auswertung als PDF</h2><button type="button" class="bk-x" aria-label="Schließen">×</button></div>
+    <div class="bk-dh" id="bkSelH"></div>
+    <div id="bkSel"></div>
+    <div class="bk-runs" id="bkOpts"></div>
+    <div class="bk-dh">Angaben (optional)</div>
+    <div class="bk-row"><input id="bkName" placeholder="Name" autocomplete="off" maxlength="60" aria-label="Name"><input id="bkKurs" placeholder="Kurs" autocomplete="off" maxlength="40" aria-label="Kurs"></div>
+    <p class="bk-hint" id="bkHint"></p>
+    <p class="bk-hint"><b>So speicherst du das PDF:</b> Nach „PDF erstellen“ öffnet sich der Druckdialog des Browsers. Dort als Drucker bzw. Ziel <b>„Als PDF speichern“</b> wählen und auf „Speichern“ tippen (am iPad: Teilen → „In Dateien sichern“). Es wird nichts gedruckt oder übertragen.</p>
+    <div class="bk-btns"><button type="button" class="bk-b pri" id="bkGo">PDF erstellen</button><button type="button" class="bk-b" id="bkCancel">Abbrechen</button></div></div>`);
+  document.body.appendChild(dlg);
+  const shut=()=>dlg.classList.remove('open');
+  dlg.querySelector('.bk-x').addEventListener('click',shut);dlg.querySelector('#bkCancel').addEventListener('click',shut);
+  dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.classList.contains('open')){e.stopPropagation();shut()}},true);
+  dlg.querySelector('#bkSel').addEventListener('change',()=>{if(C&&C.sim)dlg.querySelector('#bkGo').disabled=!dlg.querySelector('#bkSel input:checked')});
+  dlg.querySelector('#bkGo').addEventListener('click',go);
+  window.addEventListener('afterprint',()=>document.body.classList.remove('bk-pr'));
+}
+BK.open=over=>{
+  C=Object.assign({},BK.cfg,over||{});ensure();
+  const sel=dlg.querySelector('#bkSel'),btn=dlg.querySelector('#bkGo');
+  dlg.querySelector('#bkSelH').textContent=C.sim?'Welche Läufe sollen ins PDF?':'Statistik';
+  sel.className=C.sim?'bk-runs':'bk-stat';
+  const oe=dlg.querySelector('#bkOpts');
+  oe.innerHTML=C.sim&&C.opts?C.opts.map(o=>`<label><input type="checkbox" data-opt="${o.id}"${o.checked===false?'':' checked'}><span>${o.label}</span></label>`).join(''):'';
+  dlg.querySelector('#bkHint').innerHTML=C.hint||'';
+  if(C.sim){
+    cur=runList();
+    sel.innerHTML=cur.length?cur.map(r=>`<label><input type="checkbox" value="${esc(r.id)}" checked><i style="background:${r.color||'var(--teal,#4fd1c5)'}"></i><span>${r.label}</span></label>`).join(''):`<p class="bk-none">${C.noRuns||'Noch kein Lauf abgeschlossen.'}</p>`;
+    btn.disabled=!cur.length;
+  }else{
+    const s=C.stats();
+    sel.innerHTML=s.items.map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join('');
+    btn.disabled=!s.ready;
+  }
+  dlg.querySelector('#bkName').value=BK.nm;dlg.querySelector('#bkKurs').value=BK.ku;
+  dlg.classList.add('open');setTimeout(()=>btn.focus(),30);
+};
+const runList=()=>{let l=C.runs?C.runs():BK.runs.slice();if(C.live){const lv=C.live();if(lv){lv.id=lv.id||'live';l=l.concat([lv])}}return l};
+async function go(){
+  const c=C,btn=dlg.querySelector('#bkGo');
+  BK.nm=dlg.querySelector('#bkName').value.trim().slice(0,60);BK.ku=dlg.querySelector('#bkKurs').value.trim().slice(0,40);
+  btn.disabled=true;
+  let body='';
+  try{
+    if(c.sim){
+      const ids=[...dlg.querySelectorAll('#bkSel input:checked')].map(i=>i.value);
+      const runs=cur.filter(r=>ids.includes(String(r.id)));
+      const opts={};dlg.querySelectorAll('#bkOpts input').forEach(i=>{opts[i.dataset.opt]=i.checked});
+      if(c.pre)body+=await c.pre(runs,opts);
+      for(const r of runs){const h=await (typeof r.html==='function'?r.html():r.html);body+=`<div class="bk-run"><h2 class="bk-h2">${r.label}</h2>${h||''}</div>`}
+      if(c.extra)body+=await c.extra(runs);
+    }else{
+      const s=c.stats();
+      body+=`<h2 class="bk-h2">Statistik</h2><table class="bk-sum"><tbody>${s.items.map(([k,v],i)=>i%2?'':`<tr><td>${k}:</td><td><b>${v}</b></td>${s.items[i+1]?`<td>${s.items[i+1][0]}:</td><td><b>${s.items[i+1][1]}</b></td>`:''}</tr>`).join('')}</tbody></table>`;
+      if(s.note)body+=`<p class="bk-small">${s.note}</p>`;
+      body+=await c.build();
+    }
+  }catch(err){body+=`<p>Fehler beim Erstellen: ${esc(err.message)}</p>`}
+  const host=hostEl();
+  host.innerHTML=`<div class="bk-sheet"><div class="bk-kick">${esc(c.kick||(c.sim?'Simulation':'Übung'))}</div><h1 class="bk-h1">${c.printTitle}</h1>
+  <table class="bk-meta"><tr><td>Name: <span class="bk-line">${esc(BK.nm)}&nbsp;</span></td><td>Kurs: <span class="bk-line">${esc(BK.ku)}&nbsp;</span></td><td>Datum: <span class="bk-line">${today()}&nbsp;</span></td></tr></table>
+  ${body}
+  <div class="bk-foot">${c.footName} V${c.version} · Bastian Baumgart · deutsch.mail-baumgart.de · Lizenz CC BY-NC-SA 4.0${c.sim||c.simNote?' · Simulierte Daten zu Lehrzwecken':''}</div></div>`;
+  dlg.classList.remove('open');btn.disabled=false;
+  document.body.classList.add('bk-pr');
+  const imgs=[...host.querySelectorAll('img')].filter(i=>!i.complete);
+  await Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r})));
+  setTimeout(()=>window.print(),80);
+}
+
+/* ---------- Einrichtung ---------- */
+BK.button=(p,over)=>{
+  const c=Object.assign({},BK.cfg,over||{});
+  const b=el('button',(p.cls||c.btnClass||'btn')+' bk-pdfbtn',p.label||(c.sim?'Ausgabe als PDF':'Zusammenfassung als PDF'));b.type='button';
+  b.addEventListener('click',()=>BK.open(over));
+  const ref=typeof p.ref==='string'?document.querySelector(p.ref):p.ref;if(!ref)return b;
+  if(p.wrap){const w=el('div','bk-pdfrow');w.appendChild(b);ref.insertAdjacentElement(p.pos||'afterend',w)}
+  else ref.insertAdjacentElement(p.pos||'afterend',b);
+  return b;
+};
+BK.setup=cfg=>{
+  BK.cfg=cfg;
+  if(cfg.url)BK.qr(cfg.url,cfg.what||(cfg.sim?'Simulation':'Übung'));
+  (cfg.buttons||[]).forEach(p=>BK.button(p,p.over));
+};
+
+/* Aufgaben mit richtiger Lösung und Vermerk, ob richtig gelöst */
+const VERD={first:['ok','✓ richtig gelöst – im 1. Versuch'],clean:['ok','✓ richtig gelöst – ohne Fehlversuch'],ok:['ok','✓ richtig gelöst – nach Fehlversuch'],help:['ok','✓ richtig gelöst – mit Hilfen'],
+  shown:['bad','✗ nicht selbst gelöst – Lösung angesehen'],selfbad:['bad','✗ nicht richtig gelöst (Selbstkontrolle: Fehler)'],bad:['bad','✗ nicht richtig gelöst'],open:['open','– nicht beendet (abgebrochen)']};
+BK.verdict=(st,tries)=>{const v=VERD[st]||['open',String(st||'–')];let t=v[1];if(st==='ok'&&tries>1)t='✓ richtig gelöst – nach '+(tries-1)+' Fehlversuch'+(tries>2?'en':'');return {cls:v[0],txt:t}};
+BK.tasks=list=>{
+  list=(list||[]).filter(Boolean).slice().sort((a,b)=>(a.no||0)-(b.no||0));
+  if(!list.length)return '<p class="bk-small">Keine Aufgaben bearbeitet.</p>';
+  const n={ok:0,bad:0,open:0};list.forEach(i=>n[BK.verdict(i.st,i.tries).cls]++);
+  return `<h2 class="bk-h2">Aufgaben mit Lösung</h2><p class="bk-small">${list.length} Aufgabe${list.length>1?'n':''}: ${n.ok} richtig gelöst · ${n.bad} nicht richtig gelöst bzw. Lösung angesehen · ${n.open} nicht beendet. Zu jeder Aufgabe steht die richtige Lösung.</p>`
+   +list.map(i=>{const v=BK.verdict(i.st,i.tries);return `<div class="bk-sec bk-task bk-task-${v.cls}"><div class="bk-tk"><span><b>Aufgabe ${i.no}</b>${i.kind?' · '+i.kind:''}</span><span class="bk-v bk-v-${v.cls}">${v.txt}</span></div>
+     ${i.task?`<div class="bk-tq">${i.task}</div>`:''}<div class="bk-sol"><span class="bk-sl">Richtige Lösung</span><div class="bk-sb">${i.sol||'–'}</div></div>${i.note?`<div class="bk-tnote">${i.note}</div>`:''}</div>`}).join('');
+};
+
+/* ---------- Trainer mit Zählern und Verlauf (DOM-basiert) ---------- */
+BK.trainer=o=>{
+  const $=id=>document.getElementById(id),n=id=>{const e=$(id);return e?(parseInt(e.textContent,10)||0):0};
+  const fid=o.firstId||'roFirst';
+  const stats=()=>{
+    const so=n('roSolved'),fi=n(fid),se=n('roStreak'),sh=n('roShown'),done=so+sh,q=done?Math.round(fi/done*100):null;
+    return{ready:done>0,items:[['Aufgaben gelöst',so],[o.firstLabel||'beim 1. Versuch richtig',fi],['Serie',se],['Lösung angesehen',sh],['<b>Erfolgsquote</b>',q===null?'–':q+' %']],
+      note:`Erfolgsquote = Anteil der abgeschlossenen Aufgaben (gelöst oder Lösung angesehen), die ${o.firstLabel?'„'+o.firstLabel+'“ waren':'beim ersten Prüfen richtig waren'}. Aufgaben mit „Lösung zeigen“ zählen nicht als richtig.`};
+  };
+  const hb=$(o.histId||'histBody');
+  const bar=$('roSolved')&&$('roSolved').closest('.readout-bar');
+  BK.setup(Object.assign({sim:false,stats,
+    hint:'Die Auswertung enthält alle bearbeiteten Aufgaben aus dem Verlauf mit Ergebnis und Bewertung sowie die Statistik mit der Erfolgsquote.',
+    buttons:bar?[{ref:bar,wrap:true}]:[],
+    build:()=>(o.items?BK.tasks(o.items()):`<h2 class="bk-h2">Bearbeitete Aufgaben</h2><div class="bk-sec bk-long">${BK.tbl(hb&&hb.closest('table'),{reverse:o.reverse!==false,emptyText:'Keine Aufgaben im Verlauf.'})}</div>`)+(o.after?o.after():'')},o));
+};
+})();
+
+</script>
+
+<script id="bk-page">
+(()=>{
+const D=window.__opData,esc=D.esc;
+const STM={first:'✓ alles richtig – im 1. Versuch',ok:'✓ alles richtig – nach Fehlversuch',help:'✓ gelöst – mit Tipp',shown:'✗ Lösung angesehen',open:'– nicht beendet'};
+function stats(){
+  const ml=D.M(),ms=D.MS,as=D.AS;
+  const q=ms.pairsAll?Math.round(ms.pairsOk/ms.pairsAll*100)+' %':'–';
+  return {ready:ml.length>0||as.hist.length>0,
+    items:[['Zuordnungsrunden gelöst',ms.solved],['davon im 1. Versuch',ms.first],['Zuordnungen richtig',ms.pairsOk+' von '+ms.pairsAll],['<b>Quote Zuordnen</b>',q],
+           ['Aufgaben bearbeitet',as.done],['vollständig geplant',as.full],['davon im 1. Versuch',as.first],['Lösung angesehen',as.shown]],
+    note:'„Zuordnungen richtig“ zählt die Operatoren, die ohne Fehlversuch, Tipp oder Lösung richtig zugeordnet wurden. „Vollständig geplant“ heißt: Alle wichtigen Bestandteile wurden von der automatischen Prüfung erkannt.'};
+}
+function build(){
+  let h='';
+  const ml=D.M();
+  if(ml.length){
+    h+=`<h2 class="bk-h2">Übung: Zuordnen</h2><table class="bk-t"><thead><tr><th>Runde</th><th>Auswahl</th><th>Ergebnis</th><th>Nicht auf Anhieb richtig</th></tr></thead><tbody>`+
+      ml.map(r=>`<tr><td>${r.no}</td><td>${esc(r.set)} (${r.n})</td><td>${STM[r.st]||''}</td><td>${r.wrong.length?r.wrong.map(id=>esc(D.opById(id).n)).join(', '):'–'}</td></tr>`).join('')+`</tbody></table>`;
+    const wr={};ml.forEach(r=>r.wrong.forEach(id=>{wr[id]=(wr[id]||0)+1}));
+    const ids=Object.keys(wr).sort((a,b)=>wr[b]-wr[a]);
+    if(ids.length)h+=`<h3 class="bk-h3">Diese Operatoren solltest du wiederholen</h3>`+ids.map(id=>{const o=D.opById(id);return `<div class="bk-sec"><b>${esc(o.n)}</b> (AFB ${o.afb}): ${esc(o.def)}</div>`}).join('');
+  }
+  const list=D.AS.hist;
+  if(list.length){
+    h+=`<h2 class="bk-h2">Übung: Aufgaben verstehen</h2>`;
+    h+=list.map(e=>{
+      const v=e.st==='shown'?'bad':e.st==='open'?'open':'ok';
+      const R=e.crits.filter(c=>!c.opt).length,got=e.crits.filter((c,i)=>!c.opt&&e.hits.includes(i)).length;
+      const crit=e.crits.map((c,i)=>{const a=e.hits.includes(i),s=e.self.includes(i);return `<li>${a?'✓':s?'☑':'✗'} ${esc(c.t)}${c.opt?' (Zusatz)':''}${s?' <i>(Selbstkontrolle)</i>':''}</li>`}).join('');
+      return `<div class="bk-sec bk-task bk-task-${v}"><div class="bk-tk"><span><b>Aufgabe ${e.no}</b> · ${e.task.ops.map(id=>esc(D.opById(id).n)).join(', ')}</span><span class="bk-v bk-v-${v}">${esc(D.ST[e.st][1])} · ${got}/${R} erkannt</span></div>
+        <div class="bk-tq"><span class="bk-small">${esc(e.task.ctx)}</span><br><b>${esc(e.task.text).replace(/\n/g,'<br>')}</b></div>
+        <div class="bk-tq"><span class="bk-sl">Mein Vorgehen</span>${e.answer?esc(e.answer).replace(/\n/g,'<br>'):'<i>(kein Text)</i>'}</div>
+        <div class="bk-tq"><span class="bk-sl">Bestandteile</span><ul style="margin:2pt 0 2pt 14pt;padding:0">${crit}</ul></div>
+        <div class="bk-sol"><span class="bk-sl">Muster-Vorgehen</span><div class="bk-sb"><ol style="margin:2pt 0 2pt 14pt;padding:0">${e.task.plan.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></div></div></div>`}).join('');
+  }
+  return h||'<p class="bk-small">Noch nichts bearbeitet.</p>';
+}
+BK.setup({sim:false,url:'https://deutsch.mail-baumgart.de/Allgemein/Operatoren.html',what:'Seite',footName:'Operatoren-Trainer',version:'1.0',
+  printTitle:'Operatoren und Aufgabentypen – Zusammenfassung',kick:'Übung',stats,build,
+  hint:'Die Auswertung enthält die Runden der Zuordnungsübung und alle bearbeiteten Aufgaben mit deinem Text, den erkannten Bestandteilen und dem Muster-Vorgehen.',
+  buttons:[{ref:'#mBar',wrap:true},{ref:'#aBar',wrap:true}]});
+})();
+
+</script>
+</body>
+</html>
