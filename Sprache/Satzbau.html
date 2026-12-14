@@ -162,6 +162,25 @@ section.block{margin-bottom:26px;}
 .fb.good{color:var(--good); border-color:#35573a;}
 .fb.bad{color:var(--danger); border-color:var(--danger-dim);}
 .fb.hint{color:var(--amber); border-color:var(--amber-dim);}
+.fr-crit{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px;}
+.fr-crit li{font-size:13px; line-height:1.45; padding:6px 10px 6px 30px; border:1px solid var(--line-soft); border-radius:4px; background:var(--panel); position:relative; color:var(--text-dim);}
+.fr-crit li .i{position:absolute; left:10px; top:6px; font-weight:700;}
+.fr-crit li.ok .i{color:var(--good);} .fr-crit li.bad{color:var(--danger); border-color:var(--danger-dim);} .fr-crit li.warn{color:var(--amber); border-color:var(--amber-dim);}
+#frTxt{width:100%; min-height:84px; resize:vertical; font-family:var(--serif); font-size:17px; line-height:1.55; color:var(--text); background:var(--screen); border:1px solid var(--line); border-radius:4px; padding:10px 12px; box-sizing:border-box;}
+#frTxt:focus{outline:2px solid var(--teal); outline-offset:-1px;}
+#frTxt.bad{border-color:var(--danger-dim);}
+.fr-keys{font-size:11.5px; color:var(--text-faint); text-align:right; margin-top:3px;}
+.fr-mat{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px;}
+.fr-mat .bank-lbl{margin:0 4px 0 0;}
+.fr-mat span:not(.bank-lbl){font-family:var(--serif); font-size:15px; padding:2px 9px; border:1px solid var(--line); border-radius:4px; background:var(--panel-alt);}
+.fr-mat small{flex-basis:100%; font-size:12px; color:var(--text-faint);}
+.fr-mine{font-family:var(--serif); font-size:17px; line-height:1.55; color:var(--text);}
+.fr-mine.empty{color:var(--text-faint); font-style:italic;}
+.fr-sol{font-family:var(--serif); font-size:16px; line-height:1.5; color:var(--good); padding:6px 10px; border-left:3px solid var(--good); background:var(--panel); margin-bottom:6px;}
+.fr-rub{display:flex; flex-direction:column; gap:6px; margin:4px 0 10px;}
+.fr-rub label{display:flex; gap:9px; align-items:flex-start; font-size:13.5px; color:var(--text-dim); cursor:pointer;}
+.fr-rub input{width:18px; height:18px; accent-color:var(--teal); flex:none; margin:1px 0 0;}
+.fr-note{font-size:12px; line-height:1.5; color:var(--text-faint); margin:8px 0 0; padding:7px 10px; border:1px dashed var(--line); border-radius:4px;}
 .fb.info{color:var(--text-dim);}
 .fb ol{margin:4px 0 0; padding-left:20px;}
 .fb li{margin-bottom:3px;}
@@ -407,6 +426,7 @@ header>.tag{flex:1 1 160px;min-width:0}
       <p><strong>Satz bauen:</strong> Zwei Aussagen sollen zu einem Satz verbunden werden. Tippe die Wortkarten in der richtigen Reihenfolge an; ein Tipp auf eine eingesetzte Karte nimmt sie wieder heraus. Unter den Karten sind Wörter, die nicht passen (z. B. eine falsche Verbform oder ein falscher Konnektor). Kommas sind eigene Karten. Satzanfang und Schlusspunkt werden automatisch gesetzt.</p>
       <p><strong>Korrigieren:</strong> Der Satz ist vollständig, enthält aber Fehler. Tippe jedes falsche Wort an.</p>
       <p><strong>Beurteilen:</strong> Wähle den logisch bzw. grammatisch richtigen Satz oder beurteile eine Begründung. Ein falscher Tipp wird durchgestrichen, du kannst weiter wählen.</p>
+      <p><strong>Frei formulieren:</strong> Schreibe den Satz selbst in das Eingabefeld (Strg + Enter prüft). Die Seite prüft offline nachvollziehbare Kriterien: Schlüsselwörter und Fachbegriffe, unpassende oder umgangssprachliche Ausdrücke, Kommas vor Konnektoren, die Verbstellung im Nebensatz sowie Großschreibung und Satzzeichen. Danach erscheinen die Musterlösungen und eine Selbsteinschätzung zum Abhaken; beides steht auch in der PDF-Zusammenfassung. <em>Die automatische Prüfung hakt nur Kriterien ab und ersetzt keine Bewertung</em> – ein Satz kann anders formuliert und trotzdem richtig sein. Vergleiche deshalb immer mit der Musterlösung.</p>
       <h3>Prüfen, Tipp, Lösung</h3>
       <p>„Tipp“ hilft in drei Stufen: (1) Leitfrage zur Regel, (2) gezielter Hinweis (z. B. unpassende Wortkarten ausgegraut, eine falsche Antwort gestrichen), (3) Begründung bzw. halber Lösungssatz. Mit Tipp gelöste Aufgaben zählen nicht als „im 1. Versuch“. Der Tab <strong>Erklärung</strong> begründet nach dem Lösen jede Entscheidung, der <strong>Verlauf</strong> listet alle Aufgaben; „Zusammenfassung als PDF“ erstellt eine Auswertung.</p>
       <p>Die Rubrik <strong>Grundlagen</strong> fasst die Regeln aller Schwerpunkte mit Beispielen zusammen.</p>
@@ -424,7 +444,7 @@ header>.tag{flex:1 1 160px;min-width:0}
       <div class="cl-ver"><span class="v">V1.0</span><span class="d">07.12.2026</span></div>
       <ul>
         <li>Neun Schwerpunkte: Kausale Verknüpfung, Kongruenz, Indirekte Rede, Zitate einbinden, Eindeutiger Bezug, Satzbaufehler, Temporal und Gegensatz, Stil und Register, Kohärenz – frei kombinierbar, Knopf „alle auswählen“.</li>
-        <li>Vier Aufgabenformen: Auswählen, Satz bauen (Wortkarten mit unpassenden Karten), Korrigieren, Beurteilen.</li>
+        <li>Fünf Aufgabenformen: Auswählen, Satz bauen (Wortkarten mit unpassenden Karten), Korrigieren, Beurteilen, Frei formulieren (mit Offline-Kriterienprüfung, Musterlösung und Selbsteinschätzung).</li>
         <li>Drei Schwierigkeitsstufen und „Gemischt“, Begründung jeder Entscheidung, gestufte Tipps, Verlauf, Grundlagen mit 13 Themen.</li>
         <li>QR-Code und Auswertung als PDF.</li>
       </ul>
@@ -474,6 +494,9 @@ header>.tag{flex:1 1 160px;min-width:0}
       <div class="mode-toggle big" id="formToggle2" style="margin-top:-10px">
         <button data-form="korr" title="Fehler im Satz finden">Korrigieren</button>
         <button data-form="mc" title="Richtigen Satz wählen, Begründung beurteilen">Beurteilen</button>
+      </div>
+      <div class="mode-toggle big" id="formToggle3" style="margin-top:-10px">
+        <button data-form="frei" title="Den Satz frei eingeben; die Seite hakt prüfbare Kriterien ab">Frei formulieren</button>
       </div>
     </section>
 
@@ -818,7 +841,304 @@ const ITEMS = [
   {l:2, t:"Soziale Medien verbinden Menschen weltweit. [*Andererseits|Erstens|Folglich@kh-gegen~Gegenseite] fördern sie auch Vereinsamung."},
   {l:3, t:"Die Argumente beider Seiten haben Gewicht. [*Insgesamt|Erstens|Beispielsweise@kh-zus~abwägender Abschluss] überwiegen jedoch die Vorteile."},
   {l:3, t:"Die Autorin veröffentlichte ihren Essay im Jahr 2020. [*Darin|Daran|Darauf@kh-verweis~„darin“ = in dem Essay] kritisiert sie die Bildungspolitik."},
-  {l:3, t:"Die Studie wurde mit nur zwanzig Personen durchgeführt. [*Somit|Dennoch|Beispielsweise@kh-folge~Schlussfolgerung aus der kleinen Stichprobe] sind ihre Ergebnisse kaum verallgemeinerbar."}
+  {l:3, t:"Die Studie wurde mit nur zwanzig Personen durchgeführt. [*Somit|Dennoch|Beispielsweise@kh-folge~Schlussfolgerung aus der kleinen Stichprobe] sind ihre Ergebnisse kaum verallgemeinerbar."},
+  /* ---------- Ergänzung: Kausale Verknüpfung ---------- */
+  {l:1, t:"Tim lernt jeden Tag Vokabeln, [*weil|denn|deshalb@kv-weil~„weil“ + Verb am Ende (schreibt)] er bald einen Test schreibt."},
+  {l:1, t:"Es war sehr heiß, [*deshalb|weil|obwohl@kv-deshalb~Folge; Verb (gingen) direkt danach] gingen wir ins Freibad."},
+  {l:1, t:"Ich nehme einen Schirm mit, [*denn|weil|deshalb@kv-denn~„denn“ + Verb an zweiter Stelle (soll)] es soll regnen."},
+  {l:1, t:"[*Obwohl|Weil|Damit@kv-obwohl~Gegengrund: trotz der Kälte] es kalt war, trug er nur ein T-Shirt."},
+  {l:1, t:"Sie übt jeden Tag, [*damit|obwohl|deshalb@kv-damit~Zweck mit Subjektwechsel möglich; Verb am Ende] sie beim Konzert sicher spielt."},
+  {l:1, t:"Er spart sein Taschengeld, [*um|damit|weil@kv-umzu~Zweck, gleiches Subjekt: „um … zu“] sich ein Fahrrad zu kaufen."},
+  {l:1, t:"[*Wenn|Obwohl|Denn@kv-wenn~Bedingung] du Fragen hast, melde dich bei mir."},
+  {l:1, t:"Der Bus hatte Verspätung, [*sodass|obwohl|damit@kv-sodass~Folge; Verb am Ende (kamen)] wir zu spät kamen."},
+  {l:1, t:"Sie war krank, [*trotzdem|deshalb|weil@kv-trotzdem~Gegengrund; Verb direkt danach (ging)] ging sie zur Schule."},
+  {l:1, t:"Das Spiel fiel [*wegen|weil|denn@kv-wegen~Präposition mit Genitiv] des Regens aus."},
+  {l:1, t:"Er wurde gelobt, [*weil|obwohl|damit@kv-weil~Grund für das Lob] er allen geholfen hatte."},
+  {l:1, t:"Ich bin müde, [*aber|denn|weil@kv-aber~Gegensatz zwischen Hauptsätzen] ich gehe noch nicht ins Bett."},
+  {l:1, t:"Sie verbesserte ihre Note, [*indem|damit|obwohl@kv-indem~Mittel: Wie hat sie es geschafft?] sie regelmäßig übte."},
+  {l:1, t:"Er ging aus dem Haus, [*ohne|statt|um@kv-ohne~„ohne … zu“: etwas unterbleibt] die Tür abzuschließen."},
+  {l:1, t:"Lena kann heute nicht kommen, [*da|denn|deshalb@kv-da~„da“ + Verb am Ende (muss)] sie arbeiten muss."},
+  {l:1, t:"Der Laden hatte geschlossen, [*also|weil|obwohl@kv-folglich~Schlussfolgerung; Verb direkt danach] kauften wir woanders ein."},
+  {l:2, t:"Sie konnte nicht schlafen, [*weil|sodass|damit@kv-weil~Grund] die Nachbarn bis spät in die Nacht feierten."},
+  {l:2, t:"Die Nachbarn feierten bis spät in die Nacht, [*sodass|weil|obwohl@kv-sodass~Folge des Feierns] sie nicht schlafen konnte."},
+  {l:2, t:"[*Da|Denn|Deshalb@kv-da~bekannter Grund am Satzanfang: „da“] die Fakten bekannt sind, verzichte ich auf eine Wiederholung."},
+  {l:2, t:"Die Figur schweigt, [*obwohl|weil|sodass@kv-obwohl~Gegengrund: Sie wüsste die Antwort] sie die Wahrheit kennt."},
+  {l:2, t:"Der Autor verwendet viele Fragen, [*um|damit|sodass@kv-umzu~Zweck, gleiches Subjekt] den Leser zum Nachdenken anzuregen."},
+  {l:2, t:"Der Autor verwendet viele Fragen, [*damit|um|indem@kv-damit~Zweck mit Subjektwechsel (der Leser)] der Leser zum Nachdenken angeregt wird."},
+  {l:2, t:"[*Falls|Obwohl|Weil@kv-wenn~Bedingung, die eintreten könnte] es morgen regnet, verschieben wir den Ausflug."},
+  {l:2, t:"Die Argumente überzeugen, [*zumal|obwohl|damit@kv-zumal~zusätzlicher, verstärkender Grund] sie durch Beispiele belegt werden."},
+  {l:2, t:"[*Infolge|Trotz|Statt@kv-wegen~„infolge“ + Genitiv: Folge eines Ereignisses] des Unwetters fiel der Strom aus."},
+  {l:2, t:"[*Trotz|Wegen|Dank@kv-wegen~Gegengrund als Präpositionalgruppe] der Warnungen fuhr er weiter."},
+  {l:2, t:"Er gewann das Rennen, [*indem|obwohl|ohne@kv-indem~Mittel: Wie gewann er?] er am Ende noch einmal beschleunigte."},
+  {l:2, t:"Die Klausur war schwer, [*dennoch|deshalb|denn@kv-trotzdem~Gegengrund; Verb direkt danach] bestanden alle."},
+  {l:2, t:"[*Je|Desto|Umso@kv-je~„je …, desto“] häufiger man übt, desto sicherer wird man."},
+  {l:2, t:"Der Held verliert alles, [*wodurch|wofür|woran@kv-wodurch~Folge, die sich aus dem ganzen Satz ergibt] die Tragik der Figur deutlich wird."},
+  {l:2, t:"Statt zu lernen, [*spielte er|er spielte@kv-wortst~nach vorangestellter Infinitivgruppe folgt das Verb] den ganzen Abend."},
+  {l:2, t:"Weil sie fleißig ist, [*bekommt sie|sie bekommt@kv-wortst~nach dem Nebensatz steht das Verb des Hauptsatzes zuerst] gute Noten."},
+  {l:2, t:"Deshalb [*wurde die Veranstaltung|die Veranstaltung wurde@kv-wortst~nach „deshalb“ folgt direkt das Verb] verschoben."},
+  {l:2, t:"Er hat geschwänzt, [*weil er keine Lust hatte|weil er hatte keine Lust@kv-wortst~im weil-Satz steht das Verb am Ende]."},
+  {l:3, t:"[*Nachdem die Schule renoviert worden war, stiegen die Anmeldezahlen.|Weil die Schule renoviert worden war, stiegen die Anmeldezahlen sicher.@kv-korr~zeitliche Abfolge beweist keinen Grund]"},
+  {l:3, t:"Die Figur handelt unüberlegt, [*was|das|welches@kv-wodurch~„was“ bezieht sich auf den ganzen Satz] ihr später zum Verhängnis wird."},
+  {l:3, t:"[*Angesichts|Trotz|Mangels@kv-wegen~„angesichts“ + Genitiv: im Hinblick auf] der hohen Kosten wurde das Projekt gestoppt."},
+  {l:3, t:"[*Mangels|Wegen|Dank@kv-wegen~„mangels“ = weil etwas fehlt] Beweisen wurde der Angeklagte freigesprochen."},
+  {l:3, t:"Die Regierung senkte die Steuern, [*sodass|damit|indem@kv-sodass~tatsächliche Folge, keine Absicht] die Kaufkraft stieg."},
+  {l:3, t:"Die Regierung senkte die Steuern, [*damit|sodass|obwohl@kv-damit~Absicht der Regierung] die Kaufkraft steigt."},
+  {l:3, t:"Er ist nicht gekommen, [*weil er krank war|weil er war krank|denn er krank war@kv-wortst~„weil“ + Verb am Ende]."},
+  {l:3, t:"Er bestand die Prüfung, [*obgleich|weil|sodass@kv-obwohl~„obgleich“ = obwohl (gehoben)] er kaum gelernt hatte."},
+  {l:3, t:"Die These ist fragwürdig, [*denn|weil|obwohl@kv-denn~Begründung als Hauptsatz: Verb an zweiter Stelle] sie stützt sich auf eine einzige Umfrage."},
+  {l:3, t:"[*Er bekam die Stelle, weil er die besten Qualifikationen hatte.|Er bekam die Stelle, weil er sie bekam.@kv-schein~Zirkelschluss: Der Grund wiederholt nur die Behauptung]"},
+  {l:3, t:"[*Viele lesen das Buch, weil es spannend erzählt ist.|Das Buch ist gut, weil es gut ist.@kv-schein~eine Scheinbegründung wiederholt die Behauptung]"},
+  {l:3, t:"Zwar regnete es, [*aber|denn|sodass@kv-aber~„zwar … aber“: Einräumung und Gegensatz] die Stimmung blieb gut."},
+  {l:3, t:"Er erreichte den Zug, [*ohne|statt|um@kv-ohne~„ohne … zu“] sich beeilen zu müssen."},
+  {l:3, t:"Wir sollten handeln, [*solange|sodass|obwohl@kv-wenn~„solange“: Bedingung, zeitlich begrenzt] noch Zeit ist."},
+  {l:3, t:"[*Sofern|Obwohl|Sodass@kv-wenn~„sofern“ = vorausgesetzt, dass] keine Einwände kommen, ist der Antrag angenommen."},
+  {l:3, t:"Er ist umso motivierter, [*je|desto|als@kv-je~„umso …, je“: Variante von „je …, desto“] näher die Ferien rücken."},
+  {l:3, t:"Die Bevölkerung wächst, [*folglich|obwohl|weil@kv-folglich~Schlussfolgerung; Verb direkt danach] steigt der Bedarf an Wohnungen."},
+  {l:3, t:"Die Bevölkerung wächst; [*infolgedessen|indessen|stattdessen@kv-folglich~„infolgedessen“ = als Folge davon] steigt der Bedarf an Wohnungen."},
+  {l:3, t:"[*Dank|Trotz|Statt@kv-wegen~„dank“: positiver Grund] ihrer Hilfe wurde das Projekt pünktlich fertig."},
+  {l:3, t:"[*Aufgrund|Trotz|Statt@kv-wegen~„aufgrund“ + Genitiv: Grund] fehlender Belege bleibt die These unbewiesen."},
+  {l:3, t:"Der Text wirkt eindringlich, [*da|denn|obwohl@kv-da~„da“ + Verb am Ende (wiederholt)] der Autor zentrale Begriffe wiederholt."},
+  {l:3, t:"Der Text wirkt eindringlich, [*denn|da|weil@kv-denn~„denn“ + Verb an zweiter Stelle (wiederholt)] der Autor wiederholt zentrale Begriffe."},
+  {l:3, t:"Der Versuch scheiterte, [*weil|obwohl|damit@kv-weil~Grund des Scheiterns] die Lösung verunreinigt war."},
+  {l:3, t:"Die Temperatur war zu hoch, [*sodass|weil|damit@kv-sodass~Folge der Temperatur] das Experiment misslang."},
+  {l:3, t:"Sie trainierte hart; [*dennoch|deshalb|denn@kv-trotzdem~Gegengrund: das Ergebnis ist unerwartet] verlor sie das Finale."},
+  {l:3, t:"[*Um|Damit|Indem@kv-umzu~„um … zu“ am Satzanfang] die Spannung zu steigern, verzögert der Autor die Auflösung."},
+  {l:3, t:"[*Indem|Damit|Um@kv-indem~Mittel: Wodurch wird die Spannung gesteigert?] der Autor die Auflösung verzögert, steigert er die Spannung."},
+  {l:3, t:"Sie las das Buch zu Ende, [*statt|ohne|um@kv-ohne~„statt … zu“: Alternative unterbleibt] schlafen zu gehen."},
+  {l:3, t:"Die Lage ist ernst, [*zumal|obwohl|sodass@kv-zumal~zusätzlicher Grund] die Vorräte knapp werden."},
+  /* ---------- Ergänzung: Kongruenz ---------- */
+  {l:1, t:"Meine Freunde [*spielen|spielt@ko-sp~Subjekt „meine Freunde“: Plural] heute Fußball."},
+  {l:1, t:"Die Lehrerin [*erklärt|erklären@ko-sp~Subjekt „die Lehrerin“: Singular] die Aufgabe."},
+  {l:1, t:"Anna und Ben [*fahren|fährt@ko-sp-und~zwei Subjekte mit „und“: Plural] in den Urlaub."},
+  {l:1, t:"Du und ich [*sind|bin|ist@ko-person~„du und ich“ = wir: 1. Person Plural] ein gutes Team."},
+  {l:1, t:"Der Hund, [*der|das|die@ko-rel~Bezugswort „der Hund“: Maskulinum] im Garten bellt, gehört dem Nachbarn."},
+  {l:1, t:"Die Stadt, [*in der|in dem|in die@ko-rel~„die Stadt“: Femininum, Dativ nach „in“ (wo?)] ich wohne, ist klein."},
+  {l:1, t:"Ich habe [*einen neuen|einen neues|ein neuen@ko-adj~„der Rucksack“: Akkusativ Maskulinum] Rucksack."},
+  {l:1, t:"Wir danken [*dem Lehrer|den Lehrer@ko-rekt~„danken“ verlangt den Dativ]."},
+  {l:1, t:"Er wartet [*auf den|auf dem@ko-rekt~„warten auf“ + Akkusativ] Bus."},
+  {l:1, t:"Sie hilft [*ihrer|ihre@ko-rekt~„helfen“ verlangt den Dativ] Schwester bei den Hausaufgaben."},
+  {l:1, t:"Das Team [*hat|haben@ko-sp~„das Team“ ist grammatisch Singular] gewonnen."},
+  {l:1, t:"Die Kinder [*haben|hat@ko-sp~Subjekt „die Kinder“: Plural] Hunger."},
+  {l:1, t:"Wir sprachen mit [*dem Präsidenten|dem Präsident@ko-ndekl~n-Deklination: dem Präsidenten]."},
+  {l:2, t:"Eine Gruppe von Schülern [*wartet|warten@ko-sp~Subjekt ist „eine Gruppe“: Singular] vor dem Eingang."},
+  {l:2, t:"Die Zahl der Teilnehmer [*ist|sind@ko-sp~Subjekt ist „die Zahl“: Singular] gestiegen."},
+  {l:2, t:"Entweder der Trainer oder die Spieler [*müssen|muss@ko-sp-oder~das Verb richtet sich nach dem näheren Subjekt „die Spieler“] nachgeben."},
+  {l:2, t:"Weder die Lehrerin noch ihre Kollegen [*wussten|wusste@ko-sp-oder~das nähere Subjekt „ihre Kollegen“ ist Plural] davon."},
+  {l:2, t:"Ihr und eure Eltern [*seid|sind@ko-person~„ihr und eure Eltern“ = ihr: 2. Person Plural] herzlich eingeladen."},
+  {l:2, t:"Er ist einer der Autoren, [*die|der@ko-rel-num~Bezugswort „Autoren“: Plural] den Preis erhalten haben."},
+  {l:2, t:"Die Autorin, [*deren|dessen|ihre@ko-dessen~Bezugswort „Autorin“: Femininum → deren] Roman verfilmt wurde, gab ein Interview."},
+  {l:2, t:"Der Regisseur, [*dessen|deren|seine@ko-dessen~Bezugswort „Regisseur“: Maskulinum → dessen] Film ausgezeichnet wurde, war begeistert."},
+  {l:2, t:"Das Beste, [*was|das@ko-was~nach nominalisiertem Superlativ: „was“] mir passieren konnte, war dieser Kurs."},
+  {l:2, t:"Es gibt nichts, [*was|das@ko-was~nach „nichts“: „was“] ihn aufhalten kann."},
+  {l:2, t:"Wir trafen Frau Schmidt, [*unsere|unserer@ko-app~Apposition im gleichen Kasus wie das Bezugswort (Akkusativ)] neue Nachbarin."},
+  {l:2, t:"Das Buch gehört Herrn Kaya, [*unserem|unser@ko-app~Apposition im Dativ wie „Herrn Kaya“] Deutschlehrer."},
+  {l:2, t:"Sie trug ein Kleid mit [*bunten|bunte@ko-adj~„mit“ + Dativ Plural: -en] Streifen."},
+  {l:2, t:"Wir freuen uns über [*das gute|dem guten@ko-rekt~„sich freuen über“ + Akkusativ] Ergebnis."},
+  {l:2, t:"Er ist stolz auf [*seinen|seinem@ko-rekt~„stolz auf“ + Akkusativ] Bruder."},
+  {l:2, t:"Der Zeuge erinnert sich an [*den|dem@ko-rekt~„sich erinnern an“ + Akkusativ] Abend."},
+  {l:2, t:"[*Während des|Während dem@ko-rekt~„während“ + Genitiv] Unterrichts herrschte Ruhe."},
+  {l:2, t:"[*Trotz des|Trotz dem@ko-rekt~„trotz“ + Genitiv] Lärms konnte sie sich konzentrieren."},
+  {l:2, t:"Der Student fragte [*den Professor|dem Professor@ko-rekt~„fragen“ + Akkusativ] nach der Prüfung."},
+  {l:2, t:"Die Polizei befragte [*den Zeugen|den Zeuge@ko-ndekl~n-Deklination: den Zeugen]."},
+  {l:2, t:"Sie schrieb einen Brief an [*ihren Kollegen|ihren Kollege@ko-ndekl~n-Deklination: den Kollegen]."},
+  {l:2, t:"Jeder der Schüler [*hat|haben@ko-sp~„jeder“ ist Singular] ein Tablet bekommen."},
+  {l:2, t:"Die Mehrheit der Befragten [*lehnt|lehnen@ko-sp~Subjekt „die Mehrheit“: Singular] den Vorschlag ab."},
+  {l:2, t:"Jeder Schüler soll [*sein|ihr@ko-pron~Bezugswort „jeder Schüler“: Maskulinum Singular] Heft mitbringen."},
+  {l:2, t:"Die Schüler sollen [*ihre|seine@ko-pron~Bezugswort „die Schüler“: Plural] Hefte mitbringen."},
+  {l:3, t:"Ein Großteil der Bevölkerung [*ist|sind@ko-sp~Subjekt „ein Großteil“: Singular] gegen den Bau."},
+  {l:3, t:"Mathematik und Physik [*sind|ist@ko-sp-und~zwei Subjekte mit „und“: Plural] ihre Lieblingsfächer."},
+  {l:3, t:"Nicht nur die Schüler, sondern auch der Direktor [*war|waren@ko-sp-oder~bei „nicht nur … sondern auch“ richtet sich das Verb nach dem näheren Subjekt] überrascht."},
+  {l:3, t:"Sie ist eine der wenigen Politikerinnen, [*die|der@ko-rel-num~Bezugswort „Politikerinnen“: Plural] sich dafür einsetzen."},
+  {l:3, t:"Das ist eines der Bücher, die mich am meisten [*beeindruckt haben|beeindruckt hat@ko-rel-num~das Relativpronomen „die“ bezieht sich auf „Bücher“: Plural]."},
+  {l:3, t:"Die Figuren, [*deren|derer|dessen@ko-dessen~Relativpronomen im Genitiv Plural: deren] Handeln widersprüchlich ist, faszinieren."},
+  {l:3, t:"Der Roman, [*in dessen|in deren|in seinem@ko-dessen~„der Roman“: Maskulinum → dessen] Mittelpunkt eine Familie steht, ist lang."},
+  {l:3, t:"Alles, [*was|das@ko-was~nach „alles“: „was“] er sagte, klang überzeugend."},
+  {l:3, t:"Er gewann, [*was|das|welches@ko-was~„was“ bezieht sich auf den ganzen Satz] niemand erwartet hatte."},
+  {l:3, t:"Mit Herrn Bauer, [*dem|den@ko-app~Apposition im Dativ wie „Herrn Bauer“] Leiter der AG, habe ich gesprochen."},
+  {l:3, t:"Wir gedachten [*der Opfer|den Opfern@ko-rekt~„gedenken“ verlangt den Genitiv]."},
+  {l:3, t:"Er wurde [*des Diebstahls|dem Diebstahl@ko-rekt~„beschuldigen“ verlangt den Genitiv] beschuldigt."},
+  {l:3, t:"[*Wegen des|Wegen dem@ko-rekt~„wegen“ + Genitiv (standardsprachlich)] schlechten Wetters fiel das Fest aus."},
+  {l:3, t:"Statt [*eines Briefes|einem Brief@ko-rekt~„statt“ + Genitiv] schrieb sie eine E-Mail."},
+  {l:3, t:"Sie sprach mit [*einem Fachmann|einen Fachmann@ko-rekt~„mit“ + Dativ] für Bauwesen."},
+  {l:3, t:"Er bedankte sich bei [*dem Polizisten|dem Polizist@ko-ndekl~n-Deklination: dem Polizisten]."},
+  {l:3, t:"Ich habe [*einen Menschen|einen Mensch@ko-ndekl~n-Deklination: den Menschen] getroffen, der dich kennt."},
+  {l:3, t:"Der Brief ist an [*Herrn|Herr@ko-ndekl~„Herr“ wird dekliniert: an Herrn] Müller adressiert."},
+  {l:3, t:"Bei [*gutem|guten@ko-adj~starke Deklination ohne Artikel: Dativ Neutrum „gutem“] Wetter gehen wir wandern."},
+  {l:3, t:"Mit [*frischem|frischen@ko-adj~starke Deklination ohne Artikel: Dativ Neutrum] Obst schmeckt der Joghurt besser."},
+  {l:3, t:"Die Ergebnisse [*der|des@ko-adj~Genitiv Plural: „der Umfragen“] Umfragen widersprechen sich."},
+  {l:3, t:"Die Auswahl an Büchern [*ist|sind@ko-sp~Subjekt „die Auswahl“: Singular] groß."},
+  /* ---------- Ergänzung: Indirekte Rede ---------- */
+  {l:1, t:"Sie sagt, sie [*sei|ist@ir-k1~Konjunktiv I von „sein“] müde."},
+  {l:1, t:"Der Trainer meint, das Team [*spiele|spielt@ir-k1~Konjunktiv I von „spielen“: es spiele] gut."},
+  {l:1, t:"Er behauptet, er [*wisse|weiß@ir-k1~Konjunktiv I von „wissen“: er wisse] nichts davon."},
+  {l:1, t:"Die Zeitung berichtet, der Minister [*plane|plant@ir-k1~Konjunktiv I von „planen“] eine Reform."},
+  {l:1, t:"Sie sagten, sie [*hätten|haben@ir-k2~Konjunktiv I „sie haben“ = Indikativ: Ersatzform Konjunktiv II] keine Lust."},
+  {l:1, t:"Die Schüler erklärten, sie [*würden|werden@ir-k2~„sie werden“ = Indikativ: Ersatzform „würden“] morgen fehlen."},
+  {l:1, t:"Er sagte: „Ich bin krank.“ – Er sagte, [*er sei|ich sei|er ist@ir-pron~Pronomen anpassen und Konjunktiv I] krank."},
+  {l:1, t:"Sie sagte: „Ich habe Hunger.“ – Sie sagte, [*sie habe|ich habe|sie hat@ir-pron~Pronomen anpassen und Konjunktiv I] Hunger."},
+  {l:1, t:"Er fragte: „Kommst du mit?“ – Er fragte, [*ob ich mitkomme|ob du mitkommst|kommst du mit@ir-frage~Entscheidungsfrage: „ob“ und Pronomen anpassen]."},
+  {l:1, t:"Sie fragte: „Wo wohnst du?“ – Sie fragte, [*wo ich wohne|wo wohnst du|ob ich wohne@ir-frage~Ergänzungsfrage: Fragewort bleibt, Verb ans Ende]."},
+  {l:2, t:"Der Autor behauptet, Medien [*beeinflussten|beeinflussen@ir-k2~„sie beeinflussen“ = Indikativ: Ersatzform Konjunktiv II] das Wahlverhalten."},
+  {l:2, t:"Der Sprecher erklärte, die Regierung [*habe|hätte|hat@ir-k1~Konjunktiv I „habe“ ist eindeutig: keine Ersatzform nötig] die Lage im Griff."},
+  {l:2, t:"Sie erzählte, sie [*sei|wäre@ir-zeit~Vergangenheit: „sei“ + Partizip II (Konjunktiv I Perfekt)] gestern im Kino gewesen."},
+  {l:2, t:"Er gab an, er [*habe|hat@ir-zeit~Vergangenheit: „habe“ + Partizip II] den Brief nie erhalten."},
+  {l:2, t:"Die Zeugin sagte aus, sie [*habe|hatte@ir-zeit~Konjunktiv I Perfekt: habe gesehen] den Täter gesehen."},
+  {l:2, t:"Die Schüler sagten, sie [*hätten|haben@ir-zeit~„sie haben gelernt“ = Indikativ: Ersatzform „hätten gelernt“] viel gelernt."},
+  {l:2, t:"Der Arzt riet: „Bleiben Sie im Bett!“ – Der Arzt riet ihm, er [*solle|soll@ir-imp~Aufforderung: „sollen“ im Konjunktiv I] im Bett bleiben."},
+  {l:2, t:"Die Mutter sagte: „Räum dein Zimmer auf!“ – Die Mutter sagte, er [*solle|soll@ir-imp~Aufforderung mit „solle“] sein Zimmer aufräumen."},
+  {l:2, t:"Sie bat: „Hilf mir bitte!“ – Sie bat ihn, er [*möge|mag@ir-imp~höfliche Bitte: „möge“ (Konjunktiv I)] ihr helfen."},
+  {l:2, t:"Er sagte: „Ich komme morgen.“ – Er sagte, er komme [*am nächsten Tag|morgen@ir-pron~Zeitangabe aus der Sicht des Berichtenden anpassen]."},
+  {l:2, t:"Sie sagte: „Hier gefällt es mir.“ – Sie sagte, [*dort|hier@ir-pron~Ortsangabe anpassen: „hier“ → „dort“] gefalle es ihr."},
+  {l:2, t:"Er fragte: „Wann beginnt der Kurs?“ – Er fragte, [*wann der Kurs beginne|wann beginnt der Kurs|ob der Kurs beginne@ir-frage~Fragewort bleibt, Verb ans Ende, Konjunktiv I]."},
+  {l:2, t:"Die Ministerin betonte, man [*müsse|muss@ir-k1~Konjunktiv I von „müssen“] schnell handeln."},
+  {l:2, t:"Kritiker wenden ein, das Gesetz [*gehe|geht@ir-k1~Konjunktiv I von „gehen“] nicht weit genug."},
+  {l:3, t:"Der Autor vertritt die These, Bildung [*sei|ist|wäre@ir-k1~Konjunktiv I: distanzierte Wiedergabe] der Schlüssel zum Erfolg."},
+  {l:3, t:"Sie behauptete, die Kinder [*hätten|haben|hatten@ir-k2~„sie haben“ = Indikativ: Ersatzform „hätten“] das Fenster eingeschlagen."},
+  {l:3, t:"Er meinte, wir [*könnten|können@ir-k2~„wir können“ = Indikativ: Ersatzform „könnten“] früher gehen."},
+  {l:3, t:"Die Figur klagt, niemand [*verstehe|versteht|verstünde@ir-k1~Konjunktiv I von „verstehen“: er verstehe] sie."},
+  {l:3, t:"Die Autorin schreibt, die Menschen [*würden|werden@ir-k2~„sie werden“ = Indikativ: Ersatzform „würden“] immer einsamer."},
+  {l:3, t:"Er sagte: „Wir haben das nicht gewusst.“ – Er sagte, [*sie hätten|wir hätten|sie haben@ir-pron~Pronomen anpassen und Ersatzform Konjunktiv II] das nicht gewusst."},
+  {l:3, t:"Sie fragte: „Hast du meine Nachricht gelesen?“ – Sie fragte, [*ob ich ihre Nachricht gelesen habe|ob du meine Nachricht gelesen hast|hast du ihre Nachricht gelesen@ir-frage~„ob“ + Pronomen anpassen + Konjunktiv]."},
+  {l:3, t:"Die Ärztin sagte: „Sie müssen sich schonen.“ – Die Ärztin sagte, [*er müsse sich schonen|Sie müssen sich schonen|er muss sich schonen@ir-pron~Pronomen anpassen und Konjunktiv I]."},
+  {l:3, t:"Der Bürgermeister erklärte, die Stadt [*werde|wird|würde@ir-k1~„werden“ hat einen eindeutigen Konjunktiv I: sie werde] die Brücke sanieren."},
+  {l:3, t:"Der Kritiker urteilte, der Roman [*sei|wäre@ir-k1~Konjunktiv I ist eindeutig, Konjunktiv II nur als Ersatzform] langatmig."},
+  {l:3, t:"Er fragte die Schülerin, [*warum sie fehle|warum fehlst du|warum fehlt sie@ir-frage~indirekte Frage: Verb ans Ende]."},
+  {l:3, t:"Sie gestand, sie [*sei|habe@ir-zeit~„weggelaufen“ bildet das Perfekt mit „sein“] weggelaufen."},
+  {l:3, t:"Die Polizei teilte mit, der Fahrer [*sei|habe|hätte@ir-zeit~„fahren“ bildet das Perfekt mit „sein“: er sei gefahren] zu schnell gefahren."},
+  /* ---------- Ergänzung: Zitate einbinden ---------- */
+  {l:1, t:"Die Erzählerin nennt die Stadt „grau und still“ [*(Z. 3).|. (Z. 3)|(Z. 3)@zi-beleg~Satzpunkt nach der Belegklammer]"},
+  {l:1, t:"Der Vater sagt: „Ich habe keine Zeit.“ [*(Z. 12)|(Z. 12).@zi-beleg~nach einem vollständigen Satzzitat mit Punkt folgt nach dem Beleg kein weiterer Punkt]"},
+  {l:1, t:"Das lyrische Ich fühlt sich „verloren“ [*(V. 7).|(V. 7)@zi-beleg~Satzpunkt nach der Belegklammer]"},
+  {l:2, t:"Die Figur betont, sie wolle „nie wieder [*zurückkehren“|zurückkehren.“@zi-zeichen~Satzteil zitiert: Punkt außerhalb] (Z. 20)."},
+  {l:2, t:"Die Mutter warnt: „Pass auf, sonst [*passiert etwas!“|passiert etwas“!@zi-zeichen~Ausrufezeichen gehört zum Zitat] (Z. 8)"},
+  {l:2, t:"Der Sohn fragt: „Warum [*ich?“|ich“?@zi-zeichen~Fragezeichen gehört zum Zitat] (Z. 15)"},
+  {l:2, t:"Sie ruft: „Er sagte ‚Nein‘ und ging.“ – das innere Zitat steht in [*halben Anführungszeichen|ganzen Anführungszeichen|Klammern@zi-zz~Zitat im Zitat: halbe Anführungszeichen]."},
+  {l:3, t:"Das lyrische Ich nennt die Nacht „schwarz“ und [*„kalt“|„kalt.“@zi-zeichen~einzelne Wörter: Satzzeichen außerhalb] (V. 2 f.)."},
+  {l:3, t:"Die Figur fühlt sich „von allen [*verlassen“|verlassen.“@zi-zeichen~Satzteil: Punkt außerhalb des Zitats] (Z. 30)."},
+  {l:3, t:"Im Text heißt es, die Figur [*„fühlte sich wie ein Fremder“|„fühlte sich wie ein Fremder.“@zi-zeichen~Satzteil: kein Punkt im Zitat] (Z. 17)."},
+  {l:3, t:"Das lyrische Ich beschreibt sich als [*„müde⟦n⟧ Wanderer“|„müden Wanderer“@zi-klammer~grammatische Anpassung im Zitat in eckigen Klammern kennzeichnen] (V. 5)."},
+  {l:1, t:"Die Figur nennt ihren Bruder einen „Feigling“ [*(Z. 22).|. (Z. 22)|(Z. 22)@zi-beleg~Satzpunkt nach der Belegklammer]"},
+  {l:1, t:"Der Sprecher ist „allein“ [*(V. 1).|(V. 1)@zi-beleg~Satzpunkt nach der Belegklammer]"},
+  {l:2, t:"Die Erzählerin hält ihre Kindheit für [*„glücklich“|„glücklich.“@zi-zeichen~einzelnes Wort: Punkt außerhalb] (Z. 9)."},
+  {l:2, t:"Der Vater fragt: „Wer hat das [*getan?“|getan“?@zi-zeichen~Fragezeichen gehört zum Zitat] (Z. 31)"},
+  {l:3, t:"Die Figur sagt, sie sei „müde ⟦…⟧ vom [*Warten“|Warten.“@zi-zeichen~Satzteil: Punkt außerhalb] (Z. 40)."},
+  {l:3, t:"In dem Brief heißt es: „Sie schrieb mir: ‚Komm bald [*zurück.‘“|zurück.““|zurück.“@zi-zz~Zitat im Zitat: halbe Anführungszeichen innen, ganze außen] (Z. 18)"},
+  /* ---------- Ergänzung: Eindeutiger Bezug ---------- */
+  {l:1, t:"Lea traf Mia im Park. [*Lea|Sie@bz-pron~„Sie“ könnte Lea oder Mia meinen] erzählte von ihrem Urlaub."},
+  {l:1, t:"Der Lehrer sprach mit dem Schüler, nachdem [*der Schüler|er@bz-pron~„er“ könnte Lehrer oder Schüler meinen] die Klausur abgegeben hatte."},
+  {l:1, t:"[*Der Brief, den du geschrieben hast, liegt auf dem Schreibtisch.|Der Brief liegt auf dem Schreibtisch, den du geschrieben hast.@bz-rel~Relativsatz direkt hinter das Bezugswort „Brief“]"},
+  {l:1, t:"Die Kinder fütterten die Enten. [*Die Enten|Sie@bz-pron~„Sie“ könnte Kinder oder Enten meinen] waren sehr hungrig."},
+  {l:2, t:"Die Mutter rief ihre Tochter an. [*Diese|Sie@bz-dieser~„diese“ verweist auf die zuletzt genannte Person] war gerade beim Sport."},
+  {l:2, t:"Der Autor kritisiert den Politiker und [*dessen|seine@bz-dieser~„dessen“ verweist eindeutig auf den Politiker] Reformen."},
+  {l:2, t:"Die Ärztin untersuchte die Patientin und [*deren|ihre@bz-dieser~„deren“ verweist eindeutig auf die Patientin] Tochter."},
+  {l:2, t:"[*Als ich aus dem Fenster schaute, sah ich einen Vogel.|Aus dem Fenster schauend, fiel mir ein Vogel auf.@bz-part~die Partizipgruppe braucht dasselbe Subjekt wie der Hauptsatz]"},
+  {l:2, t:"[*Nachdem wir gegessen hatten, räumten wir den Tisch ab.|Nach dem Essen räumte sich der Tisch ab.@bz-part~der Tisch räumt sich nicht selbst ab]"},
+  {l:2, t:"[*Um das Turnier zu gewinnen, trainierte die Mannschaft täglich.|Um das Turnier zu gewinnen, war tägliches Training nötig.@bz-part~„um … zu“ braucht ein handelndes Subjekt im Hauptsatz]"},
+  {l:2, t:"[*Die Schülerin, die neben mir sitzt, hat ein neues Handy.|Die Schülerin hat ein neues Handy, die neben mir sitzt.@bz-rel~Relativsatz hinter das Bezugswort]"},
+  {l:3, t:"Die Ministerin kündigte eine Reform an. [*Diese|Sie@bz-dieser~„Diese“ meint die Reform, „Sie“ eher die Ministerin] soll im Herbst in Kraft treten."},
+  {l:3, t:"[*Weil er verschlafen hatte, verpasste Jonas den Bus.|Verschlafen, wurde der Bus von Jonas verpasst.@bz-part~die Partizipgruppe muss sich auf das Subjekt beziehen]"},
+  {l:3, t:"[*Mit siebzehn Jahren zog sie nach Berlin, wo sie Schauspiel studierte.|Mit siebzehn Jahren zog sie nach Berlin, die eine aufregende Stadt war.@bz-rel~„die“ hat kein passendes Bezugswort (Berlin ist Neutrum)]"},
+  {l:3, t:"[*Die Lehrerin bat die Schülerinnen, ihre eigenen Hefte mitzubringen.|Die Lehrerin bat die Schülerinnen, ihre Hefte mitzubringen.@bz-pron~„ihre“ könnte die Lehrerin oder die Schülerinnen meinen]"},
+  {l:3, t:"[*Den Roman, den sie im Urlaub gelesen hatte, empfahl sie ihrer Freundin.|Sie empfahl ihrer Freundin den Roman, mit der sie im Urlaub war, den sie gelesen hatte.@bz-rel~Relativsätze direkt an ihr Bezugswort]"},
+  {l:3, t:"Peter erzählte Tom von seinem Erfolg. – Gemeint ist Toms Erfolg: Peter erzählte Tom von [*dessen|seinem@bz-dieser~„dessen“ verweist auf Tom, „seinem“ eher auf Peter] Erfolg."},
+  /* ---------- Ergänzung: Satzbaufehler ---------- */
+  {l:1, t:"Sie freut sich[*,|.@sb-frag~mit Punkt wäre der dass-Satz ein Satzfragment] dass die Ferien beginnen."},
+  {l:1, t:"Er hat [*das Buch gestern gekauft|gekauft das Buch gestern@sb-klammer~Verbklammer: „hat … gekauft“]."},
+  {l:1, t:"Wir sind [*am Wochenende nach Hamburg gefahren|gefahren am Wochenende nach Hamburg@sb-klammer~Verbklammer: „sind … gefahren“]."},
+  {l:1, t:"Obwohl es regnete[*,|.@sb-frag~mit Punkt bliebe der obwohl-Satz ohne Hauptsatz] gingen wir spazieren."},
+  {l:1, t:"[*Der Junge, der den Ball geworfen hat, lacht.|Der Junge, der den Ball geworfen hat.@sb-verb~dem Satz fehlt das Prädikat des Hauptsatzes]"},
+  {l:2, t:"[*Die Figur, die lange gezögert hat, trifft endlich eine Entscheidung.|Die Figur, die lange gezögert hat und endlich eine Entscheidung.@sb-verb~im Hauptsatz fehlt das Verb]"},
+  {l:2, t:"[*Weil es spät war, gingen wir nach Hause.|Weil es spät war. Wir gingen nach Hause.@sb-frag~der weil-Satz kann nicht allein stehen]"},
+  {l:2, t:"[*Die Schüler, die gut gelernt hatten, bestanden die Prüfung.|Die Schüler, die gut gelernt hatten, sie bestanden die Prüfung.@sb-bruch~Satzbruch: das Subjekt wird doppelt genannt]"},
+  {l:2, t:"[*Der Autor zeigt, dass die Gesellschaft ungerecht ist.|Der Autor zeigt, dass die Gesellschaft, ist ungerecht.@sb-bruch~im dass-Satz steht das Verb am Ende]"},
+  {l:2, t:"Sie hat [*ihrer Freundin zum Geburtstag ein Buch geschenkt|geschenkt ihrer Freundin zum Geburtstag ein Buch@sb-klammer~Verbklammer: „hat … geschenkt“]."},
+  {l:2, t:"Der Zug wird [*wegen eines Signalfehlers später ankommen|ankommen später wegen eines Signalfehlers@sb-klammer~Verbklammer: „wird … ankommen“]."},
+  {l:3, t:"[*Die Autorin, die in Armut aufwuchs, schrieb viel und wurde berühmt.|Die Autorin, die, weil sie, als sie aufwuchs, arm war, viel schrieb, wurde berühmt.@sb-schachtel~Schachtelsatz auflösen]"},
+  {l:3, t:"[*Durch die Wiederholung wird die Verzweiflung der Figur betont.|Durch die Wiederholung betont die Verzweiflung der Figur.@sb-verb~es fehlt das Subjekt bzw. das Passiv „wird … betont“]"},
+  {l:3, t:"[*Viele Jugendliche lesen wenig, obwohl Lesen wichtig ist.|Viele Jugendliche, obwohl Lesen wichtig ist, lesen sie wenig.@sb-bruch~Satzbruch: „sie“ wiederholt das Subjekt]"},
+  {l:3, t:"[*Als sie den Brief öffnete, erschrak sie.|Als sie den Brief öffnete, und erschrak.@sb-frag~nach dem Nebensatz fehlt der Hauptsatz]"},
+  {l:3, t:"[*Das Gedicht besteht aus vier Strophen; die erste beschreibt den Herbst.|Das Gedicht, das aus vier Strophen besteht, wobei die erste, die den Herbst beschreibt.@sb-verb~kein vollständiger Hauptsatz]"},
+  {l:3, t:"[*Die Analyse zeigt, wie der Autor Spannung erzeugt.|Die Analyse zeigt, wie erzeugt der Autor Spannung.@sb-bruch~im indirekten Fragesatz steht das Verb am Ende]"},
+  {l:3, t:"[*Es ist unklar, ob die Reform Erfolg haben wird.|Ob die Reform Erfolg haben wird.@sb-frag~der ob-Satz allein ist ein Satzfragment]"},
+  {l:3, t:"[*Er hat versucht, den Fehler zu beheben, es ist ihm aber nicht gelungen.|Er hat versucht, den Fehler zu beheben, ist ihm aber nicht gelungen.@sb-bruch~im zweiten Teil fehlt das Subjekt „es“]"},
+  {l:3, t:"[*Das Theaterstück wurde 1890 uraufgeführt und war sofort ein Erfolg.|Das Theaterstück wurde 1890 uraufgeführt und es sofort ein Erfolg war.@sb-bruch~zwei Hauptsätze: Verb an zweiter Stelle]"},
+  /* ---------- Ergänzung: Temporal und Gegensatz ---------- */
+  {l:1, t:"[*Als|Wenn@wv-als~einmaliges Ereignis in der Vergangenheit: „als“] ich klein war, wohnten wir in München."},
+  {l:1, t:"[*Wenn|Als@wv-als~wiederholtes Ereignis: „wenn“ (= immer wenn)] es regnete, spielten wir drinnen."},
+  {l:1, t:"[*Als|Wenn@wv-als~einmalig: „als“] sie die Nachricht hörte, weinte sie."},
+  {l:1, t:"[*Bevor|Nachdem|Seit@wv-bevor~Was geschieht zuerst? Erst Hände waschen, dann essen] wir essen, waschen wir uns die Hände."},
+  {l:1, t:"[*Seit|Bevor|Als@wv-bevor~„seit“: Beginn in der Vergangenheit, dauert an] er in Berlin wohnt, fährt er Fahrrad."},
+  {l:1, t:"[*Sobald|Bevor|Seit@wv-bevor~„sobald“: unmittelbar danach] die Glocke läutet, beginnt der Unterricht."},
+  {l:1, t:"Er trinkt keinen Kaffee, [*sondern|aber@wv-sondern~nach Verneinung + Ersatz: „sondern“] Tee."},
+  {l:1, t:"Sie ist nicht reich, [*aber|sondern@wv-sondern~kein Ersatz, sondern Einschränkung: „aber“] glücklich."},
+  {l:1, t:"Er spielte Computer, [*statt|ohne|um@wv-statt~„statt … zu“: Alternative wird nicht gemacht] zu lernen."},
+  {l:1, t:"[*Während|Bevor|Nachdem@wv-waehrend~Gleichzeitigkeit: „während“] er kochte, deckte sie den Tisch."},
+  {l:2, t:"Nachdem sie gegessen [*hatten|haben@wv-nachdem~Vorzeitigkeit: Plusquamperfekt im nachdem-Satz], gingen sie spazieren."},
+  {l:2, t:"Nachdem er die Klausur geschrieben [*hat|hatte@wv-nachdem~Hauptsatz im Präsens: Perfekt im nachdem-Satz], fährt er in den Urlaub."},
+  {l:2, t:"Nachdem der Zug [*angekommen war|ankam@wv-nachdem~Vorzeitigkeit: Plusquamperfekt], stiegen alle aus."},
+  {l:2, t:"Der Vater ist streng, [*während|sondern|aber@wv-waehrend~Gegensatz zwischen zwei Personen: „während“ (= wohingegen)] die Mutter nachsichtig ist."},
+  {l:2, t:"Die Stadt wächst, [*wohingegen|sondern|denn@wv-waehrend~„wohingegen“: Gegensatz] die Dörfer schrumpfen."},
+  {l:2, t:"Die erste Strophe ist heiter, die zweite [*hingegen|sondern|trotzdem@wv-waehrend~„hingegen“: Gegensatz zum vorher Genannten] düster."},
+  {l:2, t:"Er hat nicht gelernt, [*stattdessen|anstatt|sondern@wv-statt~„stattdessen“ + Verb direkt danach] hat er geschlafen."},
+  {l:2, t:"[*Anstatt|Stattdessen|Sondern@wv-statt~„anstatt … zu“] zu antworten, schwieg sie."},
+  {l:2, t:"Das ist kein Gedicht, [*sondern|aber@wv-sondern~„kein … sondern“: Ersatz] ein Brief."},
+  {l:2, t:"[*Immer wenn|Als@wv-als~wiederholt: „immer wenn“] wir uns trafen, stritten wir."},
+  {l:2, t:"[*Bis|Seit|Bevor@wv-bevor~„bis“: Endpunkt der Dauer] der Bus kommt, warten wir hier."},
+  {l:2, t:"[*Solange|Sobald|Seit@wv-bevor~„solange“: gleichzeitig andauernd] es hell ist, spielen die Kinder draußen."},
+  {l:3, t:"Nachdem die Figur ihre Schuld [*erkannt hat|erkennt@wv-nachdem~Hauptsatz im Präsens: Perfekt im nachdem-Satz], bricht sie zusammen."},
+  {l:3, t:"[*Als|Wenn|Nachdem@wv-als~einmalig, gleichzeitig] die Revolution ausbrach, war der Dichter in Paris."},
+  {l:3, t:"Der Text kritisiert nicht die Figur, [*sondern|aber|jedoch@wv-sondern~Verneinung + Ersatz] die Gesellschaft."},
+  {l:3, t:"Die Figur ist zwar klug, [*aber|sondern@wv-sondern~„zwar … aber“: Einräumung] sie handelt unüberlegt."},
+  {l:3, t:"[*Ehe|Seit|Nachdem@wv-bevor~„ehe“ = bevor (gehoben)] er antworten konnte, war sie fort."},
+  {l:3, t:"[*Kaum|Sobald|Ehe@wv-bevor~„kaum … als“/„kaum dass“: unmittelbar danach] war er zu Hause, als das Telefon klingelte."},
+  {l:3, t:"Während die Exposition ruhig wirkt, [*steigert sich|sich steigert@wv-waehrend~nach dem Nebensatz: Verb an erster Stelle] im zweiten Akt die Spannung."},
+  {l:3, t:"Die Mehrheit stimmte zu, [*wohingegen|wodurch|sondern@wv-waehrend~Gegensatz] eine Minderheit dagegen protestierte."},
+  {l:3, t:"Statt die Probleme zu lösen, [*vertagte der Rat|der Rat vertagte@wv-statt~nach vorangestellter Infinitivgruppe: Verb zuerst] die Sitzung."},
+  /* ---------- Ergänzung: Stil und Register ---------- */
+  {l:1, t:"Mein Bruder ist größer [*als|wie@st-vgl~Komparativ + „als“] ich."},
+  {l:1, t:"Sie ist genauso alt [*wie|als@st-vgl~Gleichheit: „so … wie“] ihre Freundin."},
+  {l:1, t:"Er [*schreibt|tut schreiben@st-tun~„tun“ als Hilfsverb ist umgangssprachlich] gerade einen Brief."},
+  {l:1, t:"[*Niemand hat etwas gesehen.|Keiner hat nichts gesehen.@st-neg~doppelte Verneinung vermeiden]"},
+  {l:1, t:"Wir [*haben|ham@st-umg~Standardsprache: „haben“] heute frei."},
+  {l:1, t:"Ich [*habe es|habs@st-umg~Standardsprache: keine Verschleifung] nicht gewusst."},
+  {l:2, t:"In der Zeit, [*in der|wo@st-wo~zeitlicher Bezug: „in der“, nicht „wo“] der Roman spielt, gab es noch keine Elektrizität."},
+  {l:2, t:"Der Film war besser, [*als|wie@st-vgl~Komparativ + „als“] ich gedacht hatte."},
+  {l:2, t:"Die Analyse [*untersucht|macht eine Untersuchung@st-nomen~Verbalstil statt umständlichem Funktionsverb] die Sprache des Textes."},
+  {l:2, t:"Die Schule [*entschied|traf eine Entscheidung zur Durchführung@st-nomen~Nominalstil vermeiden] sich für den Ausflug."},
+  {l:2, t:"Der Autor [*beschreibt|macht eine Beschreibung von@st-nomen~Verbalstil] die Landschaft ausführlich."},
+  {l:2, t:"Die Figur [*äußert|sagt so@st-verb~präzises Verb statt vagem „sagen“] ihren Unmut."},
+  {l:2, t:"Der Text [*thematisiert|hat das Thema@st-verb~präzises Verb] die Folgen des Krieges."},
+  {l:2, t:"Das Gedicht [*besteht aus|hat@st-verb~präzises Verb statt „haben“] vier Strophen."},
+  {l:2, t:"[*Das hat niemand gewollt.|Das hat keiner nicht gewollt.@st-neg~doppelte Verneinung vermeiden]"},
+  {l:2, t:"Die Ergebnisse sind [*sehr gut|voll gut@st-register~„voll“ als Verstärkung ist umgangssprachlich]."},
+  {l:2, t:"Der Protagonist [*gerät in Schwierigkeiten|kriegt Probleme@st-register~„kriegen“ ist umgangssprachlich]."},
+  {l:3, t:"Die Regierung [*setzte die Reform um|brachte die Reform zur Umsetzung@st-nomen~Funktionsverbgefüge vermeiden]."},
+  {l:3, t:"[*Weil die Kosten stiegen, wurde das Projekt gestoppt.|Aufgrund der Steigerung der Kosten erfolgte die Einstellung des Projekts.@st-nomen~Nominalstil auflösen]"},
+  {l:3, t:"Die Autorin [*kritisiert|meckert über@st-register~sachliche Wortwahl in der Analyse] die Konsumgesellschaft."},
+  {l:3, t:"Die Figur [*verlässt|haut ab aus@st-register~umgangssprachlich] das Elternhaus."},
+  {l:3, t:"Das Ergebnis fiel schlechter aus, [*als|wie|als wie@st-vgl~Komparativ + „als“; „als wie“ ist umgangssprachlich] erwartet."},
+  {l:3, t:"Der Redner [*appelliert an|tut appellieren an@st-tun~kein „tun“ als Hilfsverb] die Zuhörer."},
+  {l:3, t:"Die Szene [*verdeutlicht|zeigt so richtig@st-verb~präzises Wirkungsverb, keine Umgangssprache] den Konflikt."},
+  /* ---------- Ergänzung: Kohärenz ---------- */
+  {l:1, t:"Das Handy ist praktisch. [*Allerdings|Deshalb|Zum Beispiel@kh-gegen~Einschränkung des Vorangehenden] lenkt es oft ab."},
+  {l:1, t:"Sport ist gesund. [*Zum Beispiel|Dagegen|Folglich@kh-bsp~Beispiel einleiten] stärkt Laufen das Herz."},
+  {l:1, t:"Erstens ist der Weg kurz. [*Zweitens|Drittens|Erstens@kh-reihe~Reihenfolge fortsetzen] ist er sicher."},
+  {l:1, t:"Es hat stark geregnet. [*Deshalb|Trotzdem|Beispielsweise@kh-folge~Folge des Regens] ist der Keller nass."},
+  {l:1, t:"Die Schule hat eine neue Mensa. [*Dort|Dann|Deshalb@kh-verweis~Ortsverweis auf „Mensa“] essen viele Schüler zu Mittag."},
+  {l:2, t:"Viele befürworten die Schuluniform. [*Dagegen spricht jedoch|Daraus folgt|Ein Beispiel ist@kh-gegen~Gegenposition einleiten], dass sie die Individualität einschränkt."},
+  {l:2, t:"Die Studie umfasst nur hundert Personen. [*Daher|Dagegen|Beispielsweise@kh-folge~Folgerung] sind die Ergebnisse nicht repräsentativ."},
+  {l:2, t:"Der Autor nennt mehrere Argumente. [*Das wichtigste davon|Dieses Argument|Ein Gegenargument@kh-verweis~Verweis auf die genannten Argumente] betrifft die Kosten."},
+  {l:2, t:"Einerseits spart das Homeoffice Zeit. [*Andererseits|Erstens|Folglich@kh-gegen~„einerseits … andererseits“] fehlt der Kontakt zu Kollegen."},
+  {l:2, t:"Viele Argumente sprechen für den Ausbau. [*Insgesamt|Erstens|Beispielsweise@kh-zus~Zusammenfassung] überwiegen die Vorteile."},
+  {l:2, t:"Smartphones bieten viele Möglichkeiten. [*So|Dennoch|Erstens@kh-bsp~„so“ leitet ein Beispiel ein] kann man unterwegs lernen."},
+  {l:2, t:"Der Verkehr nimmt zu. [*Dies|Diese@kh-verweis~„dies“ verweist auf den ganzen Sachverhalt] führt zu mehr Lärm."},
+  {l:3, t:"Die Gegner verweisen auf hohe Kosten. [*Diesem Einwand lässt sich entgegenhalten|Daraus ergibt sich|Zum Beispiel@kh-gegen~Gegenargument entkräften], dass die Folgekosten sinken."},
+  {l:3, t:"Kurze Sätze erzeugen Tempo. [*Darüber hinaus|Dagegen|Folglich@kh-reihe~weiteres Argument anschließen] wirken sie eindringlich."},
+  {l:3, t:"Die Ergebnisse widersprechen sich. [*Folglich|Beispielsweise|Darüber hinaus@kh-folge~Schlussfolgerung] ist weitere Forschung nötig."},
+  {l:3, t:"Wägt man alle Argumente ab, [*so zeigt sich|zeigt sich so@kh-zus~„so“ am Anfang des Hauptsatzes + Verb], dass ein Kompromiss sinnvoll ist."},
+  {l:3, t:"Zwar sind die Kosten hoch, [*doch|denn|deshalb@kh-gegen~„zwar … doch“: Einräumung und Gegenargument] der Nutzen überwiegt."},
+  {l:3, t:"Der Text endet offen. [*Dadurch|Dagegen|Zum Beispiel@kh-folge~Folge des offenen Endes] wird der Leser zum Weiterdenken angeregt."},
+  {l:3, t:"Abschließend [*lässt sich festhalten|festhalten lässt sich@kh-zus~nach „abschließend“ folgt das Verb], dass beide Positionen berechtigt sind."}
 ];
 /* Satz bauen: s = richtige Sätze (Wörter durch Leerzeichen, Komma als eigenes Wort), d = unpassende Karten */
 const BUILD = [
@@ -870,7 +1190,99 @@ const BUILD = [
   {l:3, tp:["st"], p:"Ersetze „wo“: Das war der Moment, wo sie aufgab.", s:["das war der Moment , in dem sie aufgab"], d:"wo", r:"st-wo", x:"Bei Zeitangaben kein „wo“: der Moment, in dem."},
   {l:2, tp:["kh"], p:"Verbinde die Aussagen mit „dadurch“: Die Mieten steigen. Viele Familien ziehen aufs Land.", s:["die Mieten steigen , dadurch ziehen viele Familien aufs Land"], d:"weil", r:"kh-verweis", x:"„dadurch“ verweist auf den vorangehenden Sachverhalt und nennt die Folge; das Verb folgt direkt."},
   {l:2, tp:["kh"], p:"Leite die Gegenposition ein: Die Kosten sind hoch.", s:["dagegen spricht , dass die Kosten hoch sind"], d:"daraus|sind", r:"kh-gegen", x:"„Dagegen spricht, dass …“ leitet ein Gegenargument ein; im dass-Satz steht das Verb am Ende."},
-  {l:3, tp:["kh"], p:"Formuliere eine Folgerung: Die Studie ist nicht repräsentativ.", s:["daraus folgt , dass die Studie nicht repräsentativ ist"], d:"dagegen|sind", r:"kh-folge", x:"„Daraus folgt, dass …“ zieht eine Schlussfolgerung aus dem Vorangehenden."}
+  {l:3, tp:["kh"], p:"Formuliere eine Folgerung: Die Studie ist nicht repräsentativ.", s:["daraus folgt , dass die Studie nicht repräsentativ ist"], d:"dagegen|sind", r:"kh-folge", x:"„Daraus folgt, dass …“ zieht eine Schlussfolgerung aus dem Vorangehenden."},
+  {l:1, tp:["kv"], p:"Verbinde mit „weil“: Er trägt eine Jacke. Es ist kalt.", s:["er trägt eine Jacke , weil es kalt ist","weil es kalt ist , trägt er eine Jacke"], d:"denn", r:"kv-weil", x:"Im weil-Satz steht das Verb (ist) am Ende."},
+  {l:1, tp:["kv"], p:"Verbinde mit „denn“: Sie lacht. Der Film ist lustig.", s:["sie lacht , denn der Film ist lustig"], d:"weil", r:"kv-denn", x:"Nach „denn“ bleibt die Hauptsatzstellung (der Film ist)."},
+  {l:1, tp:["kv"], p:"Verbinde mit „deshalb“: Es regnet. Wir bleiben drinnen.", s:["es regnet , deshalb bleiben wir drinnen","es regnet , wir bleiben deshalb drinnen"], d:"weil", r:"kv-deshalb", x:"Nach „deshalb“ am Anfang folgt direkt das Verb (bleiben wir)."},
+  {l:1, tp:["kv"], p:"Verbinde mit „obwohl“: Er ist krank. Er geht zur Schule.", s:["er geht zur Schule , obwohl er krank ist","obwohl er krank ist , geht er zur Schule"], d:"weil", r:"kv-obwohl", x:"Gegengrund; im obwohl-Satz steht das Verb am Ende."},
+  {l:1, tp:["kv"], p:"Verbinde mit „wenn“: Du hast Zeit. Komm vorbei.", s:["wenn du Zeit hast , komm vorbei","komm vorbei , wenn du Zeit hast"], d:"denn", r:"kv-wenn", x:"Bedingung; Verb im wenn-Satz am Ende (hast)."},
+  {l:1, tp:["kv"], p:"Verbinde mit „aber“: Das Essen ist teuer. Es schmeckt gut.", s:["das Essen ist teuer , aber es schmeckt gut"], d:"sondern", r:"kv-aber", x:"Gegensatz ohne Verneinung: „aber“."},
+  {l:1, tp:["kv"], p:"Verbinde mit „sodass“: Er rannte schnell. Er erreichte den Bus.", s:["er rannte schnell , sodass er den Bus erreichte"], d:"damit", r:"kv-sodass", x:"Folge; Verb am Ende (erreichte)."},
+  {l:1, tp:["kv"], p:"Drücke den Zweck mit „um … zu“ aus: Sie spart. Sie will ein Auto kaufen.", s:["sie spart , um ein Auto zu kaufen"], d:"damit|will", r:"kv-umzu", x:"Gleiches Subjekt: „um … zu“ + Infinitiv."},
+  {l:1, tp:["kv"], p:"Verbinde mit „trotzdem“: Es war spät. Wir blieben noch.", s:["es war spät , trotzdem blieben wir noch","es war spät , wir blieben trotzdem noch"], d:"obwohl", r:"kv-trotzdem", x:"Nach „trotzdem“ am Anfang folgt direkt das Verb."},
+  {l:1, tp:["kv"], p:"Ersetze den Nebensatz durch „wegen“: Weil es Nebel gab, landete das Flugzeug später.", s:["wegen des Nebels landete das Flugzeug später","das Flugzeug landete wegen des Nebels später"], d:"dem|Nebel", r:"kv-wegen", x:"„wegen“ + Genitiv: des Nebels."},
+  {l:2, tp:["kv"], p:"Verbinde mit „da“ und stelle den Grund an den Anfang: Der Kurs ist voll. Wir müssen warten.", s:["da der Kurs voll ist , müssen wir warten"], d:"denn", r:"kv-da", x:"Nach dem vorangestellten da-Satz steht das Verb des Hauptsatzes zuerst."},
+  {l:2, tp:["kv"], p:"Verbinde mit „damit“: Der Lehrer spricht laut. Alle hören ihn.", s:["der Lehrer spricht laut , damit alle ihn hören"], d:"um|zu", r:"kv-damit", x:"Subjektwechsel (alle): „damit“ statt „um … zu“."},
+  {l:2, tp:["kv"], p:"Verbinde mit „indem“ (Mittel): Er beruhigte das Kind. Er sang ein Lied.", s:["er beruhigte das Kind , indem er ein Lied sang"], d:"damit", r:"kv-indem", x:"„indem“ nennt das Mittel; Verb am Ende (sang)."},
+  {l:2, tp:["kv"], p:"Verbinde mit „ohne … zu“: Sie unterschrieb den Vertrag. Sie las ihn nicht.", s:["sie unterschrieb den Vertrag , ohne ihn zu lesen"], d:"las|nicht", r:"kv-ohne", x:"„ohne … zu“ ersetzt die Verneinung."},
+  {l:2, tp:["kv"], p:"Bilde einen Satz mit „je …, desto“: Man liest mehr. Der Wortschatz wird größer.", s:["je mehr man liest , desto größer wird der Wortschatz"], d:"so|weil", r:"kv-je", x:"Im je-Teil Verb am Ende, im desto-Teil Verb nach dem Komparativ."},
+  {l:2, tp:["kv"], p:"Verbinde mit „folglich“: Die Brücke ist gesperrt. Der Verkehr wird umgeleitet.", s:["die Brücke ist gesperrt , folglich wird der Verkehr umgeleitet"], d:"weil", r:"kv-folglich", x:"„folglich“ + Verb direkt danach."},
+  {l:2, tp:["kv"], p:"Verbinde mit „wodurch“: Der Autor wiederholt das Wort „allein“. Die Einsamkeit wird betont.", s:["der Autor wiederholt das Wort „allein“ , wodurch die Einsamkeit betont wird"], d:"womit|weil", r:"kv-wodurch", x:"„wodurch“ schließt eine Folge des ganzen Satzes an; Verb am Ende."},
+  {l:2, tp:["kv"], p:"Verbinde mit „zumal“: Wir sollten früher losfahren. Es soll Stau geben.", s:["wir sollten früher losfahren , zumal es Stau geben soll"], d:"obwohl", r:"kv-zumal", x:"„zumal“ nennt einen zusätzlichen Grund; Verb am Ende."},
+  {l:2, tp:["kv"], p:"Ersetze den Nebensatz durch „trotz“: Obwohl es regnete, fand das Konzert statt.", s:["trotz des Regens fand das Konzert statt","das Konzert fand trotz des Regens statt"], d:"dem|obwohl", r:"kv-wegen", x:"„trotz“ + Genitiv: des Regens."},
+  {l:2, tp:["kv"], p:"Ordne die Wörter. Eine Karte passt nicht.", s:["weil sie verschlafen hatte , kam sie zu spät"], d:"denn", r:"kv-wortst", x:"Nach dem vorangestellten weil-Satz steht das Verb des Hauptsatzes zuerst (kam sie)."},
+  {l:2, tp:["kv"], p:"Verbinde mit „sodass“: Der Vortrag war lang. Einige schliefen ein.", s:["der Vortrag war lang , sodass einige einschliefen"], d:"schliefen|ein", r:"kv-sodass", x:"Im sodass-Satz wird das trennbare Verb zusammengeschrieben und steht am Ende."},
+  {l:3, tp:["kv"], p:"Verbinde mit „infolgedessen“: Die Firma machte Verluste. Sie musste Stellen streichen.", s:["die Firma machte Verluste , infolgedessen musste sie Stellen streichen"], d:"weil", r:"kv-folglich", x:"„infolgedessen“ = als Folge davon; Verb direkt danach."},
+  {l:3, tp:["kv"], p:"Formuliere als Zweck mit „um … zu“: Der Autor verwendet Metaphern. Er will die Stimmung verdeutlichen.", s:["der Autor verwendet Metaphern , um die Stimmung zu verdeutlichen"], d:"damit|will", r:"kv-umzu", x:"Gleiches Subjekt: „um … zu“."},
+  {l:3, tp:["kv"], p:"Formuliere als Mittel mit „indem“: Die Autorin erzeugt Spannung. Sie verzögert die Auflösung.", s:["die Autorin erzeugt Spannung , indem sie die Auflösung verzögert"], d:"damit|sodass", r:"kv-indem", x:"„indem“ nennt das Mittel."},
+  {l:3, tp:["kv"], p:"Verbinde mit „weshalb“: Die Figur lügt. Deshalb vertraut ihr niemand mehr.", s:["die Figur lügt , weshalb ihr niemand mehr vertraut"], d:"deshalb", r:"kv-wodurch", x:"„weshalb“ leitet einen Nebensatz ein: Verb am Ende."},
+  {l:3, tp:["kv"], p:"Verbinde mit „obgleich“: Die Argumente sind schwach. Die Rede wirkt überzeugend.", s:["die Rede wirkt überzeugend , obgleich die Argumente schwach sind","obgleich die Argumente schwach sind , wirkt die Rede überzeugend"], d:"weil", r:"kv-obwohl", x:"„obgleich“ = obwohl; Verb am Ende."},
+  {l:3, tp:["kv"], p:"Verbinde mit „aufgrund“ (Präpositionalgruppe): Weil Beweise fehlen, wird das Verfahren eingestellt.", s:["aufgrund fehlender Beweise wird das Verfahren eingestellt","das Verfahren wird aufgrund fehlender Beweise eingestellt"], d:"weil|fehlen", r:"kv-wegen", x:"„aufgrund“ + Genitiv: fehlender Beweise."},
+  {l:3, tp:["kv"], p:"Verbinde mit „sofern“: Das Wetter hält. Das Fest findet draußen statt.", s:["sofern das Wetter hält , findet das Fest draußen statt","das Fest findet draußen statt , sofern das Wetter hält"], d:"obwohl", r:"kv-wenn", x:"„sofern“ = vorausgesetzt, dass."},
+  {l:3, tp:["kv"], p:"Verbinde mit „statt … zu“: Er diskutierte nicht. Er verließ den Raum.", s:["statt zu diskutieren , verließ er den Raum","er verließ den Raum , statt zu diskutieren"], d:"diskutierte|nicht", r:"kv-ohne", x:"„statt … zu“: Die Alternative unterbleibt."},
+  {l:3, tp:["kv"], p:"Verbinde mit „dennoch“: Die Autorin war erfolgreich. Sie blieb bescheiden.", s:["die Autorin war erfolgreich , dennoch blieb sie bescheiden","die Autorin war erfolgreich , sie blieb dennoch bescheiden"], d:"obwohl", r:"kv-trotzdem", x:"„dennoch“ = trotzdem; Verb direkt danach."},
+  {l:1, tp:["ko"], p:"Ordne die Wörter zu einem Satz. Eine Verbform passt nicht.", s:["die Kinder spielen im Garten"], d:"spielt", r:"ko-sp", x:"Plural-Subjekt „die Kinder“ → spielen."},
+  {l:1, tp:["ko"], p:"Ordne die Wörter zu einem Satz. Eine Verbform passt nicht.", s:["Tom und Lisa gehen ins Kino","ins Kino gehen Tom und Lisa"], d:"geht", r:"ko-sp-und", x:"Zwei Subjekte mit „und“ → Plural."},
+  {l:1, tp:["ko"], p:"Bilde einen Satz mit Relativsatz. Ein Wort passt nicht.", s:["der Mann , der dort steht , ist mein Onkel"], d:"das|die", r:"ko-rel", x:"Bezugswort „der Mann“ → Relativpronomen „der“."},
+  {l:1, tp:["ko"], p:"Ordne die Wörter. Eine Form passt nicht.", s:["wir helfen dem Nachbarn"], d:"den", r:"ko-rekt", x:"„helfen“ + Dativ: dem Nachbarn."},
+  {l:2, tp:["ko"], p:"Ordne die Wörter. Eine Verbform passt nicht.", s:["die Hälfte der Schüler fehlt heute"], d:"fehlen", r:"ko-sp", x:"Subjekt ist „die Hälfte“ (Singular)."},
+  {l:2, tp:["ko"], p:"Bilde einen Satz mit „dessen“ oder „deren“. Eine Form passt nicht.", s:["der Autor , dessen Buch ich lese , kommt aus Wien"], d:"deren", r:"ko-dessen", x:"Bezugswort „der Autor“ (Maskulinum) → dessen."},
+  {l:2, tp:["ko"], p:"Bilde einen Satz mit „dessen“ oder „deren“. Eine Form passt nicht.", s:["die Sängerin , deren Lied bekannt ist , tritt heute auf"], d:"dessen", r:"ko-dessen", x:"Bezugswort „die Sängerin“ (Femininum) → deren."},
+  {l:2, tp:["ko"], p:"Ordne die Wörter. Eine Form passt nicht.", s:["wir besuchten Herrn Weber , unseren alten Lehrer"], d:"unserem", r:"ko-app", x:"Apposition im Akkusativ wie „Herrn Weber“."},
+  {l:2, tp:["ko"], p:"Bilde einen Satz mit „was“ oder „das“. Ein Wort passt nicht.", s:["alles , was sie sagt , stimmt"], d:"das", r:"ko-was", x:"Nach „alles“ steht „was“."},
+  {l:2, tp:["ko"], p:"Ordne die Wörter. Eine Form passt nicht.", s:["sie sprach mit dem Kunden"], d:"Kunde", r:"ko-ndekl", x:"n-Deklination: dem Kunden."},
+  {l:2, tp:["ko"], p:"Ordne die Wörter. Eine Form passt nicht.", s:["während des Konzerts klingelte ein Handy","ein Handy klingelte während des Konzerts"], d:"dem", r:"ko-rekt", x:"„während“ + Genitiv: des Konzerts."},
+  {l:3, tp:["ko"], p:"Ordne die Wörter. Eine Verbform passt nicht.", s:["er ist einer der Spieler , die das Spiel entschieden haben"], d:"hat", r:"ko-rel-num", x:"„die“ bezieht sich auf „Spieler“ (Plural) → haben."},
+  {l:3, tp:["ko"], p:"Ordne die Wörter. Eine Verbform passt nicht.", s:["entweder du oder deine Eltern müssen unterschreiben"], d:"musst", r:"ko-sp-oder", x:"Das Verb richtet sich nach dem näheren Subjekt („deine Eltern“)."},
+  {l:3, tp:["ko"], p:"Ordne die Wörter. Eine Form passt nicht.", s:["er gedachte seines verstorbenen Vaters"], d:"seinem", r:"ko-rekt", x:"„gedenken“ + Genitiv."},
+  {l:3, tp:["ko"], p:"Ordne die Wörter. Eine Form passt nicht.", s:["bei starkem Regen fällt das Training aus","das Training fällt bei starkem Regen aus"], d:"starken", r:"ko-adj", x:"Ohne Artikel: starke Deklination, Dativ Maskulinum „starkem“."},
+  {l:3, tp:["ko"], p:"Ordne die Wörter. Eine Form passt nicht.", s:["die Ärztin , mit deren Hilfe er gesund wurde , erhielt einen Preis"], d:"dessen", r:"ko-dessen", x:"Bezugswort „die Ärztin“ → deren."},
+  {l:3, tp:["ko"], p:"Ordne die Wörter. Eine Verbform passt nicht.", s:["du und ich müssen zusammenhalten"], d:"musst", r:"ko-person", x:"„du und ich“ = wir: müssen."},
+  {l:3, tp:["ko"], p:"Ordne die Wörter. Eine Form passt nicht.", s:["sie dankte dem Präsidenten für die Einladung"], d:"Präsident", r:"ko-ndekl", x:"n-Deklination: dem Präsidenten."},
+  {l:1, tp:["ir"], p:"Gib in indirekter Rede wieder: „Ich bin müde.“ (Beginne mit: Er sagte …)", s:["er sagte , er sei müde"], d:"ist|ich", r:"ir-k1", x:"Konjunktiv I von „sein“: er sei; Pronomen anpassen."},
+  {l:1, tp:["ir"], p:"Gib in indirekter Rede wieder: „Ich komme später.“ (Beginne mit: Sie sagte …)", s:["sie sagte , sie komme später"], d:"kommt|ich", r:"ir-k1", x:"Konjunktiv I: sie komme."},
+  {l:2, tp:["ir"], p:"Gib in indirekter Rede wieder: „Wir haben Hunger.“ (Beginne mit: Die Kinder riefen …)", s:["die Kinder riefen , sie hätten Hunger"], d:"haben|wir", r:"ir-k2", x:"„sie haben“ = Indikativ: Ersatzform „hätten“."},
+  {l:2, tp:["ir"], p:"Gib als indirekte Frage wieder: „Wo ist der Bahnhof?“ (Beginne mit: Er fragte …)", s:["er fragte , wo der Bahnhof sei"], d:"ist|ob", r:"ir-frage", x:"Fragewort bleibt, Verb ans Ende, Konjunktiv I."},
+  {l:2, tp:["ir"], p:"Gib die Aufforderung indirekt wieder: „Mach die Tür zu!“ (Beginne mit: Sie sagte, er …)", s:["sie sagte , er solle die Tür zumachen"], d:"soll|mach", r:"ir-imp", x:"Aufforderung mit „solle“."},
+  {l:3, tp:["ir"], p:"Gib in indirekter Rede wieder: „Ich habe den Schlüssel verloren.“ (Beginne mit: Er gab zu …)", s:["er gab zu , er habe den Schlüssel verloren"], d:"hat|ich", r:"ir-zeit", x:"Vergangenheit in indirekter Rede: „habe“ + Partizip II."},
+  {l:3, tp:["ir"], p:"Gib in indirekter Rede wieder: „Wir werden das Problem lösen.“ (Beginne mit: Die Ministerin versprach, man …)", s:["die Ministerin versprach , man werde das Problem lösen"], d:"wird|würden", r:"ir-k1", x:"„man werde“: eindeutiger Konjunktiv I."},
+  {l:3, tp:["ir"], p:"Gib als indirekte Frage wieder: „Hast du das Buch gelesen?“ (Beginne mit: Sie fragte mich …)", s:["sie fragte mich , ob ich das Buch gelesen habe"], d:"hast|du", r:"ir-frage", x:"Entscheidungsfrage mit „ob“; Pronomen anpassen."},
+  {l:1, tp:["zi"], p:"Baue den Satz mit Zitat und Beleg. Original (Z. 7): „Der Wald war dunkel.“", s:["der Erzähler beschreibt den Wald als „dunkel“ (Z. 7)"], d:"„dunkel.“", r:"zi-beleg", x:"Einzelwort ohne Satzpunkt im Zitat; Beleg in Klammern danach."},
+  {l:2, tp:["zi"], p:"Baue den Satz mit Zitat. Original (V. 4): „Mein Herz ist schwer.“", s:["das lyrische Ich sagt , sein Herz sei „schwer“ (V. 4)"], d:"ist|„schwer.“", r:"zi-verb", x:"Zitat grammatisch einbauen (indirekte Rede); einzelnes Wort zitiert."},
+  {l:2, tp:["zi"], p:"Baue den Satz mit Zitat. Original (Z. 15): „Ich will nach Hause.“", s:["die Figur äußert den Wunsch , „nach Hause“ zu gehen (Z. 15)"], d:"Hause.“|will", r:"zi-verb", x:"Teilzitat grammatisch eingebaut; Satzzeichen außerhalb."},
+  {l:3, tp:["zi"], p:"Baue den Satz mit Zitat. Original (Z. 3): „Die Straßen waren leer und still.“", s:["der Erzähler beschreibt die Straßen als „leer und still“ (Z. 3)"], d:"still.“|waren", r:"zi-zeichen", x:"Teilzitat ohne Satzpunkt; Beleg nach dem Zitat."},
+  {l:1, tp:["bz"], p:"Formuliere eindeutig (gemeint ist: die Tochter war krank): Die Mutter rief die Tochter an, weil sie krank war.", s:["die Mutter rief die Tochter an , weil diese krank war"], d:"sie", r:"bz-dieser", x:"„diese“ verweist auf die zuletzt Genannte (die Tochter)."},
+  {l:2, tp:["bz"], p:"Stelle den Relativsatz direkt hinter sein Bezugswort: Der Schüler hat gewonnen, der am schnellsten lief.", s:["der Schüler , der am schnellsten lief , hat gewonnen"], d:"das", r:"bz-rel", x:"Der Relativsatz steht hinter „der Schüler“."},
+  {l:2, tp:["bz"], p:"Löse die Partizipgruppe auf: Im Zug sitzend fiel mir ein Fehler auf.", s:["als ich im Zug saß , fiel mir ein Fehler auf"], d:"sitzend", r:"bz-part", x:"Der Fehler sitzt nicht im Zug: Nebensatz mit eigenem Subjekt."},
+  {l:3, tp:["bz"], p:"Formuliere eindeutig (gemeint ist: das Buch des Freundes): Er gab seinem Freund sein Buch zurück.", s:["er gab seinem Freund dessen Buch zurück"], d:"sein", r:"bz-dieser", x:"„dessen“ verweist eindeutig auf den Freund."},
+  {l:1, tp:["sb"], p:"Bilde einen Satz mit korrekter Verbklammer. Eine Form passt nicht.", s:["wir haben gestern einen Film gesehen"], d:"hat", r:"sb-klammer", x:"„haben … gesehen“ umschließt das Mittelfeld."},
+  {l:2, tp:["sb"], p:"Verbinde zu einem vollständigen Satz (kein Satzfragment): Er lachte. Obwohl er traurig war.", s:["er lachte , obwohl er traurig war","obwohl er traurig war , lachte er"], d:".", r:"sb-frag", x:"Der obwohl-Satz braucht einen Hauptsatz."},
+  {l:2, tp:["sb"], p:"Bilde den Satz ohne Satzbruch. Eine Karte passt nicht.", s:["das Mädchen , das gewonnen hat , freut sich"], d:"es", r:"sb-bruch", x:"Kein zweites Subjekt „es“ nach dem Relativsatz."},
+  {l:2, tp:["sb"], p:"Bilde einen Satz mit korrekter Verbklammer. Eine Form passt nicht.", s:["sie wird morgen nach Paris fliegen"], d:"fliegt", r:"sb-klammer", x:"Futur: „wird … fliegen“."},
+  {l:3, tp:["sb"], p:"Ergänze das fehlende Prädikat. Eine Karte passt nicht.", s:["die Figur , die alles verloren hat , beginnt ein neues Leben"], d:"und", r:"sb-verb", x:"Der Hauptsatz braucht ein Verb (beginnt)."},
+  {l:3, tp:["sb"], p:"Bilde den Satz ohne Satzbruch. Eine Karte passt nicht.", s:["der Autor zeigt , wie die Figur scheitert"], d:"dass", r:"sb-bruch", x:"Indirekter Fragesatz: Verb am Ende."},
+  {l:1, tp:["wv"], p:"Verbinde mit „als“: Ich kam nach Hause. Das Essen war fertig.", s:["als ich nach Hause kam , war das Essen fertig"], d:"wenn", r:"wv-als", x:"Einmaliges Ereignis in der Vergangenheit: „als“."},
+  {l:1, tp:["wv"], p:"Verbinde mit „wenn“ (wiederholt): Er hatte Ferien. Er besuchte immer seine Oma.", s:["wenn er Ferien hatte , besuchte er immer seine Oma"], d:"als", r:"wv-als", x:"Wiederholung: „wenn“ (= immer wenn)."},
+  {l:2, tp:["wv"], p:"Verbinde mit „nachdem“: Sie hatte das Buch gelesen. Sie schrieb eine Rezension.", s:["nachdem sie das Buch gelesen hatte , schrieb sie eine Rezension"], d:"hat|las", r:"wv-nachdem", x:"Vorzeitigkeit: Plusquamperfekt im nachdem-Satz."},
+  {l:2, tp:["wv"], p:"Verbinde mit „bevor“: Wir gehen ins Bett. Wir putzen die Zähne.", s:["bevor wir ins Bett gehen , putzen wir die Zähne","wir putzen die Zähne , bevor wir ins Bett gehen"], d:"nachdem", r:"wv-bevor", x:"Erst Zähne putzen, dann ins Bett: „bevor“."},
+  {l:2, tp:["wv"], p:"Verbinde mit „nicht …, sondern“: Er fährt nicht mit dem Bus. Er fährt mit dem Rad.", s:["er fährt nicht mit dem Bus , sondern mit dem Rad"], d:"aber", r:"wv-sondern", x:"Verneinung + Ersatz: „sondern“."},
+  {l:3, tp:["wv"], p:"Verbinde mit „wohingegen“: Die Stadt ist laut. Das Dorf ist ruhig.", s:["die Stadt ist laut , wohingegen das Dorf ruhig ist"], d:"sondern", r:"wv-waehrend", x:"Gegensatz; Verb im Nebensatz am Ende."},
+  {l:3, tp:["wv"], p:"Verbinde mit „stattdessen“: Er hat nicht gelernt. Er hat gespielt.", s:["er hat nicht gelernt , stattdessen hat er gespielt"], d:"anstatt", r:"wv-statt", x:"„stattdessen“ + Verb direkt danach."},
+  {l:3, tp:["wv"], p:"Verbinde mit „seit“: Sie wohnt in Köln. Sie fährt kein Auto mehr.", s:["seit sie in Köln wohnt , fährt sie kein Auto mehr"], d:"bevor", r:"wv-bevor", x:"„seit“: Beginn in der Vergangenheit, dauert an."},
+  {l:1, tp:["st"], p:"Bilde einen Vergleich: Der Hund ist groß. Die Katze ist kleiner.", s:["der Hund ist größer als die Katze"], d:"wie", r:"st-vgl", x:"Komparativ + „als“."},
+  {l:1, tp:["st"], p:"Formuliere ohne „tun“: Er tut gerade lesen.", s:["er liest gerade"], d:"tut|lesen", r:"st-tun", x:"„tun“ als Hilfsverb ist umgangssprachlich."},
+  {l:2, tp:["st"], p:"Formuliere im Verbalstil: Die Polizei nahm eine Überprüfung der Papiere vor.", s:["die Polizei überprüfte die Papiere"], d:"Überprüfung|nahm|vor", r:"st-nomen", x:"Verb statt Nominalgruppe mit Funktionsverb."},
+  {l:2, tp:["st"], p:"Ersetze „wo“: Es war der Tag, wo alles begann.", s:["es war der Tag , an dem alles begann"], d:"wo", r:"st-wo", x:"Zeitbezug: „an dem“ statt „wo“."},
+  {l:2, tp:["st"], p:"Formuliere ohne doppelte Verneinung (gemeint: Niemand kam): Keiner kam nicht.", s:["niemand kam"], d:"nicht|keiner", r:"st-neg", x:"Doppelte Verneinung vermeiden."},
+  {l:3, tp:["st"], p:"Formuliere im Verbalstil: Es erfolgte eine Absage des Konzerts durch den Veranstalter.", s:["der Veranstalter sagte das Konzert ab"], d:"Absage|erfolgte", r:"st-nomen", x:"Handelnder als Subjekt, Verb statt Nomen."},
+  {l:3, tp:["st"], p:"Formuliere sachlich: Die Figur kriegt voll Panik.", s:["die Figur gerät in Panik"], d:"kriegt|voll", r:"st-register", x:"„kriegen“ und „voll“ sind umgangssprachlich."},
+  {l:3, tp:["st"], p:"Formuliere präzise mit „verdeutlichen“: Die Metapher zeigt so irgendwie die Einsamkeit.", s:["die Metapher verdeutlicht die Einsamkeit"], d:"zeigt|irgendwie", r:"st-verb", x:"Präzises Wirkungsverb, keine Füllwörter."},
+  {l:1, tp:["kh"], p:"Leite das Beispiel ein: Viele Tiere halten Winterschlaf. Der Igel schläft bis zum Frühling.", s:["zum Beispiel schläft der Igel bis zum Frühling","der Igel schläft zum Beispiel bis zum Frühling"], d:"deshalb", r:"kh-bsp", x:"„zum Beispiel“ + Verb direkt danach."},
+  {l:2, tp:["kh"], p:"Setze die Gliederung fort: Erstens ist das Ticket billig.", s:["zweitens ist die Fahrt bequem"], d:"erstens|dagegen", r:"kh-reihe", x:"„zweitens“ setzt die Aufzählung fort."},
+  {l:2, tp:["kh"], p:"Formuliere eine Folgerung: Die Umfrage hatte nur zehn Teilnehmer.", s:["daraus folgt , dass die Umfrage nicht aussagekräftig ist"], d:"dagegen|sind", r:"kh-folge", x:"„daraus folgt, dass“ leitet die Folgerung ein."},
+  {l:3, tp:["kh"], p:"Leite die Gegenposition ein: Das Projekt ist teuer.", s:["dagegen lässt sich einwenden , dass das Projekt teuer ist"], d:"daraus|sind", r:"kh-gegen", x:"„dagegen lässt sich einwenden“ leitet das Gegenargument ein."},
+  {l:3, tp:["kh"], p:"Fasse zusammen: Beide Positionen haben Vorteile.", s:["insgesamt lässt sich festhalten , dass beide Positionen Vorteile haben"], d:"erstens|hat", r:"kh-zus", x:"„insgesamt lässt sich festhalten“ fasst zusammen."},
+  {l:3, tp:["kh"], p:"Verweise mit „dies“ auf den ganzen Sachverhalt: Die Mieten steigen. Es belastet viele Familien.", s:["dies belastet viele Familien"], d:"es|diese", r:"kh-verweis", x:"„dies“ verweist auf den gesamten vorangehenden Sachverhalt."}
 ];
 /* Beurteilen: o = Antworten, a = Index der richtigen, x = Erklärung je Antwort */
 const MC = [
@@ -939,7 +1351,135 @@ const MC = [
   {l:2, tp:["kh"], q:"Welcher Text ist kohärent?", o:["Die Stadt baut neue Radwege. Dadurch fahren mehr Menschen Rad.","Die Stadt baut neue Radwege. Trotzdem fahren dadurch mehr Menschen Rad.","Die Stadt baut neue Radwege. Erstens fahren mehr Menschen Rad, beispielsweise."], a:0, r:"kh-verweis", x:["Richtig: klarer Anschluss mit „dadurch“.","„trotzdem“ und „dadurch“ widersprechen sich.","Die Verknüpfungswörter passen nicht zueinander."]},
   {l:2, tp:["kh"], q:"Worauf verweist „dies“? „Die Schule verbietet Handys im Unterricht. Dies stößt bei vielen Schülern auf Kritik.“", o:["auf das Handyverbot insgesamt","auf die Schule","auf die Schüler","auf den Unterricht"], a:0, r:"kh-verweis", x:["Richtig: „dies“ fasst den ganzen Sachverhalt zusammen.","„dies“ verweist auf den Sachverhalt, nicht auf die Schule.","Die Schüler üben die Kritik.","Der Unterricht ist nur ein Teil des Sachverhalts."]},
   {l:3, tp:["kh"], q:"Welche Formulierung eignet sich als Schluss einer Erörterung?", o:["Abwägend lässt sich festhalten, dass die Vorteile überwiegen.","Erstens überwiegen die Vorteile.","Dagegen überwiegen die Vorteile.","Beispielsweise überwiegen die Vorteile."], a:0, r:"kh-zus", x:["Richtig: abwägender, zusammenfassender Abschluss.","„Erstens“ beginnt eine Aufzählung.","„Dagegen“ leitet eine Gegenposition ein.","„Beispielsweise“ leitet ein Beispiel ein."]},
-  {l:3, tp:["kh"], q:"„Die Umfrage umfasste nur zwanzig Personen. ___ sind die Ergebnisse kaum verallgemeinerbar.“", o:["Somit","Dennoch","Andererseits","Beispielsweise"], a:0, r:"kh-folge", x:["Richtig: Die kleine Stichprobe begründet die Folgerung.","„Dennoch“ widerspricht der Logik.","Kein Gegenargument.","Kein Beispiel."]}
+  {l:3, tp:["kh"], q:"„Die Umfrage umfasste nur zwanzig Personen. ___ sind die Ergebnisse kaum verallgemeinerbar.“", o:["Somit","Dennoch","Andererseits","Beispielsweise"], a:0, r:"kh-folge", x:["Richtig: Die kleine Stichprobe begründet die Folgerung.","„Dennoch“ widerspricht der Logik.","Kein Gegenargument.","Kein Beispiel."]},
+  {l:1, tp:["kv"], q:"Welcher Satz ist richtig gebildet?", o:["Er bleibt zu Hause, weil er krank ist.","Er bleibt zu Hause, weil er ist krank.","Er bleibt zu Hause, denn er krank ist."], a:0, r:"kv-wortst", x:["Richtig: Im weil-Satz steht das Verb am Ende.","Nach „weil“ muss das Verb ans Ende.","Nach „denn“ steht das Verb an zweiter Stelle: denn er ist krank."]},
+  {l:1, tp:["kv"], q:"Welches Wort leitet einen Gegengrund ein?", o:["obwohl","weil","damit","sodass"], a:0, r:"kv-obwohl", x:["Richtig: „obwohl“ nennt einen Umstand, der eigentlich dagegen spricht.","„weil“ nennt einen Grund.","„damit“ nennt einen Zweck.","„sodass“ nennt eine Folge."]},
+  {l:1, tp:["kv"], q:"Welches Wort leitet eine Bedingung ein?", o:["wenn","obwohl","denn","deshalb"], a:0, r:"kv-wenn", x:["Richtig: „wenn“ nennt eine Bedingung.","„obwohl“ nennt einen Gegengrund.","„denn“ nennt einen Grund.","„deshalb“ nennt eine Folge."]},
+  {l:1, tp:["kv"], q:"„Es schneite, ___ fiel die Schule aus.“ Welches Wort passt?", o:["deshalb","weil","obwohl","damit"], a:0, r:"kv-deshalb", x:["Richtig: Der Schneefall führt zur Folge; Verb direkt danach.","„weil“ würde das Verb ans Ende verlangen und die Logik umkehren.","„obwohl“ drückt einen Gegengrund aus.","„damit“ drückt eine Absicht aus."]},
+  {l:1, tp:["kv"], q:"Welcher Satz drückt eine Folge aus?", o:["Er hat viel trainiert, sodass er gewann.","Er hat viel trainiert, weil er gewann.","Er hat viel trainiert, obwohl er gewann.","Er hat viel trainiert, damit er gewann."], a:0, r:"kv-sodass", x:["Richtig: Der Sieg ist die Folge des Trainings.","„weil“ macht den Sieg zum Grund des Trainings – unlogisch.","„obwohl“ ergibt keinen Gegensatz.","„damit“ drückt eine Absicht aus, keine eingetretene Folge."]},
+  {l:1, tp:["kv"], q:"Wann verwendet man „um … zu“ statt „damit“?", o:["wenn Haupt- und Nebensatz dasselbe Subjekt haben","wenn ein Grund genannt wird","wenn eine Folge genannt wird","immer, wenn der Satz kurz ist"], a:0, r:"kv-umzu", x:["Richtig: Gleiches Subjekt → „um … zu“.","Ein Grund wird mit „weil“ genannt.","Eine Folge wird mit „sodass“ genannt.","Die Satzlänge ist nicht entscheidend."]},
+  {l:1, tp:["kv"], q:"Welcher Satz ist richtig?", o:["Er lernt, um die Prüfung zu bestehen.","Er lernt, um er die Prüfung besteht.","Er lernt, damit die Prüfung zu bestehen."], a:0, r:"kv-umzu", x:["Richtig: „um … zu“ + Infinitiv.","Nach „um“ folgt kein Subjekt mit gebeugtem Verb.","„damit“ verlangt einen Nebensatz mit Subjekt und Verb am Ende."]},
+  {l:1, tp:["kv"], q:"Welches Wort passt? „Ich komme mit, ___ ich Zeit habe.“", o:["wenn","denn","deshalb","aber"], a:0, r:"kv-wenn", x:["Richtig: Bedingung mit Verb am Ende (habe).","„denn“ verlangt Hauptsatzstellung.","„deshalb“ verlangt das Verb direkt danach.","„aber“ drückt einen Gegensatz aus."]},
+  {l:2, tp:["kv"], q:"Welcher Satz verwendet „trotzdem“ richtig?", o:["Es war kalt, trotzdem gingen wir schwimmen.","Es war kalt, trotzdem wir gingen schwimmen.","Trotzdem es kalt war, gingen wir schwimmen."], a:0, r:"kv-trotzdem", x:["Richtig: „trotzdem“ + Verb direkt danach.","Nach „trotzdem“ am Satzanfang folgt das Verb, nicht das Subjekt.","„trotzdem“ ist standardsprachlich keine Konjunktion: besser „obwohl“."]},
+  {l:2, tp:["kv"], q:"Welche Formulierung ist standardsprachlich?", o:["wegen des Regens","wegen dem Regen","wegen Regen dem"], a:0, r:"kv-wegen", x:["Richtig: „wegen“ + Genitiv.","Der Dativ nach „wegen“ ist umgangssprachlich.","Falsche Wortstellung."]},
+  {l:2, tp:["kv"], q:"„Die Autorin verwendet kurze Sätze, ___ Spannung entsteht.“ Welches Wort passt am besten?", o:["wodurch","obwohl","denn","trotzdem"], a:0, r:"kv-wodurch", x:["Richtig: Die Spannung ist die Folge des ganzen Satzes.","Kein Gegengrund.","Nach „denn“ stünde das Verb an zweiter Stelle; außerdem kein Grund.","„trotzdem“ drückt einen Gegengrund aus."]},
+  {l:2, tp:["kv"], q:"Welcher Satz nennt ein Mittel?", o:["Er löste das Problem, indem er nachfragte.","Er löste das Problem, weil er nachfragte.","Er löste das Problem, sodass er nachfragte.","Er löste das Problem, obwohl er nachfragte."], a:0, r:"kv-indem", x:["Richtig: „indem“ beantwortet die Frage „Wie?“.","„weil“ nennt einen Grund.","„sodass“ macht das Nachfragen zur Folge – unlogisch.","„obwohl“ ergibt keinen Sinn."]},
+  {l:2, tp:["kv"], q:"Welcher Satz ist logisch?", o:["Weil sie fleißig gelernt hatte, bestand sie die Prüfung.","Weil sie die Prüfung bestand, hatte sie fleißig gelernt.","Obwohl sie fleißig gelernt hatte, bestand sie die Prüfung."], a:0, r:"kv-richtung", x:["Richtig: Lernen ist die Ursache, Bestehen die Folge.","Grund und Folge sind vertauscht.","„obwohl“ unterstellt, dass Lernen gegen das Bestehen spricht."]},
+  {l:2, tp:["kv"], q:"Welcher Satz verwendet „da“ richtig?", o:["Da es spät ist, gehen wir.","Da es ist spät, gehen wir.","Da es spät ist, wir gehen."], a:0, r:"kv-da", x:["Richtig: Verb im da-Satz am Ende, danach das Verb des Hauptsatzes.","Im da-Satz steht das Verb am Ende.","Nach dem Nebensatz folgt zuerst das Verb des Hauptsatzes."]},
+  {l:2, tp:["kv"], q:"„Die These überzeugt, ___ sie durch Zahlen belegt wird.“ Welches Wort betont einen zusätzlichen Grund?", o:["zumal","obwohl","sodass","damit"], a:0, r:"kv-zumal", x:["Richtig: „zumal“ = besonders weil.","„obwohl“ drückt einen Gegengrund aus.","„sodass“ nennt eine Folge.","„damit“ nennt einen Zweck."]},
+  {l:2, tp:["kv"], q:"Welcher Satz ist richtig?", o:["Je länger man wartet, desto teurer wird es.","Je länger man wartet, desto es wird teurer.","Je länger wartet man, desto teurer wird es."], a:0, r:"kv-je", x:["Richtig: je-Teil mit Verb am Ende, desto-Teil mit Verb nach dem Komparativ.","Nach „desto teurer“ folgt das Verb.","Im je-Teil steht das Verb am Ende."]},
+  {l:2, tp:["kv"], q:"Welcher Satz drückt einen Zweck mit Subjektwechsel richtig aus?", o:["Sie erklärt es langsam, damit alle es verstehen.","Sie erklärt es langsam, um alle es zu verstehen.","Sie erklärt es langsam, sodass alle es verstehen sollen."], a:0, r:"kv-damit", x:["Richtig: Subjektwechsel (alle) → „damit“.","„um … zu“ geht nur bei gleichem Subjekt.","„sodass“ drückt eine Folge aus, keine Absicht."]},
+  {l:2, tp:["kv"], q:"Welcher Satz verwendet „ohne … zu“ richtig?", o:["Er ging, ohne sich zu verabschieden.","Er ging, ohne er sich verabschiedete.","Er ging, ohne zu sich verabschieden."], a:0, r:"kv-ohne", x:["Richtig: „ohne“ + zu-Infinitiv am Ende.","Mit Subjekt hieße es „ohne dass er sich verabschiedete“.","Das „zu“ steht direkt vor dem Infinitiv."]},
+  {l:3, tp:["kv"], q:"„Nachdem der neue Trainer kam, gewann die Mannschaft.“ Was darf man daraus schließen?", o:["Nur die zeitliche Abfolge ist sicher, nicht der Grund.","Der Trainer ist sicher der Grund für die Siege.","Die Mannschaft hätte ohne ihn verloren.","Der Trainer kam, weil die Mannschaft gewann."], a:0, r:"kv-korr", x:["Richtig: Aus einer Abfolge folgt keine Ursache.","Ein Grund wird nicht genannt.","Das ist eine unbelegte Vermutung.","Grund und Folge werden erfunden und vertauscht."]},
+  {l:3, tp:["kv"], q:"Welche Begründung ist eine Scheinbegründung?", o:["Der Film ist sehenswert, weil man ihn gesehen haben muss.","Der Film ist sehenswert, weil die Schauspieler überzeugen.","Der Film ist sehenswert, weil er ein wichtiges Thema behandelt."], a:0, r:"kv-schein", x:["Richtig: Die Begründung wiederholt nur die Behauptung.","Das ist eine echte Begründung.","Das ist eine echte Begründung."]},
+  {l:3, tp:["kv"], q:"Welcher Satz beschreibt in einer Analyse eine Wirkung am präzisesten?", o:["Durch die Häufung von Fragen wird der Leser zum Nachdenken angeregt.","Es gibt viele Fragen und der Leser denkt nach.","Die Fragen sind da, deshalb vielleicht Nachdenken.","Weil der Leser nachdenkt, stellt der Text Fragen."], a:0, r:"kv-wodurch", x:["Richtig: Mittel und Wirkung sind ausdrücklich verknüpft.","Die Verknüpfung bleibt vage („und“).","Unvollständiger Satz.","Ursache und Wirkung sind vertauscht."]},
+  {l:3, tp:["kv"], q:"Welcher Konnektor drückt eine tatsächlich eingetretene Folge aus?", o:["sodass","damit","um … zu","falls"], a:0, r:"kv-sodass", x:["Richtig: „sodass“ nennt die Folge.","„damit“ nennt eine Absicht.","„um … zu“ nennt eine Absicht.","„falls“ nennt eine Bedingung."]},
+  {l:3, tp:["kv"], q:"„Die Regierung erhöhte die Steuern, ___ der Haushalt ausgeglichen wird.“ Welches Wort zeigt die Absicht?", o:["damit","sodass","obwohl","indem"], a:0, r:"kv-damit", x:["Richtig: Die Regierung verfolgt ein Ziel.","„sodass“ beschreibt eine eingetretene Folge, keine Absicht.","Kein Gegengrund.","„indem“ nennt ein Mittel."]},
+  {l:3, tp:["kv"], q:"Welcher Satz ist stilistisch und grammatisch korrekt?", o:["Aufgrund fehlender Belege bleibt die These unbewiesen.","Aufgrund dass Belege fehlen, bleibt die These unbewiesen.","Aufgrund von fehlenden Belegen, bleibt die These unbewiesen."], a:0, r:"kv-wegen", x:["Richtig: „aufgrund“ + Genitiv.","„aufgrund“ ist keine Konjunktion.","Nach einer Präpositionalgruppe steht kein Komma."]},
+  {l:3, tp:["kv"], q:"Welche Verknüpfung passt? „Die Figur gesteht ihre Schuld. ___ wird sie aus der Gemeinschaft ausgeschlossen.“", o:["Daraufhin","Obwohl","Damit","Weil"], a:0, r:"kv-folglich", x:["Richtig: „daraufhin“ schließt die Folge an; Verb direkt danach.","„obwohl“ leitet einen Nebensatz ein und passt logisch nicht.","„damit“ würde eine Absicht ausdrücken.","„weil“ leitet einen Nebensatz ein."]},
+  {l:3, tp:["kv"], q:"Welcher Satz verwendet „infolge“ richtig?", o:["Infolge des Streiks fielen viele Züge aus.","Infolge streikten, fielen viele Züge aus.","Infolge dem Streik fielen viele Züge aus."], a:0, r:"kv-wegen", x:["Richtig: „infolge“ + Genitiv.","„infolge“ ist keine Konjunktion.","„infolge“ verlangt den Genitiv."]},
+  {l:3, tp:["kv"], q:"Welcher Satz ist richtig?", o:["Statt zu lernen, sah er fern.","Statt er lernte, sah er fern.","Statt zu lernen, er sah fern."], a:0, r:"kv-wortst", x:["Richtig: Infinitivgruppe, danach Verb des Hauptsatzes.","Ohne „zu“ müsste es „statt dass er lernte“ heißen.","Nach der vorangestellten Gruppe folgt zuerst das Verb."]},
+  {l:3, tp:["kv"], q:"„Es regnete. Das Spiel fand statt.“ Welche Verknüpfung ist logisch?", o:["Obwohl es regnete, fand das Spiel statt.","Weil es regnete, fand das Spiel statt.","Es regnete, sodass das Spiel stattfand.","Es regnete, damit das Spiel stattfand."], a:0, r:"kv-obwohl", x:["Richtig: Der Regen spricht eigentlich gegen das Spiel.","Regen ist kein Grund für ein Spiel.","Das Spiel ist keine Folge des Regens.","Regen hat keine Absicht."]},
+  {l:3, tp:["kv"], q:"Welche Formulierung stellt Grund und Folge in einer Erörterung am klarsten dar?", o:["Da Plastik kaum abgebaut wird, belastet es die Meere über Jahrzehnte.","Plastik, Meere, Jahrzehnte – ein Problem.","Plastik wird kaum abgebaut und die Meere und so.","Die Meere sind belastet, da Plastik."], a:0, r:"kv-da", x:["Richtig: Grund (da …) und Folge im Hauptsatz sind verknüpft.","Stichworte statt Satz.","Umgangssprachlich und unvollständig.","Der Nebensatz ist unvollständig."]},
+  {l:3, tp:["kv"], q:"Welches Wort ersetzt „trotzdem“ in gehobenem Stil?", o:["dennoch","deshalb","denn","sodass"], a:0, r:"kv-trotzdem", x:["Richtig: „dennoch“ = trotzdem.","„deshalb“ nennt eine Folge.","„denn“ nennt einen Grund.","„sodass“ nennt eine Folge."]},
+  {l:1, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Die Schüler lesen ein Buch.","Die Schüler liest ein Buch.","Die Schüler lest ein Buch."], a:0, r:"ko-sp", x:["Richtig: Plural-Subjekt → Plural-Verb.","„liest“ ist Singular.","„lest“ gehört zu „ihr“."]},
+  {l:1, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Mein Vater und meine Mutter arbeiten.","Mein Vater und meine Mutter arbeitet.","Mein Vater und meine Mutter arbeitest."], a:0, r:"ko-sp-und", x:["Richtig: Zwei Subjekte mit „und“ → Plural.","Bei zwei Subjekten steht der Plural.","„arbeitest“ gehört zu „du“."]},
+  {l:1, tp:["ko"], q:"Welches Relativpronomen passt? „Das Auto, ___ dort parkt, ist neu.“", o:["das","der","die","dass"], a:0, r:"ko-rel", x:["Richtig: „das Auto“ ist Neutrum.","„der“ wäre Maskulinum.","„die“ wäre Femininum oder Plural.","„dass“ ist eine Konjunktion."]},
+  {l:1, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Ich helfe meinem Freund.","Ich helfe meinen Freund.","Ich helfe mein Freund."], a:0, r:"ko-rekt", x:["Richtig: „helfen“ + Dativ.","„meinen Freund“ ist Akkusativ.","„mein Freund“ ist Nominativ."]},
+  {l:2, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Eine Menge Leute stand vor der Tür.","Eine Menge Leute standen vor der Tür.","Beide Sätze sind möglich."], a:2, r:"ko-sp", x:["Grammatisch richtig (Subjekt „eine Menge“), aber nicht die einzige Möglichkeit.","Nach dem Sinn möglich (viele Leute), aber nicht die einzige Möglichkeit.","Richtig: Hier sind Singular (grammatisch) und Plural (nach dem Sinn) zulässig."]},
+  {l:2, tp:["ko"], q:"Welches Pronomen passt? „Der Lehrer, ___ Unterricht alle lieben, geht in Rente.“", o:["dessen","deren","dem","seinen"], a:0, r:"ko-dessen", x:["Richtig: Bezugswort maskulin → dessen.","„deren“ gehört zu Femininum oder Plural.","„dem“ ist kein Genitiv.","„seinen“ ist kein Relativpronomen."]},
+  {l:2, tp:["ko"], q:"Welches Relativwort passt? „Das Einzige, ___ zählt, ist der Erfolg.“", o:["was","das","welches","dass"], a:0, r:"ko-was", x:["Richtig: Nach „das Einzige“ steht „was“.","Nach nominalisierten Adjektiven wie „das Einzige“ steht „was“.","„welches“ ist hier nicht üblich.","„dass“ ist eine Konjunktion."]},
+  {l:2, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Wir trafen Herrn Lang, unseren Trainer.","Wir trafen Herrn Lang, unser Trainer.","Wir trafen Herrn Lang, unserem Trainer."], a:0, r:"ko-app", x:["Richtig: Apposition im Akkusativ.","„unser Trainer“ ist Nominativ.","„unserem Trainer“ ist Dativ."]},
+  {l:2, tp:["ko"], q:"Welche Form ist richtig?", o:["dem Kollegen","dem Kollege","den Kollege"], a:0, r:"ko-ndekl", x:["Richtig: n-Deklination im Dativ.","Bei n-Deklination endet der Dativ auf -en.","„den Kollege“ ist falsch dekliniert."]},
+  {l:2, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Die Zahl der Unfälle ist gesunken.","Die Zahl der Unfälle sind gesunken.","Die Zahl der Unfälle seid gesunken."], a:0, r:"ko-sp", x:["Richtig: Subjekt „die Zahl“ ist Singular.","Das Verb richtet sich nach „die Zahl“, nicht nach „Unfälle“.","„seid“ gehört zu „ihr“."]},
+  {l:2, tp:["ko"], q:"Welche Präposition verlangt den Genitiv?", o:["während","mit","für","bei"], a:0, r:"ko-rekt", x:["Richtig: während des Unterrichts.","„mit“ verlangt den Dativ.","„für“ verlangt den Akkusativ.","„bei“ verlangt den Dativ."]},
+  {l:2, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Jeder soll seine Meinung sagen.","Jeder soll ihre Meinung sagen.","Jeder sollen seine Meinung sagen."], a:0, r:"ko-pron", x:["Richtig: „jeder“ (Maskulinum Singular) → „seine“.","„ihre“ passt nicht zu „jeder“.","„jeder“ verlangt den Singular."]},
+  {l:3, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Sie ist eine der Ersten, die das Buch gelesen haben.","Sie ist eine der Ersten, die das Buch gelesen hat.","Sie ist eine der Ersten, der das Buch gelesen hat."], a:0, r:"ko-rel-num", x:["Richtig: „die“ bezieht sich auf „der Ersten“ (Plural).","Das Relativpronomen bezieht sich auf den Plural.","„der“ passt nicht zum Bezugswort."]},
+  {l:3, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Weder der Lehrer noch die Schüler wussten Bescheid.","Weder der Lehrer noch die Schüler wusste Bescheid.","Weder der Lehrer noch die Schüler wisst Bescheid."], a:0, r:"ko-sp-oder", x:["Richtig: Das nähere Subjekt („die Schüler“) bestimmt das Verb.","Das nähere Subjekt ist Plural.","„wisst“ gehört zu „ihr“."]},
+  {l:3, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Er erinnerte sich der alten Zeiten.","Er erinnerte sich den alten Zeiten.","Er erinnerte sich die alten Zeiten."], a:0, r:"ko-rekt", x:["Richtig: „sich erinnern“ + Genitiv (gehoben); üblich auch „an die alten Zeiten“.","„sich erinnern“ verlangt keinen Dativ.","Ohne „an“ ist der Akkusativ falsch."]},
+  {l:3, tp:["ko"], q:"Welche Form ist richtig? „Bei ___ Wetter bleiben wir zu Hause.“", o:["schlechtem","schlechten","schlechtes"], a:0, r:"ko-adj", x:["Richtig: ohne Artikel starke Deklination, Dativ Neutrum.","„schlechten“ steht nach einem Artikel (bei dem schlechten Wetter).","„schlechtes“ ist Nominativ/Akkusativ."]},
+  {l:3, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Die Autorin, in deren Roman eine Familie zerbricht, liest heute.","Die Autorin, in dessen Roman eine Familie zerbricht, liest heute.","Die Autorin, in ihrem Roman eine Familie zerbricht, liest heute."], a:0, r:"ko-dessen", x:["Richtig: Bezugswort feminin → deren.","„dessen“ gehört zu Maskulinum oder Neutrum.","„ihrem“ ist kein Relativpronomen."]},
+  {l:3, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Er wurde des Betrugs angeklagt.","Er wurde dem Betrug angeklagt.","Er wurde den Betrug angeklagt."], a:0, r:"ko-rekt", x:["Richtig: „anklagen“ + Genitiv der Sache (oder „wegen“).","Dativ ist falsch.","Akkusativ der Sache ist falsch."]},
+  {l:3, tp:["ko"], q:"Welche Form ist richtig? „Ich habe mit ___ gesprochen.“", o:["dem Studenten","dem Student","den Student"], a:0, r:"ko-ndekl", x:["Richtig: n-Deklination im Dativ.","Die Endung -en fehlt.","„den“ ist kein Dativ Singular."]},
+  {l:3, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Du und deine Schwester seid eingeladen.","Du und deine Schwester sind eingeladen.","Du und deine Schwester bist eingeladen."], a:0, r:"ko-person", x:["Richtig: „du und deine Schwester“ = ihr.","„sind“ passt zu „sie“ oder „wir“.","Zwei Subjekte verlangen den Plural."]},
+  {l:3, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Er gewann, was niemand erwartet hatte.","Er gewann, das niemand erwartet hatte.","Er gewann, welches niemand erwartet hatte."], a:0, r:"ko-was", x:["Richtig: „was“ bezieht sich auf den ganzen Satz.","„das“ braucht ein Bezugswort.","„welches“ ist hier falsch."]},
+  {l:3, tp:["ko"], q:"Welcher Satz ist richtig?", o:["Die Hälfte der Klasse fährt mit.","Die Hälfte der Klasse fahren mit.","Die Hälfte der Klasse fährst mit."], a:0, r:"ko-sp", x:["Richtig: Subjekt „die Hälfte“ ist Singular.","Das Verb richtet sich nach „die Hälfte“.","„fährst“ gehört zu „du“."]},
+  {l:1, tp:["ir"], q:"Welche Form ist Konjunktiv I von „er hat“?", o:["er habe","er hätte","er hatte","er hat"], a:0, r:"ir-k1", x:["Richtig.","„hätte“ ist Konjunktiv II.","„hatte“ ist Präteritum Indikativ.","„hat“ ist Präsens Indikativ."]},
+  {l:1, tp:["ir"], q:"„Sie sagt: ‚Ich bin glücklich.‘“ – Wie lautet die indirekte Rede?", o:["Sie sagt, sie sei glücklich.","Sie sagt, ich sei glücklich.","Sie sagt, sie ist glücklich."], a:0, r:"ir-k1", x:["Richtig: Pronomen anpassen, Konjunktiv I.","Das Pronomen muss angepasst werden.","In der indirekten Rede steht der Konjunktiv."]},
+  {l:1, tp:["ir"], q:"Wann verwendet man in der indirekten Rede den Konjunktiv II?", o:["wenn der Konjunktiv I wie der Indikativ aussieht","immer bei Fragen","nur in der Vergangenheit","wenn man höflich sein will"], a:0, r:"ir-k2", x:["Richtig: z. B. „sie haben“ → „sie hätten“.","Auch indirekte Fragen stehen meist im Konjunktiv I.","Der Konjunktiv II ist keine Zeitform der Vergangenheit.","Höflichkeit ist hier nicht das Kriterium."]},
+  {l:2, tp:["ir"], q:"„Die Schüler sagen: ‚Wir haben keine Zeit.‘“ – Welche indirekte Rede ist am besten?", o:["Die Schüler sagen, sie hätten keine Zeit.","Die Schüler sagen, sie haben keine Zeit.","Die Schüler sagen, wir hätten keine Zeit."], a:0, r:"ir-k2", x:["Richtig: „sie haben“ = Indikativ → Ersatzform „hätten“.","Hier ist der Modus nicht als indirekte Rede erkennbar.","Das Pronomen muss angepasst werden."]},
+  {l:2, tp:["ir"], q:"„Er fragte: ‚Kommst du morgen?‘“ – Wie lautet die indirekte Frage?", o:["Er fragte, ob ich am nächsten Tag komme.","Er fragte, kommst du morgen.","Er fragte, dass ich morgen komme."], a:0, r:"ir-frage", x:["Richtig: „ob“, Pronomen und Zeitangabe anpassen.","Die Frage muss in einen Nebensatz umgeformt werden.","„dass“ leitet keine Frage ein."]},
+  {l:2, tp:["ir"], q:"„Sie sagte: ‚Ich habe den Film gesehen.‘“ – Welche indirekte Rede ist richtig?", o:["Sie sagte, sie habe den Film gesehen.","Sie sagte, sie hat den Film gesehen.","Sie sagte, sie sehe den Film."], a:0, r:"ir-zeit", x:["Richtig: Vergangenheit mit „habe“ + Partizip II.","Indikativ statt Konjunktiv.","Die Zeitstufe ist falsch (Gegenwart)."]},
+  {l:2, tp:["ir"], q:"„Der Lehrer sagte: ‚Schreibt das ab!‘“ – Wie gibt man die Aufforderung indirekt wieder?", o:["Der Lehrer sagte, wir sollten das abschreiben.","Der Lehrer sagte, schreibt das ab.","Der Lehrer sagte, wir schreiben das ab."], a:0, r:"ir-imp", x:["Richtig: Aufforderung mit „sollen“ (hier Ersatzform „sollten“).","Der Imperativ bleibt in der indirekten Rede nicht stehen.","Das wäre eine Feststellung, keine Aufforderung."]},
+  {l:2, tp:["ir"], q:"Welche Form ist Konjunktiv I von „sie können“?", o:["sie können (= Indikativ, daher Ersatzform „könnten“)","sie könne","sie konnten","sie kannten"], a:0, r:"ir-k2", x:["Richtig: Konjunktiv I und Indikativ sind gleich, daher Konjunktiv II.","„könne“ ist 3. Person Singular.","„konnten“ ist Präteritum.","„kannten“ gehört zu „kennen“."]},
+  {l:3, tp:["ir"], q:"Warum verwendet man in Analysen die indirekte Rede?", o:["um fremde Aussagen distanziert wiederzugeben","um die eigene Meinung zu betonen","um Zitate zu ersetzen, die zu kurz sind","weil der Indikativ verboten ist"], a:0, r:"ir-k1", x:["Richtig: Der Konjunktiv zeigt, dass es sich um eine fremde Aussage handelt.","Die eigene Meinung steht im Indikativ.","Kurze Zitate sind erlaubt.","Der Indikativ ist nicht verboten, aber weniger distanziert."]},
+  {l:3, tp:["ir"], q:"„Der Autor schreibt: ‚Die Jugend liest zu wenig.‘“ – Welche Wiedergabe ist am besten?", o:["Der Autor schreibt, die Jugend lese zu wenig.","Der Autor schreibt, die Jugend liest zu wenig.","Der Autor schreibt, die Jugend läse zu wenig."], a:0, r:"ir-k1", x:["Richtig: eindeutiger Konjunktiv I.","Indikativ: keine Distanz.","Konjunktiv II nur als Ersatzform, wenn der Konjunktiv I nicht eindeutig ist."]},
+  {l:3, tp:["ir"], q:"„Sie sagte: ‚Ich werde kommen.‘“ – Welche indirekte Rede ist richtig?", o:["Sie sagte, sie werde kommen.","Sie sagte, sie wird kommen.","Sie sagte, sie würde kommen werden."], a:0, r:"ir-k1", x:["Richtig: „werde“ ist eindeutiger Konjunktiv I.","Indikativ.","Doppelte Futurform ist falsch."]},
+  {l:3, tp:["ir"], q:"„Er sagte: ‚Hier ist es schön.‘“ – Welche Wiedergabe passt die Ortsangabe an?", o:["Er sagte, dort sei es schön.","Er sagte, hier ist es schön.","Er sagte, hier sei es schön gewesen."], a:0, r:"ir-pron", x:["Richtig: „hier“ → „dort“ aus Sicht des Berichtenden.","Indikativ und Ortsangabe nicht angepasst.","Falsche Zeitstufe."]},
+  {l:1, tp:["zi"], q:"Wo steht der Satzpunkt, wenn man einen Satzteil zitiert und einen Beleg angibt?", o:["nach der Belegklammer","im Zitat vor den Anführungszeichen","vor der Belegklammer","gar nicht"], a:0, r:"zi-beleg", x:["Richtig: … „still“ (Z. 5).","Beim Teilzitat steht der Punkt nicht im Zitat.","Der Beleg gehört noch zum Satz.","Jeder Satz endet mit einem Satzzeichen."]},
+  {l:1, tp:["zi"], q:"Wie kennzeichnet man eine Auslassung im Zitat?", o:["mit eckigen Klammern und drei Punkten ⟦…⟧","mit runden Klammern (…)","mit drei Punkten ohne Klammern","mit einem Gedankenstrich"], a:0, r:"zi-klammer", x:["Richtig.","Runde Klammern sind für Belege.","Ohne Klammern ist die Auslassung nicht eindeutig als Eingriff erkennbar.","Ein Gedankenstrich kennzeichnet keine Auslassung."]},
+  {l:2, tp:["zi"], q:"Wie kennzeichnet man ein Zitat innerhalb eines Zitats?", o:["mit halben Anführungszeichen ‚…‘","mit doppelten Anführungszeichen „…“","mit Klammern","kursiv"], a:0, r:"zi-zz", x:["Richtig.","Doppelte Anführungszeichen stehen außen.","Klammern sind für Belege und Eingriffe.","Kursivschrift ersetzt keine Anführungszeichen."]},
+  {l:2, tp:["zi"], q:"Welche Einbindung ist grammatisch korrekt? Original: „Ich bin allein.“", o:["Die Figur sagt, sie sei „allein“ (Z. 4).","Die Figur sagt, sie „bin allein“ (Z. 4).","Die Figur sagt, sie sei „allein.“ (Z. 4)"], a:0, r:"zi-verb", x:["Richtig: grammatisch passend, nur das Wort zitiert.","„bin“ passt nicht zum Satz.","Beim Teilzitat steht kein Punkt im Zitat."]},
+  {l:2, tp:["zi"], q:"Wie kennzeichnet man eine grammatische Anpassung im Zitat?", o:["mit eckigen Klammern","mit runden Klammern","gar nicht","mit Fettdruck"], a:0, r:"zi-klammer", x:["Richtig: z. B. „müde⟦n⟧ Wanderer“.","Runde Klammern sind für Belege.","Jeder Eingriff ins Zitat muss gekennzeichnet werden.","Fettdruck ist keine Kennzeichnung."]},
+  {l:2, tp:["zi"], q:"Welche Zeichensetzung ist richtig?", o:["Die Mutter fragt: „Wo warst du?“ (Z. 3)","Die Mutter fragt: „Wo warst du“? (Z. 3)","Die Mutter fragt: „Wo warst du?“. (Z. 3)"], a:0, r:"zi-zeichen", x:["Richtig: Das Fragezeichen gehört zum Zitat.","Das Fragezeichen gehört in die Anführungszeichen.","Nach dem Fragezeichen folgt kein zusätzlicher Punkt."]},
+  {l:3, tp:["zi"], q:"Was gilt beim Zitieren?", o:["Das Zitat muss wörtlich übereinstimmen; Änderungen werden gekennzeichnet.","Man darf Wörter frei ändern, solange der Sinn bleibt.","Rechtschreibfehler im Original werden still korrigiert.","Lange Zitate brauchen keinen Beleg."], a:0, r:"zi-klammer", x:["Richtig.","Ungekennzeichnete Änderungen sind nicht erlaubt.","Auch Korrekturen müssen gekennzeichnet werden (z. B. ⟦sic⟧).","Jedes Zitat braucht einen Beleg."]},
+  {l:3, tp:["zi"], q:"Welche Einbindung ist am gelungensten?", o:["Der Erzähler bezeichnet die Stadt als „steinerne Wüste“ (Z. 8).","Zitat: „steinerne Wüste“ (Z. 8). Das heißt, die Stadt ist leer.","„Steinerne Wüste“ (Z. 8) – Stadt.","Der Erzähler sagt in Zeile 8 das Wort Wüste."], a:0, r:"zi-verb", x:["Richtig: Das Zitat ist grammatisch in den eigenen Satz eingebunden.","Das Zitat steht unverbunden.","Kein vollständiger Satz.","Ungenau und ohne Anführungszeichen."]},
+  {l:3, tp:["zi"], q:"Wie gibt man an, dass sich ein Zitat über mehrere Zeilen erstreckt?", o:["Z. 4 f. oder Z. 4–7","Z. 4+","Z. 4 usw.","gar nicht"], a:0, r:"zi-beleg", x:["Richtig: „f.“ für die folgende Zeile, Bindestrich für einen Bereich.","Keine übliche Angabe.","Ungenau.","Der Beleg muss genau sein."]},
+  {l:3, tp:["zi"], q:"Original (V. 2): „Die Nacht ist kalt.“ Welche Einbindung ist richtig?", o:["Das lyrische Ich empfindet die Nacht als „kalt“ (V. 2).","Das lyrische Ich empfindet die Nacht als „kalt.“ (V. 2)","Das lyrische Ich empfindet die Nacht als kalt (V. 2)."], a:0, r:"zi-zeichen", x:["Richtig.","Beim Teilzitat steht der Punkt nicht im Zitat.","Ohne Anführungszeichen ist das Zitat nicht erkennbar."]},
+  {l:1, tp:["bz"], q:"„Der Opa besuchte den Enkel, als er Geburtstag hatte.“ Was ist das Problem?", o:["„er“ kann Opa oder Enkel meinen.","Das Verb steht falsch.","Es fehlt ein Komma.","„besuchte“ ist die falsche Zeitform."], a:0, r:"bz-pron", x:["Richtig: Der Bezug ist mehrdeutig.","Die Wortstellung ist korrekt.","Das Komma ist vorhanden.","Die Zeitform ist korrekt."]},
+  {l:1, tp:["bz"], q:"Welcher Satz ist eindeutig?", o:["Die Lehrerin lobte die Schülerin, weil die Schülerin fleißig war.","Die Lehrerin lobte die Schülerin, weil sie fleißig war.","Sie lobte sie, weil sie fleißig war."], a:0, r:"bz-pron", x:["Richtig: Durch die Wiederholung ist der Bezug klar.","„sie“ kann beide meinen.","Völlig unklar, wer gemeint ist."]},
+  {l:2, tp:["bz"], q:"Welcher Satz ist richtig?", o:["Als ich durch den Park ging, sah ich einen Fuchs.","Durch den Park gehend, lief mir ein Fuchs über den Weg.","Durch den Park gehend, war ein Fuchs zu sehen."], a:0, r:"bz-part", x:["Richtig: Nebensatz mit eigenem Subjekt.","Der Fuchs geht nicht durch den Park – falscher Bezug.","Das Subjekt der Partizipgruppe fehlt im Hauptsatz."]},
+  {l:2, tp:["bz"], q:"Wo steht der Relativsatz richtig?", o:["Die Jacke, die ich gekauft habe, ist zu klein.","Die Jacke ist zu klein, die ich gekauft habe.","Die Jacke ist, die ich gekauft habe, zu klein."], a:0, r:"bz-rel", x:["Richtig: direkt hinter dem Bezugswort.","Der Relativsatz ist zu weit vom Bezugswort entfernt.","Der Relativsatz unterbricht das Prädikat."]},
+  {l:2, tp:["bz"], q:"„Der Chef sprach mit dem Mitarbeiter über dessen Fehler.“ Wessen Fehler ist gemeint?", o:["der des Mitarbeiters","der des Chefs","unklar"], a:0, r:"bz-dieser", x:["Richtig: „dessen“ verweist auf das zuletzt genannte Bezugswort.","Dafür stünde „seine“ (und auch das wäre mehrdeutig).","„dessen“ macht den Bezug eindeutig."]},
+  {l:2, tp:["bz"], q:"Welcher Satz ist eindeutig?", o:["Sie fotografierte den Mann, der eine Kamera trug.","Sie fotografierte den Mann mit der Kamera.","Mit der Kamera fotografierte sie den Mann, der trug."], a:0, r:"bz-mehr", x:["Richtig: Klar, wer die Kamera trägt.","Mehrdeutig: Hat sie oder der Mann die Kamera?","Unvollständig."]},
+  {l:3, tp:["bz"], q:"Welche Formulierung vermeidet einen falschen Bezug?", o:["Um Kosten zu sparen, strich die Firma Stellen.","Um Kosten zu sparen, wurden Stellen gestrichen.","Um Kosten zu sparen, mussten Stellen gehen."], a:0, r:"bz-part", x:["Richtig: Die Firma ist Subjekt beider Teile.","Im Passivsatz fehlt das handelnde Subjekt.","Die Stellen wollen keine Kosten sparen."]},
+  {l:3, tp:["bz"], q:"„Die Ministerin traf die Kanzlerin. Sie lobte ihren Einsatz.“ Wie macht man den Satz eindeutig?", o:["Die Kanzlerin lobte den Einsatz der Ministerin.","Sie lobte deren Einsatz, also ihren.","Sie lobte ihren eigenen Einsatz von ihr."], a:0, r:"bz-pron", x:["Richtig: Namen statt Pronomen.","Widersprüchlich und unklar.","Umständlich und weiterhin unklar."]},
+  {l:3, tp:["bz"], q:"Welcher Satz ist eindeutig?", o:["Der Hund biss den Briefträger; der Briefträger musste ins Krankenhaus.","Der Hund biss den Briefträger, und er musste ins Krankenhaus.","Er biss ihn und er musste ins Krankenhaus."], a:0, r:"bz-pron", x:["Richtig.","„er“ kann Hund oder Briefträger meinen.","Völlig unklar."]},
+  {l:3, tp:["bz"], q:"Was ist an diesem Satz problematisch? „Nach dem Abitur ist eine Ausbildung oder ein Studium zu beginnen sinnvoll.“", o:["Der Satz ist unübersichtlich gebaut; besser: „Nach dem Abitur ist es sinnvoll, eine Ausbildung oder ein Studium zu beginnen.“","Die Zeitform ist falsch.","„Abitur“ ist falsch geschrieben.","Es fehlt nichts."], a:0, r:"bz-mehr", x:["Richtig: Die Infinitivgruppe sollte ausgegliedert werden.","Die Zeitform stimmt.","Die Schreibung stimmt.","Der Satzbau ist schwer verständlich."]},
+  {l:1, tp:["sb"], q:"Welcher Text enthält kein Satzfragment?", o:["Sie blieb zu Hause, weil sie krank war.","Sie blieb zu Hause. Weil sie krank war.","Weil sie krank war."], a:0, r:"sb-frag", x:["Richtig.","„Weil sie krank war.“ ist ein Fragment.","Ein Nebensatz allein ist kein vollständiger Satz."]},
+  {l:1, tp:["sb"], q:"Welcher Satz hat eine korrekte Verbklammer?", o:["Wir haben gestern Pizza gegessen.","Wir haben gegessen gestern Pizza.","Wir gegessen haben gestern Pizza."], a:0, r:"sb-klammer", x:["Richtig: „haben … gegessen“.","Das Partizip gehört ans Ende.","Das gebeugte Verb steht an zweiter Stelle."]},
+  {l:2, tp:["sb"], q:"Was ist ein Satzbruch?", o:["Ein Satz, dessen Teile grammatisch nicht zusammenpassen","ein sehr kurzer Satz","ein Satz mit Komma","ein Satz ohne Adjektiv"], a:0, r:"sb-bruch", x:["Richtig: z. B. „Die Schüler, die gelernt hatten, sie bestanden.“","Kurze Sätze können vollständig sein.","Kommas sind kein Fehler.","Adjektive sind nicht nötig."]},
+  {l:2, tp:["sb"], q:"Welcher Satz ist vollständig?", o:["Der Mann, der im Café saß, las Zeitung.","Der Mann, der im Café saß und Zeitung.","Der Mann, der im Café saß."], a:0, r:"sb-verb", x:["Richtig: Der Hauptsatz hat ein Prädikat (las).","Es fehlt das Prädikat.","Nur Subjekt mit Relativsatz – kein Prädikat."]},
+  {l:2, tp:["sb"], q:"Welcher Satz enthält einen Satzbruch?", o:["Der Text, den wir lesen, er ist schwierig.","Der Text, den wir lesen, ist schwierig.","Den Text, den wir lesen, finde ich schwierig."], a:0, r:"sb-bruch", x:["Richtig: „er“ nimmt das Subjekt doppelt auf.","Korrekt.","Korrekt."]},
+  {l:2, tp:["sb"], q:"Welcher Satz ist korrekt?", o:["Die Frage ist, wie man das Problem löst.","Die Frage ist, wie löst man das Problem.","Die Frage ist, wie man löst das Problem."], a:0, r:"sb-bruch", x:["Richtig: im indirekten Fragesatz Verb am Ende.","Hauptsatzstellung im Nebensatz.","Das Verb steht nicht am Ende."]},
+  {l:3, tp:["sb"], q:"Wie verbessert man einen Schachtelsatz?", o:["Man teilt ihn in mehrere klare Sätze auf.","Man fügt weitere Kommas ein.","Man lässt die Verben weg.","Man schreibt ihn in Klammern."], a:0, r:"sb-schachtel", x:["Richtig.","Mehr Kommas machen ihn nicht verständlicher.","Ohne Verben entstehen Fragmente.","Klammern lösen das Problem nicht."]},
+  {l:3, tp:["sb"], q:"Welcher Satz ist vollständig und korrekt?", o:["Durch die Metapher wird die Isolation der Figur betont.","Durch die Metapher betont die Isolation der Figur.","Durch die Metapher, die die Isolation der Figur betont."], a:0, r:"sb-verb", x:["Richtig: Passiv mit vollständigem Prädikat.","Es fehlt ein Subjekt.","Satzfragment ohne Hauptsatz."]},
+  {l:3, tp:["sb"], q:"Welcher Satz ist korrekt?", o:["Er hat es versucht, es ist ihm aber nicht gelungen.","Er hat es versucht, ist ihm aber nicht gelungen.","Er hat versucht, aber ist nicht gelungen."], a:0, r:"sb-bruch", x:["Richtig: Beide Hauptsätze haben ein Subjekt.","Im zweiten Teil fehlt das Subjekt „es“.","Im zweiten Teil fehlt das Subjekt."]},
+  {l:3, tp:["sb"], q:"Welche Fassung ist am verständlichsten?", o:["Der Roman spielt in Berlin. Er erzählt von einer Familie, die auseinanderbricht.","Der Roman, der, weil er in Berlin, wo eine Familie, die auseinanderbricht, lebt, spielt, erzählt.","Der Roman Berlin Familie auseinanderbricht erzählt."], a:0, r:"sb-schachtel", x:["Richtig: klare, vollständige Sätze.","Verschachtelt und unverständlich.","Kein grammatischer Satz."]},
+  {l:1, tp:["wv"], q:"„___ ich zehn Jahre alt war, zogen wir um.“ Welches Wort passt?", o:["Als","Wenn","Wann"], a:0, r:"wv-als", x:["Richtig: einmaliges Ereignis in der Vergangenheit.","„wenn“ steht bei wiederholten Ereignissen oder in der Gegenwart/Zukunft.","„wann“ ist ein Fragewort."]},
+  {l:1, tp:["wv"], q:"„Er trinkt keinen Saft, ___ Wasser.“ Welches Wort passt?", o:["sondern","aber","oder"], a:0, r:"wv-sondern", x:["Richtig: Verneinung + Ersatz.","„aber“ schränkt ein, ersetzt aber nicht.","„oder“ bietet eine Wahl an."]},
+  {l:1, tp:["wv"], q:"„___ wir losgehen, ziehen wir die Schuhe an.“ Welches Wort passt?", o:["Bevor","Nachdem","Seit"], a:0, r:"wv-bevor", x:["Richtig: Erst Schuhe anziehen, dann losgehen.","„nachdem“ verkehrt die Reihenfolge.","„seit“ drückt eine andauernde Zeitspanne aus."]},
+  {l:2, tp:["wv"], q:"Welcher Satz ist richtig?", o:["Nachdem er gegessen hatte, ging er spazieren.","Nachdem er gegessen hat, ging er spazieren.","Nachdem er aß, ging er spazieren."], a:0, r:"wv-nachdem", x:["Richtig: Plusquamperfekt im nachdem-Satz, Präteritum im Hauptsatz.","Perfekt passt nur zu einem Hauptsatz im Präsens.","Gleiche Zeitform drückt keine Vorzeitigkeit aus."]},
+  {l:2, tp:["wv"], q:"„___ es regnete, gingen wir ins Museum.“ (Das geschah jedes Mal.) Welches Wort passt?", o:["Wenn","Als","Bevor"], a:0, r:"wv-als", x:["Richtig: wiederholt → „wenn“.","„als“ steht für einmalige Ereignisse.","Logisch falsch."]},
+  {l:2, tp:["wv"], q:"Welches Wort drückt einen Gegensatz zwischen zwei Sachverhalten aus?", o:["wohingegen","nachdem","bevor","sobald"], a:0, r:"wv-waehrend", x:["Richtig.","temporal","temporal","temporal"]},
+  {l:2, tp:["wv"], q:"Welcher Satz ist richtig?", o:["Er hat nicht gelernt, stattdessen hat er gespielt.","Er hat nicht gelernt, stattdessen er hat gespielt.","Er hat nicht gelernt, anstatt hat er gespielt."], a:0, r:"wv-statt", x:["Richtig: „stattdessen“ + Verb.","Nach „stattdessen“ steht das Verb direkt danach.","„anstatt“ verlangt „zu“ + Infinitiv oder „dass“."]},
+  {l:2, tp:["wv"], q:"„Sie ist nicht dumm, ___ faul.“ Welches Wort passt?", o:["sondern","aber"], a:0, r:"wv-sondern", x:["Richtig: Verneinung + Ersatz (nicht dumm, sondern faul).","„aber“ würde den Gegensatz nicht als Ersatz ausdrücken."]},
+  {l:3, tp:["wv"], q:"„Während“ kann zwei Bedeutungen haben. Welche Bedeutung hat es hier? „Während die eine Hälfte jubelte, schwieg die andere.“", o:["Gegensatz und Gleichzeitigkeit","nur zeitliche Abfolge","Grund","Bedingung"], a:0, r:"wv-waehrend", x:["Richtig: gleichzeitig und gegensätzlich.","Es geschieht gleichzeitig, nicht nacheinander.","Kein Grund.","Keine Bedingung."]},
+  {l:3, tp:["wv"], q:"Welcher Satz ist richtig?", o:["Nachdem die Figur erkannt hat, dass sie betrogen wurde, bricht sie zusammen.","Nachdem die Figur erkannt hatte, dass sie betrogen wurde, bricht sie zusammen.","Nachdem die Figur erkennt, dass sie betrogen wurde, brach sie zusammen."], a:0, r:"wv-nachdem", x:["Richtig: Präsens im Hauptsatz, Perfekt im nachdem-Satz.","Plusquamperfekt passt nicht zum Präsens im Hauptsatz.","Zeitformen passen nicht zusammen."]},
+  {l:3, tp:["wv"], q:"Welche Konjunktion bedeutet „unmittelbar nachdem“?", o:["sobald","solange","seitdem","bevor"], a:0, r:"wv-bevor", x:["Richtig.","„solange“ = während der ganzen Zeit.","„seitdem“ = von einem Zeitpunkt an.","„bevor“ = vorher."]},
+  {l:3, tp:["wv"], q:"Welcher Satz ist richtig?", o:["Anstatt zu helfen, schaute er zu.","Anstatt zu helfen, er schaute zu.","Anstatt helfen, schaute er zu."], a:0, r:"wv-statt", x:["Richtig.","Nach der Infinitivgruppe folgt zuerst das Verb.","Das „zu“ fehlt."]},
+  {l:1, tp:["st"], q:"Welcher Satz ist richtig?", o:["Sie ist älter als ich.","Sie ist älter wie ich.","Sie ist älter als wie ich."], a:0, r:"st-vgl", x:["Richtig: Komparativ + „als“.","„wie“ steht bei Gleichheit (so alt wie).","„als wie“ ist umgangssprachlich."]},
+  {l:1, tp:["st"], q:"Welcher Satz ist standardsprachlich?", o:["Er liest ein Buch.","Er tut ein Buch lesen.","Er tut lesen ein Buch."], a:0, r:"st-tun", x:["Richtig.","„tun“ als Hilfsverb ist umgangssprachlich.","Umgangssprachlich und falsch gebaut."]},
+  {l:1, tp:["st"], q:"Welcher Satz enthält eine doppelte Verneinung?", o:["Ich habe keinen nicht gesehen.","Ich habe niemanden gesehen.","Ich habe keinen gesehen."], a:0, r:"st-neg", x:["Richtig: „keinen“ + „nicht“ verneinen doppelt.","Korrekt.","Korrekt."]},
+  {l:2, tp:["st"], q:"Welche Formulierung ist im Verbalstil?", o:["Die Schule renoviert die Turnhalle.","Die Schule nimmt eine Renovierung der Turnhalle vor.","Es erfolgt eine Renovierung der Turnhalle durch die Schule."], a:0, r:"st-nomen", x:["Richtig: Das Verb trägt die Handlung.","Funktionsverbgefüge.","Nominalstil mit Passivumschreibung."]},
+  {l:2, tp:["st"], q:"„Das war der Tag, ___ wir uns kennenlernten.“ Welche Formulierung ist standardsprachlich am besten?", o:["an dem","wo","wann"], a:0, r:"st-wo", x:["Richtig: Zeitbezug mit „an dem“.","„wo“ bei Zeitangaben ist umgangssprachlich.","„wann“ ist kein Relativwort."]},
+  {l:2, tp:["st"], q:"Welches Verb ist in einer Analyse präziser als „zeigt“?", o:["veranschaulicht","macht","hat","tut"], a:0, r:"st-verb", x:["Richtig.","zu allgemein","zu allgemein","umgangssprachlich"]},
+  {l:2, tp:["st"], q:"Welche Formulierung passt in eine Erörterung?", o:["Diese Maßnahme ist sinnvoll.","Die Maßnahme ist voll gut.","Die Maßnahme ist echt krass gut."], a:0, r:"st-register", x:["Richtig: sachlich.","„voll“ ist umgangssprachlich.","umgangssprachlich"]},
+  {l:2, tp:["st"], q:"Welcher Satz ist richtig?", o:["Das Ergebnis ist besser als erwartet.","Das Ergebnis ist besser wie erwartet.","Das Ergebnis ist so gut als erwartet."], a:0, r:"st-vgl", x:["Richtig: Komparativ + „als“.","Nach dem Komparativ steht „als“.","Bei Gleichheit steht „so … wie“."]},
+  {l:3, tp:["st"], q:"Welche Formulierung ist am präzisesten?", o:["Der Autor kritisiert die Konsumgesellschaft.","Der Autor findet die Konsumgesellschaft irgendwie nicht so gut.","Der Autor hat was gegen die Konsumgesellschaft."], a:0, r:"st-verb", x:["Richtig: präzises Verb, sachlich.","vage und umgangssprachlich","umgangssprachlich"]},
+  {l:3, tp:["st"], q:"Welche Fassung löst den Nominalstil am besten auf?", o:["Weil die Kosten stiegen, wurde das Projekt beendet.","Aufgrund der Steigerung der Kosten kam es zur Beendigung des Projekts.","Wegen Kostensteigerung Projektbeendigung."], a:0, r:"st-nomen", x:["Richtig: Verben statt Nomenketten.","Nominalstil mit Funktionsverbgefüge.","Stichwortstil."]},
+  {l:3, tp:["st"], q:"Was bewirkt „nicht unwichtig“ im Unterschied zu „wichtig“?", o:["Es schwächt die Aussage bewusst ab (Litotes).","Es ist eine doppelte Verneinung und daher falsch.","Es bedeutet „unwichtig“.","Es verstärkt die Aussage stark."], a:0, r:"st-neg", x:["Richtig: eine bewusste, abgeschwächte Bejahung.","Als Stilmittel ist das korrekt.","Zwei Verneinungen heben sich auf.","Es schwächt eher ab."]},
+  {l:3, tp:["st"], q:"Welche Formulierung ist sachlich und präzise?", o:["Die Figur gerät in einen Konflikt mit ihrem Vater.","Die Figur kriegt Stress mit ihrem Vater.","Die Figur hat so Probleme mit dem Vater und so."], a:0, r:"st-register", x:["Richtig.","„kriegen“ und „Stress“ sind umgangssprachlich.","vage und umgangssprachlich"]},
+  {l:1, tp:["kh"], q:"Welches Wort leitet ein Beispiel ein?", o:["beispielsweise","folglich","dagegen","erstens"], a:0, r:"kh-bsp", x:["Richtig.","Folgerung","Gegenposition","Aufzählung"]},
+  {l:1, tp:["kh"], q:"Welches Wort leitet eine Gegenposition ein?", o:["dagegen","außerdem","zum Beispiel","folglich"], a:0, r:"kh-gegen", x:["Richtig.","weiteres Argument","Beispiel","Folgerung"]},
+  {l:2, tp:["kh"], q:"„Die Umfrage war klein. ___ sind die Ergebnisse nur begrenzt aussagekräftig.“ Welches Wort passt?", o:["Deshalb","Dagegen","Beispielsweise","Erstens"], a:0, r:"kh-folge", x:["Richtig: Folgerung.","kein Gegensatz","kein Beispiel","keine Aufzählung"]},
+  {l:2, tp:["kh"], q:"Worauf verweist „dies“ in: „Viele Läden schließen. Dies schadet der Innenstadt.“?", o:["auf den ganzen vorangehenden Sachverhalt","nur auf „Läden“","auf „Innenstadt“","auf nichts"], a:0, r:"kh-verweis", x:["Richtig.","Dann hieße es „diese“.","Die Innenstadt folgt erst danach.","„dies“ verweist auf das Vorangehende."]},
+  {l:2, tp:["kh"], q:"Welche Reihe gliedert Argumente richtig?", o:["erstens – zweitens – schließlich","erstens – dagegen – beispielsweise","zuerst – folglich – erstens"], a:0, r:"kh-reihe", x:["Richtig.","Hier mischen sich Gliederung, Gegenposition und Beispiel.","durcheinander"]},
+  {l:3, tp:["kh"], q:"Welche Formulierung leitet ein Fazit ein?", o:["Abschließend lässt sich festhalten, dass …","Zum Beispiel …","Dagegen spricht, dass …","Erstens …"], a:0, r:"kh-zus", x:["Richtig.","Beispiel","Gegenposition","Aufzählung"]},
+  {l:3, tp:["kh"], q:"Welcher Anschluss passt? „Die Kosten sind hoch. ___ ist der Nutzen langfristig größer.“", o:["Allerdings","Folglich","Beispielsweise","Erstens"], a:0, r:"kh-gegen", x:["Richtig: Einschränkung.","keine Folge","kein Beispiel","keine Aufzählung"]},
+  {l:3, tp:["kh"], q:"Welche Formulierung entkräftet einen Einwand?", o:["Diesem Einwand lässt sich entgegenhalten, dass …","Daraus folgt, dass …","Ein Beispiel dafür ist …","Zweitens …"], a:0, r:"kh-gegen", x:["Richtig.","Folgerung","Beispiel","Aufzählung"]},
+  {l:3, tp:["kh"], q:"„Das Stück endet tragisch. ___ wird die Ausweglosigkeit der Figur deutlich.“ Welcher Anschluss passt?", o:["Dadurch","Dagegen","Zum Beispiel","Erstens"], a:0, r:"kh-folge", x:["Richtig: Folge des tragischen Endes.","kein Gegensatz","kein Beispiel","keine Aufzählung"]},
+  {l:3, tp:["kh"], q:"Welcher Anschluss fügt ein weiteres Argument hinzu?", o:["Darüber hinaus","Dennoch","Folglich","Abschließend"], a:0, r:"kh-reihe", x:["Richtig.","Gegengrund","Folgerung","Fazit"]}
 ];
 /*DATA-END*/
 
@@ -949,7 +1489,8 @@ const MC = [
   const ri = (a,b) => a + Math.floor(Math.random()*(b-a+1));
   const shuffleArr = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
   const LEVEL_NAMES = ["gemischt","leicht","mittel","schwer"];
-  const FORM_NAMES = {fill:"Auswählen", build:"Satz bauen", korr:"Korrigieren", mc:"Beurteilen"};
+  const FORM_NAMES = {fill:"Auswählen", build:"Satz bauen", korr:"Korrigieren", mc:"Beurteilen", frei:"Frei formulieren"};
+  const FR_STRICT = true;
   const plural = (n, one, many) => n + " " + (n===1 ? one : many);
   const ucf = s => s.charAt(0).toUpperCase()+s.slice(1);
 
@@ -993,8 +1534,8 @@ const MC = [
   }
   function tpInfo(it){ const present = new Set(it.tp.filter(k=>topics.has(k))); return {present, ok: present.size>0}; }
   function chooseItem(f){
-    const src = f==="build" ? BI : f==="mc" ? MI : PI;
-    const info = f==="build"||f==="mc" ? tpInfo : gapInfo;
+    const src = f==="build"||f==="frei" ? BI : f==="mc" ? MI : PI;
+    const info = f==="build"||f==="mc"||f==="frei" ? tpInfo : gapInfo;
     let c = src.map((p,i)=>({p,i,a:info(p)})).filter(x=>x.a.ok);
     if(!c.length) return null;
     let byLvl = level ? c.filter(x=>x.p.l===level) : c;
@@ -1026,6 +1567,9 @@ const MC = [
       const words = p.sols[0].map(w=>({w, d:false})).concat(p.dis.map(w=>({w, d:true})));
       task.tiles = shuffleArr(words.map((t,i)=>Object.assign({id:i}, t)));
       task.built = []; task.off = new Set(); task.badT = new Set();
+    } else if(form==="frei"){
+      task.txt = ""; task.crit = null; task.rub = FR_RUB.map(()=>false);
+      task.mat = frMaterial(p) ? shuffleArr(p.sols[0].filter(w=>w!==",").concat(p.dis)) : null;
     } else {
       task.perm = shuffleArr(p.o.map((o,i)=>i));
       task.bad = new Set(); task.elim = new Set();
@@ -1057,9 +1601,10 @@ const MC = [
     const ctx = {fill:"Wähle in jeder Lücke die Möglichkeit, die logisch und grammatisch passt.",
       korr:"Tippe jedes falsche Wort an. Ein zweiter Tipp hebt die Markierung auf.",
       build:t.p.p || "",
+      frei:(t.p.p || "") + " – Schreibe den Satz selbst.",
       mc:"Wähle die richtige Antwort."}[t.form];
     $("taskCtx").textContent = ctx;
-    $("sentLbl").textContent = t.done ? "Lösung" : {fill:"Satz zum Ergänzen", korr:"Satz zum Korrigieren", build:"Dein Satz", mc:"Frage"}[t.form];
+    $("sentLbl").textContent = t.done ? "Lösung" : {fill:"Satz zum Ergänzen", korr:"Satz zum Korrigieren", build:"Dein Satz", mc:"Frage", frei:"Deine Formulierung"}[t.form];
     renderBody();
     $("btnCheck").disabled = t.done || t.form==="mc";
     $("btnCheck").parentNode.hidden = t.form==="mc";
@@ -1074,6 +1619,7 @@ const MC = [
     const t = task;
     if(t.form==="fill" || t.form==="korr"){ renderSentence(); $("extra").innerHTML = ""; return; }
     if(t.form==="build"){ renderBuild(); return; }
+    if(t.form==="frei"){ renderFrei(); return; }
     renderMc();
   }
   function renderSentence(){
@@ -1162,6 +1708,7 @@ const MC = [
   function fb(type, html){ return `<div class="fb ${type}">${html}</div>`; }
   function check(){
     const t = task; if(!t || t.done || t.form==="mc") return;
+    if(t.form==="frei"){ checkFrei(); return; }
     const p = t.p, lines = [];
     let ok = true;
     if(t.form==="fill"){
@@ -1219,6 +1766,7 @@ const MC = [
   }
   function showSolution(){
     const t = task; if(!t || t.done) return;
+    if(t.form==="frei" && $("frTxt")) t.txt = $("frTxt").value;
     t.done = true; t.shown = true; t.touched = true;
     stats.shown++; stats.streak = 0;
     logHistory(t, "shown");
@@ -1242,6 +1790,7 @@ const MC = [
     const t = task; if(!t || t.done) return;
     t.hint = Math.min(3, t.hint+1); t.touched = true;
     const p = t.p, msgs = [];
+    if(t.form==="frei"){ hintFrei(); return; }
     if(t.form==="fill" || t.form==="korr"){
       const actG = p.gaps.map((g,gi)=>gi).filter(gi=>t.gAct[gi]);
       if(t.hint===1){
@@ -1282,6 +1831,7 @@ const MC = [
   // ---------- Erklärung ----------
   function solutionHTML(t, tag){
     const T = tag || "mark", p = t.p;
+    if(t.form==="frei") return (t.txt.trim() ? `<span class="alt" style="margin:0 0 4px">Dein Satz: ${esc(t.txt.trim())}</span>` : "") + p.sols.map(s=>esc(sentOf(s))).join(`<span class="alt">Ebenfalls richtig:</span>`);
     if(t.form==="build") return esc(sentOf(p.sols[0])) + (p.sols.length>1 ? `<span class="alt">Ebenfalls richtig: ${p.sols.slice(1).map(s=>esc(sentOf(s))).join(" · ")}</span>` : "");
     if(t.form==="mc") return esc(p.q) + `<span class="alt">Richtig: ${esc(p.o[p.a])}</span>`;
     const n = p.tokens.length; let h = "";
@@ -1293,12 +1843,22 @@ const MC = [
   }
   function plainText(t){
     const p = t.p;
+    if(t.form==="frei") return t.txt.trim() || sentOf(p.sols[0]);
     if(t.form==="build") return sentOf(p.sols[0]);
     if(t.form==="mc") return p.q;
     return p.tokens.map(tk=>tk.parts.map(x=>x.g!=null?corrOpt(p.gaps[x.g]):x.t).join("")).join(" ");
   }
   function explainList(t){
     const p = t.p, rows = [];
+    if(t.form==="frei"){
+      const r = R[p.r];
+      rows.push({cls:"", n:1, h:`<em>${esc(TOPICS[topicOf(p.r)].s)}</em><small>Regel</small>`, b:`<b>${esc(r.n)}</b> – ${esc(p.x)}<span class="x">${esc(r.x)}</span>`, plain:r.n});
+      if(p.dis.length) rows.push({cls:" no", n:2, h:`vermeiden<small>unpassend</small>`, b:esc(p.dis.map(w=>"„"+w+"“").join(", ")), plain:""});
+      if(t.crit) rows.push({cls:"", n:"✓", h:`Prüfung<small>automatisch</small>`, b:critHTML(t.crit), plain:""});
+      const done = t.rub.filter(Boolean).length;
+      rows.push({cls:"", n:"◎", h:`Selbst&shy;einschätzung<small>${done} von ${FR_RUB.length}</small>`, b:FR_RUB.map((x,i)=>(t.rub[i]?"☑ ":"☐ ")+esc(x)).join("<br>"), plain:""});
+      return rows;
+    }
     if(t.form==="build"){
       const r = R[p.r];
       rows.push({cls:"", n:1, h:`<em>${esc(TOPICS[topicOf(p.r)].s)}</em><small>Regel</small>`, b:`<b>${esc(r.n)}</b> – ${esc(p.x)}<span class="x">${esc(r.x)}</span>`, plain:r.n});
@@ -1332,6 +1892,7 @@ const MC = [
   // ---------- Verlauf ----------
   function printTask(t){
     const p = t.p;
+    if(t.form==="frei") return `<div class="rs-what">${esc(p.p)}</div>${t.mat?`<div class="rs-s">Wortmaterial: ${t.mat.map(w=>esc(w)).join(" · ")}</div>`:""}<div class="rs-s">Eigene Formulierung: ${t.txt.trim()?esc(t.txt.trim()):"—"}</div>${t.crit?`<div class="rs-s">Automatische Prüfung: ${t.crit.map(c=>(c.s==="ok"?"✓ ":c.s==="bad"?"✗ ":"! ")+c.t.replace(/<[^>]+>/g,"")).join(" · ")}</div>`:""}<div class="rs-s">Selbsteinschätzung: ${FR_RUB.map((x,i)=>(t.rub[i]?"☑ ":"☐ ")+esc(x)).join(" ")}</div>`;
     if(t.form==="build") return `<div class="rs-what">${esc(p.p)}</div><div class="rs-s">Wortkarten: ${t.tiles.map(x=>esc(x.w)).join(" · ")}</div>`;
     if(t.form==="mc") return `<div class="rs-what">Wähle die richtige Antwort.</div><div class="rs-s">${esc(p.q)}<br>${t.perm.map((oi,k)=>`${String.fromCharCode(97+k)}) ${esc(p.o[oi])}`).join("<br>")}</div>`;
     let h = ""; const n = p.tokens.length;
@@ -1363,6 +1924,179 @@ const MC = [
     $("roStreak").textContent = stats.streak; $("roShown").textContent = stats.shown;
   }
 
+  // ---------- Frei formulieren ----------
+  const FR_STOP = new Set("der die das den dem des ein eine einen einem einer eines und oder aber doch sondern denn als wie auch nicht nur noch schon sehr so zu im in an am auf aus bei mit nach von vor zum zur um für über unter durch gegen ohne bis ist sind war waren wird werden wurde wurden hat haben hatte hatten sein seine seiner seinen seinem ihr ihre ihren ihrem ihrer er sie es wir ihr man sich ich du mir mich dir dich uns euch dass ob wenn weil da dies diese dieser dieses diesen diesem jener jene was wer wo hier dort dann damit sowie bzw".split(" "));
+  const FR_COLL = [
+    [/\b(halt|voll|krass|mega|echt|irgendwie|irgendwas|irgendwo|quasi|sozusagen|super|cool|geil|doof|blöd|okay|ok|kriegen|kriegt|kriegte|gekriegt|kapieren|kapiert|gucken|guckt|kucken|kuckt|zeug|ding|dinge|ne|nen|'n|eh)\b/i, "Umgangssprache"],
+    [/\b(total|ziemlich|bisschen|eigentlich|einfach mal|und so)\b/i, "vage oder umgangssprachliche Verstärkung"],
+    [/\b(geht es um|es geht um|man sieht|macht deutlich, dass|tut|tun|tat)\b/i, "unpräziser Ausdruck"]
+  ];
+  const frWords = s => (s.match(/[A-Za-zÄÖÜäöüß0-9]+(?:-[A-Za-zÄÖÜäöüß0-9]+)*/g) || []);
+  const frStem = w => { let s = w.toLowerCase(); const m = s.match(/^(.{4,}?)(innen|ungen|ung|en|er|es|em|e|n|s|t|st)$/); return m ? m[1] : s; };
+  const frSame = (a, b) => { const x = frStem(a), y = frStem(b); if(x===y) return true; const n = Math.min(x.length, y.length); return n>=5 && (x.startsWith(y) || y.startsWith(x)); };
+  const frNorm = s => s.replace(/\s+/g, "").replace(/[.!?]+$/, "");
+  function frQuoted(p){ const q = []; (p.p.match(/„([^“]+)“/g) || []).forEach(m => { const w = frWords(m); if(w.length<=2) w.forEach(x => q.push(x.toLowerCase())); }); return q; }
+  const FR_ADJ = /(al|ale|ales|alen|aler|iv|ive|iven|ives|el|ent|ente|enten|isch|ische|ischen|it|il|ell|elle|ant|ante)$/i;
+  const FR_SUB = ["weil","obwohl","dass","da","wenn","nachdem","sodass","damit","indem","ob","als","während","falls","bevor","sobald","obgleich"];
+  function frContent(p){ const i = p.p.indexOf(":"); return i>=0 ? p.p.slice(i+1) : ""; }
+  function frMaterial(p){ return !/:/.test(p.p) || /Original/.test(p.p); }
+  function frAnalyse(p){
+    // Je Musterlösung: must = muss vorkommen, soft = Ausdruck der Musterlösung (gleichwertiger Ersatz möglich), opt = Inhalt aus der Vorgabe
+    const promptW = frWords(p.p), quoted = frQuoted(p);
+    const softTopic = p.tp.every(k => k==="el" || k==="wo");
+    return p.sols.map(sol => {
+      const sw = frWords(sol.join(" "));
+      const seen = new Set(), must = [], soft = [], opt = [];
+      sw.forEach((w, i) => {
+        const lw = w.toLowerCase(); if(seen.has(lw)) return; seen.add(lw);
+        if(quoted.includes(lw)){ must.push(w); return; }
+        if(w.length < 4 || FR_STOP.has(lw)) return;
+        const inPrompt = promptW.some(x => frSame(x, w));
+        const noun = i>0 && /^[A-ZÄÖÜ]/.test(w);
+        if(noun) (inPrompt || !softTopic ? must : soft).push(w);
+        else if(inPrompt) opt.push(w);
+        else (FR_STRICT || FR_ADJ.test(w) ? must : soft).push(w);
+      });
+      const subs = [];
+      sol.forEach((w, i) => {
+        if(!FR_SUB.includes(w.toLowerCase())) return;
+        const cl = []; for(let k=i+1; k<sol.length && sol[k]!==","; k++) cl.push(sol[k]);
+        const last = frWords(cl.join(" ")).pop();
+        if(cl.length>=2 && last) subs.push({c:w.toLowerCase(), v:last.toLowerCase()});
+      });
+      return {sol, must, soft, opt, subs, commas: sol.map((w,i)=>w===","&&sol[i+1] ? sol[i+1] : null).filter(Boolean)};
+    });
+  }
+  function frCheck(p, text){
+    const txt = text.trim(), uw = frWords(txt), crit = [];
+    const has = w => uw.some(u => frSame(u, w));
+    const exact = p.sols.some(s => frNorm(sentOf(s))===frNorm(txt));
+    if(exact){ crit.push({s:"ok", t:"Entspricht einer Musterlösung."}); return {crit, exact, ok:true}; }
+    // 1. Schlüsselwörter: am besten passende Musterlösung suchen
+    const an = frAnalyse(p);
+    let best = null;
+    an.forEach(a => {
+      const miss = a.must.filter(w => !has(w)), sMiss = a.soft.filter(w => !has(w));
+      const optHit = a.opt.filter(w => has(w)).length;
+      const score = miss.length*10 + sMiss.length*3 - optHit;
+      if(!best || score < best.score) best = {a, miss, sMiss, optHit, score};
+    });
+    const a = best.a, cut = w => w.length>5 ? w.slice(0, Math.max(3, Math.ceil(w.length/3))) + "…" : w;
+    if(!best.miss.length) crit.push({s:"ok", t:"Die nötigen Schlüsselwörter sind verwendet" + (a.must.length ? ": " + a.must.map(w=>"„"+esc(w)+"“").join(", ") + "." : ".")});
+    else crit.push({s:"bad", t:`${best.miss.length===1?"Es fehlt ein Schlüsselwort":"Es fehlen Schlüsselwörter"}: ${best.miss.map(w=>"„"+esc(cut(w))+"“").join(", ")}`});
+    if(best.sMiss.length) crit.push({s:"warn", t:`Die Musterlösung verwendet ${best.sMiss.map(w=>"„"+esc(w)+"“").join(", ")}. Prüfe, ob dein Ausdruck gleichwertig und ebenso präzise ist.`});
+    if(a.opt.length){
+      if(best.optHit >= Math.ceil(a.opt.length*0.6)) crit.push({s:"ok", t:"Der Inhalt der Vorgabe ist aufgegriffen."});
+      else crit.push({s:"warn", t:"Prüfe, ob der Inhalt der Vorgabe vollständig aufgegriffen ist."});
+    }
+    // 2. Großschreibung der Nomen
+    const nouns = [...new Set(p.sols.flatMap(s => frWords(s.join(" ")).filter((w,i)=>i>0 && /^[A-ZÄÖÜ]/.test(w))))];
+    const small = nouns.filter(w => uw.some((u,i) => i>0 && u.toLowerCase()===w.toLowerCase() && u!==w));
+    if(small.length) crit.push({s:"bad", t:"Großschreibung: " + small.map(w=>"„"+esc(w)+"“").join(", ")});
+    // 3. Unpassende Ausdrücke (Distraktoren), ersetzte Wörter, Umgangssprache
+    const solW = new Set(p.sols.flat().join(" ").toLowerCase().split(/[^a-zäöüß]+/));
+    const dHit = p.dis.filter(d => frWords(d).length && frWords(d).every(dw => !solW.has(dw.toLowerCase()) && uw.some(u => u.toLowerCase()===dw.toLowerCase())));
+    if(dHit.length) crit.push({s:"bad", t:`${dHit.map(w=>"„"+esc(w)+"“").join(", ")} ${dHit.length===1?"passt":"passen"} hier nicht.`});
+    let repl = [];
+    if(p.tp.some(k => k==="el" || k==="wo")){
+      repl = [...new Set(frWords(frContent(p)).map(w=>w.toLowerCase()).filter(w => w.length>=3 && !FR_STOP.has(w) && !solW.has(w) && !p.sols.some(s=>frWords(s.join(" ")).some(x=>frSame(x,w)))))]
+        .filter(w => uw.some(u => u.toLowerCase()===w) && !dHit.some(d=>d.toLowerCase()===w));
+      if(repl.length) crit.push({s:"bad", t:`${repl.map(w=>"„"+esc(w)+"“").join(", ")} ${repl.length===1?"stammt":"stammen"} aus der Vorgabe und ${repl.length===1?"soll":"sollen"} ersetzt werden.`});
+    }
+    const coll = [];
+    FR_COLL.forEach(([re, lab]) => { const m = txt.match(new RegExp(re.source, "gi")); if(m) m.forEach(x => { const lx = x.toLowerCase(); if(!solW.has(lx) && !repl.includes(lx) && !dHit.some(d=>d.toLowerCase()===lx) && !coll.some(c=>c.w.toLowerCase()===lx)) coll.push({w:x, lab}); }); });
+    if(coll.length) crit.push({s:"bad", t:"Wortwahl: " + coll.map(c=>`„${esc(c.w)}“ (${c.lab})`).join(", ")});
+    if(!dHit.length && !coll.length && !repl.length) crit.push({s:"ok", t:"Keine unpassenden oder umgangssprachlichen Ausdrücke gefunden."});
+    // 4. Kommas und Verbstellung im Nebensatz (aus der Musterlösung abgeleitet)
+    const rx = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const noComma = [...new Set(a.commas.map(c=>c.toLowerCase()))].filter(c => new RegExp("[^,\\s]\\s+" + rx(c) + "\\b", "i").test(txt) && !new RegExp("\\b(je|mehr|weniger|so|eher|lieber|anders)\\s+" + rx(c) + "\\b", "i").test(txt));
+    if(noComma.length) crit.push({s:"bad", t:"Komma fehlt vor " + noComma.map(w=>"„"+esc(w)+"“").join(", ") + "."});
+    const vBad = [];
+    a.subs.forEach(sb => {
+      const m = txt.match(new RegExp("(?:^|[\\s,„])" + rx(sb.c) + "\\s+([^,.;:!?]+)", "i"));
+      if(!m) return;
+      const cw = frWords(m[1]).map(w=>w.toLowerCase());
+      const k = cw.indexOf(sb.v);
+      if(k>=0 && k<cw.length-1 && !vBad.includes(sb.c)) vBad.push(sb.c);
+    });
+    if(vBad.length) crit.push({s:"bad", t:`Im Nebensatz mit ${vBad.map(c=>"„"+esc(c)+"“").join(", ")} steht das gebeugte Verb am Ende.`});
+    // 5. Form
+    const form = [];
+    if(!/^[„"(]?[A-ZÄÖÜ0-9]/.test(txt)) form.push("Großbuchstabe am Satzanfang");
+    if(!/[.!?][“"»)]?$/.test(txt)) form.push("Satzzeichen am Ende");
+    if(form.length) crit.push({s:"bad", t:"Form: " + form.join(", ") + " fehlt."});
+    const lens = p.sols.map(s=>frWords(s.join(" ")).length), minL = Math.min(...lens), maxL = Math.max(...lens);
+    if(uw.length < Math.max(3, Math.floor(minL*0.6))) crit.push({s:"bad", t:"Der Satz ist zu kurz – formuliere einen vollständigen Satz."});
+    else if(uw.length > maxL*2.2 + 6) crit.push({s:"warn", t:"Der Satz ist deutlich länger als nötig – geht es knapper?"});
+    // 6. Gleiche Wörter, andere Reihenfolge
+    const bag = s => frWords(s).map(w=>w.toLowerCase()).sort().join(" ");
+    if(!vBad.length && p.sols.some(s => bag(s.join(" "))===bag(txt))) crit.push({s:"bad", t:"Die Wörter stimmen, aber die Wortstellung weicht von allen Musterlösungen ab. Prüfe die Stellung des gebeugten Verbs."});
+    return {crit, exact:false, ok: !crit.some(c=>c.s==="bad")};
+  }
+  const FR_RUB = ["Die Aussage stimmt inhaltlich mit der Vorgabe überein.", "Fachbegriff bzw. Konnektor ist treffend gewählt.", "Der Satz ist grammatisch vollständig (Verbstellung, Kongruenz, Kommas).", "Die Formulierung ist sachlich und präzise."];
+  const FR_NOTE = `<p class="fr-note">Die automatische Prüfung hakt nur prüfbare Kriterien ab (Schlüsselwörter, Wortwahl, Kommas, Form). Sie ersetzt keine Bewertung – vergleiche deinen Satz mit der Musterlösung.</p>`;
+  const critHTML = crit => `<ul class="fr-crit">${crit.map(c=>`<li class="${c.s}"><span class="i">${c.s==="ok"?"✓":c.s==="bad"?"✗":"!"}</span>${c.t}</li>`).join("")}</ul>`;
+  function renderFrei(){
+    const t = task, p = t.p;
+    if(t.done){
+      $("sent").innerHTML = t.txt.trim() ? `<div class="fr-mine">${esc(t.txt.trim())}</div>` : `<div class="fr-mine empty">(kein eigener Satz)</div>`;
+      const sols = p.sols.map(s=>`<div class="fr-sol">${esc(sentOf(s))}</div>`).join("");
+      $("extra").innerHTML = `<div class="bank-lbl">MUSTERLÖSUNG${p.sols.length>1?"EN":""}</div>${sols}
+        <div class="bank-lbl" style="margin-top:12px">SELBSTEINSCHÄTZUNG – vergleiche mit der Musterlösung</div>
+        <div class="fr-rub">${FR_RUB.map((r,i)=>`<label><input type="checkbox" data-rub="${i}"${t.rub[i]?" checked":""}><span>${r}</span></label>`).join("")}</div>${FR_NOTE}`;
+      return;
+    }
+    const cur = document.activeElement && document.activeElement.id==="frTxt";
+    if(!$("frTxt") || $("frTxt").dataset.num!=t.num){
+      $("sent").innerHTML = (t.mat ? `<div class="fr-mat"><span class="bank-lbl">WORTMATERIAL</span> ${t.mat.map(w=>`<span>${esc(w)}</span>`).join("")}<small>Nicht jedes Wort passt; Formen dürfen angepasst werden.</small></div>` : "") + `<textarea id="frTxt" data-num="${t.num}" rows="3" spellcheck="true" placeholder="Schreibe hier deinen Satz …" aria-label="Deine Formulierung"></textarea><div class="fr-keys">Strg + Enter: Prüfen</div>`;
+      $("frTxt").value = t.txt;
+    }
+    $("frTxt").classList.toggle("bad", !!t.wrong);
+    $("extra").innerHTML = FR_NOTE;
+    if(cur) $("frTxt").focus();
+  }
+  function checkFrei(){
+    const t = task, p = t.p;
+    t.txt = $("frTxt") ? $("frTxt").value : t.txt;
+    if(frWords(t.txt).length < 2){ $("feedback").innerHTML = fb("info","Schreibe zuerst einen vollständigen Satz in das Eingabefeld."); return; }
+    t.touched = true;
+    const r = frCheck(p, t.txt);
+    t.crit = r.crit;
+    if(r.ok){
+      solved();
+      $("feedback").innerHTML = fb("good", r.exact ? (t.wrong||t.hint ? "Richtig – entspricht der Musterlösung." : "Richtig – entspricht der Musterlösung, im ersten Versuch!") : "Alle prüfbaren Kriterien sind erfüllt.") + critHTML(r.crit) + fb("info", r.exact ? "Die Begründung steht im Tab „Erklärung“." : "Vergleiche deinen Satz jetzt mit der Musterlösung und schätze ihn unten selbst ein.");
+      return;
+    }
+    t.wrong = true; stats.streak = 0;
+    $("feedback").innerHTML = fb("bad","Noch nicht alle Kriterien erfüllt. Überarbeite deinen Satz.") + critHTML(r.crit);
+    renderFrei(); renderStats();
+  }
+  function hintFrei(){
+    const t = task, p = t.p, msgs = [];
+    if(t.hint===1) msgs.push(esc(R[p.r].q));
+    else if(t.hint===2){
+      const a = frAnalyse(p)[0];
+      msgs.push(a.must.length ? "Diese Wörter sollten vorkommen: " + a.must.map(w=>"„"+esc(w)+"“").join(", ") + "." : esc(R[p.r].n) + ": " + esc(p.x));
+      if(p.dis.length) msgs.push("Vermeide: " + p.dis.map(w=>"„"+esc(w)+"“").join(", ") + ".");
+    } else {
+      const sol = p.sols[0], half = Math.ceil(sol.length/2);
+      msgs.push(`So kann der Satz beginnen: „${esc(ucf(joinTok(sol.slice(0,half))))} …“`);
+    }
+    $("feedback").innerHTML = msgs.map(x=>fb("hint",x)).join("");
+  }
+  function onFrInput(e){
+    const t = task; if(!t || t.form!=="frei") return;
+    if(e.target.id==="frTxt" && !t.done){ t.txt = e.target.value; if(t.txt.trim()) t.touched = true; }
+    if(e.target.dataset && e.target.dataset.rub!=null && t.done){
+      t.rub[+e.target.dataset.rub] = e.target.checked;
+      const h = history.find(x=>x.num===t.num); if(h) logHistory(t, h.status);
+    }
+  }
+  $("sent").addEventListener("input", onFrInput);
+  $("extra").addEventListener("change", onFrInput);
+  $("sent").addEventListener("keydown", e => { if(e.target.id==="frTxt" && e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); check(); } });
+
+
   // ---------- Bedienung ----------
   function setupToggle(id, attr, cb){
     $(id).querySelectorAll("button").forEach(bt=>bt.addEventListener("click",()=>{
@@ -1381,7 +2115,7 @@ const MC = [
   function syncTopics(){ $("topicToggle").querySelectorAll("button").forEach(b=>{ const on=topics.has(b.dataset.tp); b.classList.toggle("active",on); b.setAttribute("aria-pressed",on); }); }
   $("btnAll").addEventListener("click", ()=>{ topics = new Set(Object.keys(TOPICS)); syncTopics(); newTask(); });
   setupToggle("levelToggle","level", v=>{ level=+v; newTask(); });
-  const formBtns = [...document.querySelectorAll("#formToggle button, #formToggle2 button")];
+  const formBtns = [...document.querySelectorAll("#formToggle button, #formToggle2 button, #formToggle3 button")];
   formBtns.forEach(bt=>bt.addEventListener("click",()=>{ formBtns.forEach(x=>x.classList.toggle("active", x===bt)); form = bt.dataset.form; newTask(); }));
   $("btnNew").addEventListener("click", ()=>newTask());
   $("btnCheck").addEventListener("click", check);

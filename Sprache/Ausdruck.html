@@ -162,6 +162,25 @@ section.block{margin-bottom:26px;}
 .fb.good{color:var(--good); border-color:#35573a;}
 .fb.bad{color:var(--danger); border-color:var(--danger-dim);}
 .fb.hint{color:var(--amber); border-color:var(--amber-dim);}
+.fr-crit{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px;}
+.fr-crit li{font-size:13px; line-height:1.45; padding:6px 10px 6px 30px; border:1px solid var(--line-soft); border-radius:4px; background:var(--panel); position:relative; color:var(--text-dim);}
+.fr-crit li .i{position:absolute; left:10px; top:6px; font-weight:700;}
+.fr-crit li.ok .i{color:var(--good);} .fr-crit li.bad{color:var(--danger); border-color:var(--danger-dim);} .fr-crit li.warn{color:var(--amber); border-color:var(--amber-dim);}
+#frTxt{width:100%; min-height:84px; resize:vertical; font-family:var(--serif); font-size:17px; line-height:1.55; color:var(--text); background:var(--screen); border:1px solid var(--line); border-radius:4px; padding:10px 12px; box-sizing:border-box;}
+#frTxt:focus{outline:2px solid var(--teal); outline-offset:-1px;}
+#frTxt.bad{border-color:var(--danger-dim);}
+.fr-keys{font-size:11.5px; color:var(--text-faint); text-align:right; margin-top:3px;}
+.fr-mat{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px;}
+.fr-mat .bank-lbl{margin:0 4px 0 0;}
+.fr-mat span:not(.bank-lbl){font-family:var(--serif); font-size:15px; padding:2px 9px; border:1px solid var(--line); border-radius:4px; background:var(--panel-alt);}
+.fr-mat small{flex-basis:100%; font-size:12px; color:var(--text-faint);}
+.fr-mine{font-family:var(--serif); font-size:17px; line-height:1.55; color:var(--text);}
+.fr-mine.empty{color:var(--text-faint); font-style:italic;}
+.fr-sol{font-family:var(--serif); font-size:16px; line-height:1.5; color:var(--good); padding:6px 10px; border-left:3px solid var(--good); background:var(--panel); margin-bottom:6px;}
+.fr-rub{display:flex; flex-direction:column; gap:6px; margin:4px 0 10px;}
+.fr-rub label{display:flex; gap:9px; align-items:flex-start; font-size:13.5px; color:var(--text-dim); cursor:pointer;}
+.fr-rub input{width:18px; height:18px; accent-color:var(--teal); flex:none; margin:1px 0 0;}
+.fr-note{font-size:12px; line-height:1.5; color:var(--text-faint); margin:8px 0 0; padding:7px 10px; border:1px dashed var(--line); border-radius:4px;}
 .fb.info{color:var(--text-dim);}
 .fb ol{margin:4px 0 0; padding-left:20px;}
 .fb li{margin-bottom:3px;}
@@ -406,6 +425,7 @@ header>.tag{flex:1 1 160px;min-width:0}
       <p><strong>Satz bauen:</strong> Formuliere einen Analysesatz oder übertrage eine umgangssprachliche Aussage, indem du Wortkarten in die richtige Reihenfolge tippst. Unter den Karten sind unpassende Ausdrücke. Satzanfang und Schlusspunkt werden automatisch gesetzt.</p>
       <p><strong>Korrigieren:</strong> Der Satz enthält unpassende Ausdrücke. Tippe sie an.</p>
       <p><strong>Beurteilen:</strong> Wähle den treffenden Begriff oder die gelungene Formulierung. Eine falsche Wahl wird mit Begründung gestrichen.</p>
+      <p><strong>Frei formulieren:</strong> Schreibe den Satz selbst in das Eingabefeld (Strg + Enter prüft). Die Seite prüft offline nachvollziehbare Kriterien: Schlüsselwörter und Fachbegriffe, unpassende oder umgangssprachliche Ausdrücke, Kommas vor Konnektoren, die Verbstellung im Nebensatz sowie Großschreibung und Satzzeichen. Danach erscheinen die Musterlösungen und eine Selbsteinschätzung zum Abhaken; beides steht auch in der PDF-Zusammenfassung. <em>Die automatische Prüfung hakt nur Kriterien ab und ersetzt keine Bewertung</em> – ein Satz kann anders formuliert und trotzdem richtig sein. Vergleiche deshalb immer mit der Musterlösung.</p>
       <h3>Prüfen, Tipp, Lösung</h3>
       <p>„Tipp“ hilft in drei Stufen (Leitfrage, gezielter Hinweis, Begründung bzw. halber Lösungssatz). Mit Tipp gelöste Aufgaben zählen nicht als „im 1. Versuch“. Der Tab <strong>Erklärung</strong> begründet jede Entscheidung, der <strong>Verlauf</strong> listet alle Aufgaben, „Zusammenfassung als PDF“ erstellt eine Auswertung. Die Rubrik <strong>Grundlagen</strong> enthält Glossare und Formulierungshilfen zu allen Schwerpunkten.</p>
     </div>
@@ -422,7 +442,7 @@ header>.tag{flex:1 1 160px;min-width:0}
       <div class="cl-ver"><span class="v">V1.0</span><span class="d">07.12.2026</span></div>
       <ul>
         <li>Acht kombinierbare Schwerpunkte zu Fachsprache, elaboriertem Code und Ausdrucksvermögen.</li>
-        <li>Vier Aufgabenformen: Auswählen, Satz bauen, Korrigieren, Beurteilen; drei Stufen und „Gemischt“.</li>
+        <li>Fünf Aufgabenformen: Auswählen, Satz bauen, Korrigieren, Beurteilen, Frei formulieren (mit Offline-Kriterienprüfung, Musterlösung und Selbsteinschätzung); drei Stufen und „Gemischt“.</li>
         <li>Begründung jeder Entscheidung, gestufte Tipps, Verlauf, Grundlagen mit Glossaren und Formulierungshilfen.</li>
         <li>QR-Code und Auswertung als PDF.</li>
       </ul>
@@ -471,6 +491,9 @@ header>.tag{flex:1 1 160px;min-width:0}
       <div class="mode-toggle big" id="formToggle2" style="margin-top:-10px">
         <button data-form="korr" title="Fehler im Satz finden">Korrigieren</button>
         <button data-form="mc" title="Richtigen Satz wählen, Begründung beurteilen">Beurteilen</button>
+      </div>
+      <div class="mode-toggle big" id="formToggle3" style="margin-top:-10px">
+        <button data-form="frei" title="Den Satz frei eingeben; die Seite hakt prüfbare Kriterien ab">Frei formulieren</button>
       </div>
     </section>
 
@@ -752,7 +775,248 @@ const ITEMS = [
 
   /* gemischt */
   {l:3, t:"Der Autor [*übt|macht@kl-fvg~Kritik üben] [*implizit|explizit@fw-paar~nur angedeutet, „zwischen den Zeilen“] Kritik [*an|über@pr-verb~Kritik an] der Konsumgesellschaft, indem er sie nur zwischen den Zeilen ironisiert."},
-  {l:2, t:"Das lyrische Ich [*räumt ein|fordert@wo-rede~zugeben], dass es [*ambivalente|plausible@fw-bed~zwiespältig] Gefühle gegenüber seiner Heimat hat."}
+  {l:2, t:"Das lyrische Ich [*räumt ein|fordert@wo-rede~zugeben], dass es [*ambivalente|plausible@fw-bed~zwiespältig] Gefühle gegenüber seiner Heimat hat."},
+  /* Ergänzung: Fachbegriffe */
+  {l:1, t:"Eine Strophe mit dem Reimschema aabb hat einen [*Paarreim|Kreuzreim|umarmenden Reim@fs-lyrik~aabb = Paarreim]."},
+  {l:1, t:"Das Reimschema abba nennt man [*umarmenden Reim|Kreuzreim|Paarreim@fs-lyrik~abba = umarmender Reim]."},
+  {l:1, t:"Ein Gespräch zwischen zwei oder mehr Figuren auf der Bühne heißt [*Dialog|Monolog|Prolog@fs-drama~mehrere Figuren sprechen]."},
+  {l:1, t:"Erzählt eine Figur der Handlung in der ersten Person, spricht man von einem [*Ich-Erzähler|Er-Erzähler|lyrischen Ich@fs-erz~Erzählung in der 1. Person]."},
+  {l:1, t:"Eine kurze Erzählung mit offenem Anfang und offenem Ende ist typisch für die [*Kurzgeschichte|Ballade|Fabel@fs-gattung~offener Anfang, offenes Ende]."},
+  {l:1, t:"Eine kurze Erzählung, in der Tiere menschliche Eigenschaften haben und eine Lehre vermittelt wird, ist eine [*Fabel|Novelle|Anekdote@fs-gattung~Tiere + Moral]."},
+  {l:1, t:"Ein Text, der eine Meinung zu einem aktuellen Thema vertritt, ist ein [*Kommentar|Bericht|Protokoll@fs-sach~meinungsbetont]."},
+  {l:1, t:"Eine Zeile in einem Gedicht nennt man [*Vers|Strophe|Absatz@fs-lyrik~eine Gedichtzeile]."},
+  {l:1, t:"Die wörtliche Wiedergabe der Äußerung einer Figur in Anführungszeichen heißt [*direkte Rede|indirekte Rede|erlebte Rede@fs-rede~mit Anführungszeichen]."},
+  {l:2, t:"Die regelmäßige Abfolge betonter und unbetonter Silben in einem Gedicht heißt [*Metrum|Rhythmus|Reim@fs-lyrik~Versmaß]."},
+  {l:2, t:"Ein Versfuß aus einer unbetonten und einer betonten Silbe heißt [*Jambus|Trochäus|Daktylus@fs-lyrik~xX]."},
+  {l:2, t:"Ein Versfuß aus einer betonten und einer unbetonten Silbe heißt [*Trochäus|Jambus|Anapäst@fs-lyrik~Xx]."},
+  {l:2, t:"Ein Versfuß aus einer betonten und zwei unbetonten Silben heißt [*Daktylus|Anapäst|Jambus@fs-lyrik~Xxx]."},
+  {l:2, t:"Endet ein Vers mit einer betonten Silbe, spricht man von einer [*männlichen Kadenz|weiblichen Kadenz|Zäsur@fs-lyrik~betonte Endsilbe]."},
+  {l:2, t:"Ein Erzähler, der nur aus der Sicht einer Figur erzählt und deren Gedanken kennt, erzählt [*personal|auktorial|neutral@fs-erz~aus der Sicht einer Figur]."},
+  {l:2, t:"Ein Erzähler, der das Geschehen wie eine Kamera von außen wiedergibt, ohne Gedanken oder Kommentare, erzählt [*neutral|auktorial|personal@fs-erz~Außensicht ohne Wertung]."},
+  {l:2, t:"Ungeordnete Gedanken einer Figur in der 1. Person Präsens ohne Redeeinleitung nennt man [*inneren Monolog|erlebte Rede|Erzählerbericht@fs-rede~1. Person, Präsens]."},
+  {l:2, t:"Ist die erzählte Zeit länger als die Erzählzeit, spricht man von [*Zeitraffung|Zeitdehnung|Zeitdeckung@fs-zeit~Ereignisse werden zusammengefasst]."},
+  {l:2, t:"Ein Hinweis auf spätere Ereignisse in einer Erzählung heißt [*Vorausdeutung|Rückblende|Exposition@fs-zeit~Blick in die Zukunft]."},
+  {l:2, t:"Ein Moment, der den Ausgang eines Dramas kurz hinauszögert, heißt [*retardierendes Moment|erregendes Moment|Katastrophe@fs-drama~Verzögerung vor dem Ende]."},
+  {l:2, t:"Eine Äußerung, die das Publikum hören soll, die anderen Figuren aber nicht, heißt [*Beiseitesprechen|Dialog|Botenbericht@fs-drama~für das Publikum bestimmt]."},
+  {l:2, t:"Ein Sachtext, der Informationen sachlich und ohne Wertung wiedergibt, ist ein [*Bericht|Kommentar|Glosse@fs-sach~sachlich, ohne Meinung]."},
+  {l:2, t:"Eine erzählende Gedichtform mit dramatischer Handlung, oft mit Dialogen, ist die [*Ballade|Ode|Elegie@fs-gattung~„Ur-Ei“ der Dichtung: episch, lyrisch, dramatisch]."},
+  {l:3, t:"Eine mittellange Erzählung über eine „unerhörte Begebenheit“ mit Wendepunkt ist eine [*Novelle|Kurzgeschichte|Parabel@fs-gattung~Goethes Definition]."},
+  {l:3, t:"Ein Versmaß aus sechs Hebungen mit einer Zäsur in der Mitte, typisch für das Barock, heißt [*Alexandriner|Blankvers|Knittelvers@fs-lyrik~sechshebiger Jambus mit Zäsur]."},
+  {l:3, t:"Der reimlose fünfhebige Jambus, z. B. in Lessings „Nathan der Weise“, heißt [*Blankvers|Alexandriner|Hexameter@fs-lyrik~ungereimt, fünf Hebungen]."},
+  {l:3, t:"Ein Einschnitt innerhalb eines Verses heißt [*Zäsur|Kadenz|Enjambement@fs-lyrik~Pause im Vers]."},
+  {l:3, t:"Ist die Erzählzeit länger als die erzählte Zeit, etwa bei der genauen Schilderung von Gedanken, spricht man von [*Zeitdehnung|Zeitraffung|Zeitsprung@fs-zeit~Ereignis wird verlangsamt]."},
+  {l:3, t:"Ein Drama mit geschlossener Form zeigt meist [*Einheit von Ort, Zeit und Handlung|viele Schauplätze und Zeitsprünge|lose aneinandergereihte Szenen@fs-drama~geschlossene Form]."},
+  {l:3, t:"Die Verbindung von Gedanken und Erzählerbericht in der 3. Person und im Präteritum ohne Redeeinleitung heißt [*erlebte Rede|innerer Monolog|indirekte Rede@fs-rede~3. Person, Präteritum]."},
+  {l:3, t:"Stellt ein Text eine fiktive, schlechtere Gesellschaft dar, um vor Fehlentwicklungen zu warnen, handelt es sich um eine [*Dystopie|Utopie|Idylle@fs-gattung~negative Zukunftsvision]."},
+  {l:3, t:"Wenn ein Erzähler unglaubwürdig ist und den Leser bewusst oder unbewusst täuscht, spricht man von [*unzuverlässigem Erzählen|auktorialem Erzählen|neutralem Erzählen@fs-erz~Zweifel an der Erzählerrede]."},
+  {l:3, t:"Ein Text, der den Inhalt eines Buches darstellt und bewertet, ist eine [*Rezension|Inhaltsangabe|Erörterung@fs-sach~Darstellung + Bewertung]."},
+  /* Ergänzung: Rhetorische Mittel */
+  {l:1, t:"„Ihre Augen leuchten wie Sterne“ ist ein [*Vergleich|Metapher|Personifikation@rh-vergleich~„wie“ verbindet beide Bereiche]."},
+  {l:1, t:"„Ich habe dir das schon tausendmal gesagt“ ist eine [*Hyperbel|Ellipse|Antithese@rh-hyperbel~starke Übertreibung]."},
+  {l:1, t:"„Wer, wenn nicht wir?“ ist eine [*rhetorische Frage|Ellipse|Anapher@rh-rhfrage~Antwort ist klar]."},
+  {l:1, t:"„Er hat ein Herz aus Stein“ ist eine [*Metapher|Vergleich|Alliteration@rh-metapher~bildlicher Ausdruck ohne „wie“]."},
+  {l:1, t:"„Heiß und kalt, Tag und Nacht“ – die Gegenüberstellung von Gegensätzen nennt man [*Antithese|Klimax|Anapher@rh-antith~Gegensätze]."},
+  {l:2, t:"„Je früher, desto besser“ – ein Satz ohne Verb ist eine [*Ellipse|Akkumulation|Anapher@rh-ellipse~Auslassung]."},
+  {l:2, t:"„Sie lachte laut, er weinte leise“ zeigt einen [*Parallelismus|Chiasmus|Klimax@rh-parall~gleicher Satzbau]."},
+  {l:2, t:"„Die Kunst ist lang, das Leben kurz“ ist zugleich eine Antithese und ein [*Parallelismus|Oxymoron|Euphemismus@rh-parall~gleicher Satzbau mit Gegensatz]."},
+  {l:2, t:"„Feld, Wald und Wiese, Bach, Berg und Tal“ – die Reihung vieler Begriffe ist eine [*Akkumulation|Ellipse|Antithese@rh-akkum~Aufzählung]."},
+  {l:2, t:"„Der Wind weint in den Bäumen“ ist eine [*Personifikation|Vergleich|Alliteration@rh-person~Der Wind handelt wie ein Mensch]."},
+  {l:2, t:"„Wir müssen handeln. Wir müssen jetzt handeln. Wir müssen gemeinsam handeln.“ – Die Wiederholung am Satzanfang ist eine [*Anapher|Epipher|Ellipse@rh-anapher~gleicher Satzanfang]."},
+  {l:2, t:"Die Anapher [*verstärkt|verkleinert|verharmlost@rh-wirkung~Wiederholung betont] die Dringlichkeit der Forderung."},
+  {l:3, t:"„Eng ist die Welt, und das Gehirn ist weit“ – die überkreuzte Anordnung der Satzglieder ist ein [*Chiasmus|Parallelismus|Anapher@rh-chiasmus~ABBA-Stellung]."},
+  {l:3, t:"„Er kämpfte, er siegte, er kam ins Krankenhaus“ – die unerwartete Abschwächung am Ende nennt man [*Antiklimax|Klimax|Akkumulation@rh-klimax~absteigende Reihe]."},
+  {l:3, t:"„Freiwilliger Zwang“ ist ein [*Oxymoron|Paradoxon im Satz|Euphemismus@rh-oxym~widersprüchliche Wortverbindung]."},
+  {l:3, t:"„Kollateralschaden“ für getötete Zivilisten ist ein [*Euphemismus|Hyperbel|Ironie@rh-euph~verschleiert das Grauen]."},
+  {l:3, t:"Die rhetorische Frage [*bezieht den Leser ein|liefert eine neue Information|schwächt die Aussage ab@rh-wirkung~Leser soll innerlich antworten]."},
+  {l:3, t:"Die Hyperbel [*hebt die Bedeutung des Ereignisses übertrieben hervor|beschreibt das Ereignis sachlich|verkleinert das Ereignis@rh-wirkung~Übertreibung zur Hervorhebung]."},
+  {l:3, t:"Durch die Akkumulation von Verben [*entsteht der Eindruck von Hektik|wird die Szene verlangsamt|entsteht Ruhe@rh-wirkung~Häufung → Tempo]."},
+  {l:3, t:"Die Antithese von „Licht“ und „Dunkel“ [*veranschaulicht den inneren Zwiespalt der Figur|zeigt die Uhrzeit|ist rein dekorativ@rh-wirkung~Gegensatz → Konflikt]."},
+  {l:3, t:"Mit dem ironischen Lob „Was für ein grandioser Plan“ [*kritisiert der Sprecher den Plan|lobt der Sprecher den Plan ernsthaft|beschreibt er den Plan neutral@rh-ironie~Gegenteil des Gesagten]."},
+  {l:1, t:"Ein Wort oder ein Vers, der am Ende jeder Strophe wiederkehrt, heißt [*Refrain|Reim|Kadenz@fs-lyrik~Kehrreim]."},
+  {l:1, t:"Mehrere Verse, die zu einem Abschnitt zusammengefasst sind, bilden eine [*Strophe|Zeile|Szene@fs-lyrik~Versgruppe]."},
+  {l:1, t:"Ein Drama ist meist in Akte und [*Szenen|Strophen|Kapitel@fs-drama~kleinere Einheiten im Drama] gegliedert."},
+  {l:2, t:"Ein Drama, das mit dem Untergang des Helden endet, ist eine [*Tragödie|Komödie|Farce@fs-gattung~tragischer Ausgang]."},
+  {l:2, t:"Der Hauptgedanke, den ein Sachtext begründet, ist seine [*These|Pointe|Exposition@fs-sach~Behauptung, die begründet wird]."},
+  {l:2, t:"Ein Beispiel oder eine Tatsache, die ein Argument stützt, ist ein [*Beleg|Fazit|Appell@fs-sach~Stütze für das Argument]."},
+  {l:3, t:"Ein Text, der vor allem informieren will, hat eine [*informative|appellative|expressive@fs-sach~Information] Funktion."},
+  {l:1, t:"„Wie ein Blitz rannte er davon“ enthält einen [*Vergleich|Metapher|Klimax@rh-vergleich~„wie“]."},
+  {l:1, t:"„Die Bäume flüstern im Wind“ ist eine [*Personifikation|Alliteration|Ellipse@rh-person~Bäume flüstern wie Menschen]."},
+  {l:1, t:"„Kind und Kegel“ – der gleiche Anlaut ist eine [*Alliteration|Anapher|Antithese@rh-allit~gleicher Anfangslaut]."},
+  {l:1, t:"„Ein Meer von Blumen“ ist eine [*Metapher|Vergleich|Personifikation@rh-metapher~„Meer“ für eine große Menge]."},
+  {l:2, t:"„Er ist ein Fuchs“ meint, dass er [*schlau|rothaarig|schnell@rh-metapher~Bildbereich Fuchs: List] ist."},
+  {l:2, t:"„Nie wieder Krieg! Nie wieder Hass! Nie wieder Gewalt!“ – Die wiederholten Satzanfänge sind eine [*Anapher|Klimax|Chiasmus@rh-anapher~gleicher Anfang]."},
+  {l:2, t:"„Du bist so schnell wie eine Schnecke“ ist [*Ironie|ein Euphemismus|eine Klimax@rh-ironie~Gegenteil des Gemeinten]."},
+  {l:2, t:"„Stille Wasser sind tief“ – Hier liegt eine [*Metapher|Hyperbel|Ellipse@rh-metapher~bildlich: ruhige Menschen sind tiefgründig] vor."},
+  {l:2, t:"„Das ist ein Tropfen auf den heißen Stein“ ist eine [*Metapher|Vergleich|Personifikation@rh-metapher~bildlich für Wirkungslosigkeit]."},
+  {l:3, t:"„Weniger ist mehr“ ist ein [*Paradoxon|Pleonasmus|Euphemismus@rh-oxym~scheinbarer Widerspruch, der Sinn ergibt]."},
+  {l:3, t:"„Weißer Schimmel“ ist kein Oxymoron, sondern ein [*Pleonasmus|Euphemismus|Chiasmus@rh-oxym~doppelte Aussage: Schimmel sind weiß]."},
+  {l:3, t:"Die Klimax „Sie zögerte, zweifelte, verzweifelte“ [*steigert die innere Not der Figur|beruhigt die Szene|zählt neutral auf@rh-wirkung~Steigerung]."},
+  {l:3, t:"Der Parallelismus [*macht die Gegenüberstellung besonders einprägsam|zerstört den Rhythmus|verdeckt den Gegensatz@rh-wirkung~gleicher Bau → Einprägsamkeit]."},
+  /* Ergänzung: Analysieren und Deuten */
+  {l:1, t:"In der Kurzgeschichte [*schildert|tut|macht@an-wirk~präzises Verb] der Erzähler einen gewöhnlichen Morgen."},
+  {l:1, t:"Im Gedicht [*äußert das lyrische Ich|sagt der Autor|meint der Dichter@an-autor~Sprecher statt Autor] seine Sehnsucht."},
+  {l:1, t:"In der Szene [*streitet|stritt|hatte gestritten@an-praes~Analyse im Präsens] die Tochter mit dem Vater."},
+  {l:1, t:"Die Wiederholung [*betont|macht|tut@an-wirk~Wirkungsverb] die Angst der Figur."},
+  {l:1, t:"Der Operator „zusammenfassen“ verlangt, [*das Wesentliche knapp wiederzugeben|den Text zu bewerten|eigene Beispiele zu finden@an-op~verkürzt wiedergeben]."},
+  {l:2, t:"Die Dunkelheit im ersten Vers [*kann als Zeichen der Trauer gedeutet werden|ist ganz sicher Trauer|bedeutet bestimmt Trauer@an-deut~vorsichtig deuten]."},
+  {l:2, t:"Der Erzähler [*beschreibt|beschrieb|hat beschrieben@an-praes~Präsens] die Stadt als laut und hektisch."},
+  {l:2, t:"Die Metapher „Herz aus Stein“ (Z. 3) [*charakterisiert den Vater als gefühlskalt|ist schön|zeigt einen Stein@an-mittel~Mittel – Beleg – Wirkung]."},
+  {l:2, t:"Der Operator „erörtern“ verlangt, [*Argumente abzuwägen und Stellung zu nehmen|den Inhalt nachzuerzählen|nur Beispiele aufzuzählen@an-op~abwägen + Urteil]."},
+  {l:2, t:"Der Operator „charakterisieren“ verlangt, [*Eigenschaften und Verhalten einer Figur zu beschreiben und zu deuten|die Handlung nachzuerzählen|den Autor vorzustellen@an-op~Figur]."},
+  {l:2, t:"Der Autor [*kritisiert|findet blöd|mag nicht@an-sachl~sachliche Formulierung] die Leistungsgesellschaft."},
+  {l:2, t:"In der Ballade [*wird die Handlung dramatisch zugespitzt|passiert voll viel|geht es ab@an-sachl~sachlich]."},
+  {l:2, t:"Die kurzen Sätze [*erzeugen Spannung|sind kurz|haben Wörter@an-wirk~Wirkung benennen]."},
+  {l:2, t:"Die Figur [*wirkt|ist ganz klar|ist eindeutig@an-deut~vorsichtige Deutung mit „wirkt“] verunsichert."},
+  {l:3, t:"Die Antithese von „Stadt“ und „Land“ (V. 5) [*verdeutlicht den Gegensatz zwischen Hektik und Ruhe|ist eine Antithese|steht in Vers 5@an-mittel~Wirkung, nicht nur Benennung]."},
+  {l:3, t:"Dass die Mutter stets „mein Kind“ sagt, [*legt nahe, dass sie ihre Tochter nicht als erwachsen wahrnimmt|beweist, dass sie böse ist|ist sicher ein Fehler@an-deut~vorsichtig deuten]."},
+  {l:3, t:"Die Häufung von Fragen [*spiegelt die Orientierungslosigkeit des lyrischen Ichs wider|zeigt, dass es viele Fragen gibt|ist ein Stilmittel@an-mittel~Funktion erklären]."},
+  {l:3, t:"Der Operator „interpretieren“ verlangt, [*eine begründete Deutung des Textes zu entwickeln|den Text abzuschreiben|nur den Inhalt wiederzugeben@an-op~Deutung + Begründung]."},
+  {l:3, t:"Nicht der Autor, sondern [*der Erzähler|der Leser|der Verlag@an-autor~Erzählinstanz] berichtet in einer Erzählung."},
+  {l:3, t:"Die Wortwahl „Paradies“ für den Schrebergarten [*wirkt ironisch|ist sachlich|ist neutral@an-deut~übertrieben positive Wortwahl]."},
+  {l:3, t:"Diese Deutung [*lässt sich durch das offene Ende stützen|ist einfach so|stimmt, weil ich es denke@an-deut~Deutung am Text belegen]."},
+  {l:3, t:"Die Leitmotive [*strukturieren den Text und verknüpfen seine Teile|sind schön|kommen vor@an-mittel~Funktion]."},
+  {l:3, t:"Zu Beginn der Szene [*wirkt der Dialog höflich, kippt jedoch zunehmend in Feindseligkeit|reden die so|ist es normal@an-wirk~Entwicklung präzise beschreiben]."},
+  {l:3, t:"Der Sprecher des Gedichts [*darf nicht mit dem Autor gleichgesetzt werden|ist immer der Autor|ist der Leser@an-autor~lyrisches Ich]."},
+  {l:3, t:"Statt „Die Metapher ist gut“ schreibt man: Die Metapher [*veranschaulicht das Gefühl der Enge|ist toll|gefällt mir@an-sachl~Funktion statt Geschmacksurteil]."},
+  /* Ergänzung: Elaborierter Code */
+  {l:1, t:"Die Figur [*bekommt|kriegt@el-umg~„kriegen“ ist umgangssprachlich] keine Antwort."},
+  {l:1, t:"Der Film war [*sehr spannend|voll spannend|krass spannend@el-umg~„voll“, „krass“ umgangssprachlich]."},
+  {l:1, t:"Die Lehrerin [*erklärt|macht|tut@el-verb~präzises Verb] die Aufgabe."},
+  {l:1, t:"Der Autor [*hat Erfolg|kriegt Erfolg|packt es@el-umg~Standardsprache]."},
+  {l:1, t:"Der Text [*behandelt|hat|macht@el-verb~präzises Verb] das Thema Freundschaft."},
+  {l:1, t:"Die Figur [*verlässt|haut ab aus|geht weg aus@el-umg~präzise, standardsprachlich] das Haus."},
+  {l:1, t:"Der Schüler [*versteht|kapiert|checkt@el-umg~umgangssprachlich] die Aufgabe nicht."},
+  {l:2, t:"Viele [*Menschen|Leute so|Typen@el-vage~präzise, sachlich] leiden unter Stress."},
+  {l:2, t:"Der Autor nennt [*drei Gründe|ein paar Sachen|irgendwelche Dinge@el-vage~präzise Angabe] für seine These."},
+  {l:2, t:"Das Problem [*betrifft|geht an|hat mit@el-verb~präzises Verb] vor allem junge Menschen."},
+  {l:2, t:"Der Vorschlag ist [*weitgehend|total|voll@el-modal~abgestuft statt pauschal] sinnvoll."},
+  {l:2, t:"Die Maßnahme hat [*teilweise|absolut|komplett@el-modal~abgestuft] gewirkt."},
+  {l:2, t:"[*Es lässt sich feststellen|Man sieht halt|Ich finde einfach@el-pass~sachlich-unpersönlich], dass die Zahl gestiegen ist."},
+  {l:2, t:"Der Roman [*thematisiert|redet über|labert von@el-verb~präzises Fachverb] die Einsamkeit im Alter."},
+  {l:2, t:"Die Figur [*gerät in Panik|kriegt Panik|flippt aus@el-umg~standardsprachlich]."},
+  {l:2, t:"Die Ergebnisse sind [*bemerkenswert|der Hammer|mega@el-umg~sachlich]."},
+  {l:2, t:"Der Autor [*erläutert|sagt so|bringt@el-verb~präzises Verb] seine Position an Beispielen."},
+  {l:3, t:"Die Folgen sind [*kaum absehbar|echt unklar|irgendwie offen@el-vage~präzise, bildungssprachlich]."},
+  {l:3, t:"[*Die Studie belegt|Man sieht an der Studie|Die Studie zeigt halt@el-pass~sachlich, präzises Verb], dass Bewegung die Konzentration fördert."},
+  {l:3, t:"Die Figur ist [*in hohem Maße|total|voll@el-modal~abgestuft, bildungssprachlich] von ihrem Vater abhängig."},
+  {l:3, t:"Die Reform [*zielt darauf ab|will halt|möchte irgendwie@el-verb~präzise Formulierung], die Bürokratie abzubauen."},
+  {l:3, t:"Dieser [*Aspekt|Punkt da|Kram@el-vage~präzises Nomen] wird im Text nur am Rande behandelt."},
+  {l:3, t:"Der Konflikt [*spitzt sich zu|wird heftiger und so|geht ab@el-verb~präzise Wendung]."},
+  {l:3, t:"Die Argumentation [*weist Schwächen auf|hat so ein paar Probleme|ist irgendwie schwach@el-verb~präzise, sachlich]."},
+  {l:3, t:"[*Kritisch anzumerken ist|Blöd ist halt|Was nervt, ist@el-pass~sachliche Einleitung einer Kritik], dass Belege fehlen."},
+  {l:3, t:"Die Figur [*reagiert gereizt|ist voll genervt|ist mies drauf@el-umg~sachliche Wortwahl] auf die Frage."},
+  {l:3, t:"Der Text [*lässt mehrere Deutungen zu|kann man so oder so sehen|ist halt unklar@el-vage~präzise]."},
+  {l:3, t:"[*Zunächst|Erstmal|Als Erstes halt@el-satz~bildungssprachliche Gliederung] wird die Ausgangslage dargestellt."},
+  {l:3, t:"Die Maßnahme ist [*bedingt|null|gar nicht so@el-modal~abgestuft] wirksam."},
+  {l:3, t:"Die Figur [*durchschaut|checkt|rafft@el-umg~bildungssprachlich] die Intrige erst spät."},
+  {l:3, t:"Die Zahlen [*belegen einen deutlichen Anstieg|gehen voll hoch|sind krass gestiegen@el-umg~sachlich, präzise]."},
+  {l:3, t:"Der Kommentar [*richtet sich vorwiegend an|ist so für|geht an@el-verb~präzise] junge Wähler."},
+  /* Ergänzung: Fremdwörter */
+  {l:1, t:"Eine sachliche, von persönlichen Gefühlen unabhängige Darstellung ist [*objektiv|subjektiv|ambivalent@fw-paar~Gegenteil von subjektiv]."},
+  {l:1, t:"Was ausdrücklich und klar ausgesprochen wird, ist [*explizit|implizit|latent@fw-paar~Gegenteil von implizit]."},
+  {l:1, t:"Ein kurzer Überblick über den Inhalt eines Textes ist eine [*Zusammenfassung|Intention|Konnotation@fw-bed~Wiedergabe des Wesentlichen]."},
+  {l:1, t:"Eine Behauptung, die man begründen muss, ist eine [*These|Synthese|Antithese@fw-bed~Behauptung]."},
+  {l:1, t:"Ein abschließendes Ergebnis einer Überlegung ist ein [*Fazit|Exkurs|Prolog@fw-bed~Schlussfolgerung]."},
+  {l:2, t:"Die Grundbedeutung eines Wortes ohne Nebenbedeutung ist seine [*Denotation|Konnotation|Intention@fw-paar~Gegenstück zur Konnotation]."},
+  {l:2, t:"Eine Abschweifung vom eigentlichen Thema nennt man [*Exkurs|Fazit|Synthese@fw-bed~Abschweifung]."},
+  {l:2, t:"Ein immer wiederkehrendes Motiv in einem Text heißt [*Leitmotiv|Pointe|Prolog@fw-bed~wiederkehrend]."},
+  {l:2, t:"Ein überraschender, witziger Schluss einer Geschichte ist eine [*Pointe|Exposition|Synthese@fw-bed~zugespitzter Schluss]."},
+  {l:2, t:"Etwas, das nur für eine begrenzte Zeit gilt, ist [*temporär|permanent|evident@fw-paar~Gegenteil von permanent]."},
+  {l:2, t:"Etwas, das dauerhaft besteht, ist [*permanent|temporär|ambivalent@fw-paar~dauerhaft]."},
+  {l:2, t:"Ein Wort, das ein Ereignis beschönigt, ist [*euphemistisch|pejorativ|neutral@fw-bed~beschönigend]."},
+  {l:2, t:"Ein abwertendes Wort hat eine [*pejorative|euphemistische|neutrale@fw-bed~abwertende Bedeutung] Bedeutung."},
+  {l:2, t:"Eine Figur, die sich im Laufe der Handlung nicht verändert, ist [*statisch|dynamisch|ambivalent@fw-paar~Gegenteil von dynamisch]."},
+  {l:2, t:"Die Verbindung von These und Antithese zu einer neuen Position ist die [*Synthese|Analyse|Prämisse@fw-bed~Verbindung zu einem Ergebnis]."},
+  {l:2, t:"Ein Text, der stark gefühlsbetont ist, wirkt [*emotional|rational|objektiv@fw-paar~Gegenteil von rational]."},
+  {l:2, t:"Eine vernunftgeleitete Argumentation ist [*rational|emotional|irrational@fw-paar~verstandesgemäß]."},
+  {l:3, t:"Eine unausgesprochene Voraussetzung eines Arguments nennt man [*Prämisse|Konklusion|Pointe@fw-bed~Voraussetzung]."},
+  {l:3, t:"Die Schlussfolgerung aus den Prämissen eines Arguments ist die [*Konklusion|Konnotation|Exposition@fw-bed~Schlussfolgerung]."},
+  {l:3, t:"Eine wechselseitige Beziehung ist [*reziprok|redundant|marginal@fw-bed~wechselseitig]."},
+  {l:3, t:"Etwas, das nur am Rande von Bedeutung ist, ist [*marginal|relevant|essenziell@fw-paar~Gegenteil von zentral]."},
+  {l:3, t:"Was für etwas unbedingt notwendig ist, ist [*essenziell|marginal|redundant@fw-bed~wesentlich]."},
+  {l:3, t:"Eine Aussage, die sich selbst widerspricht, ist [*paradox|plausibel|evident@fw-bed~widersprüchlich]."},
+  {l:3, t:"Ein Text, der den Leser zum Handeln auffordert, ist [*appellativ|deskriptiv|narrativ@fw-bed~auffordernd]."},
+  {l:3, t:"Ein Text, der vor allem beschreibt, ist [*deskriptiv|appellativ|normativ@fw-bed~beschreibend]."},
+  {l:3, t:"Eine Darstellung, die vorschreibt, wie etwas sein soll, ist [*normativ|deskriptiv|narrativ@fw-paar~Gegenteil von deskriptiv]."},
+  {l:3, t:"Eine Haltung, die alles Bestehende infrage stellt, ist [*skeptisch|euphorisch|naiv@fw-bed~zweifelnd]."},
+  /* Ergänzung: Wortwahl */
+  {l:1, t:"Die Autorin [*betont|sagt|erzählt@wo-rede~hebt besonders hervor], wie wichtig Bildung sei."},
+  {l:1, t:"Der Schüler [*fragt|sagt|meint@wo-rede~eine Frage stellen], ob er gehen dürfe."},
+  {l:1, t:"Der Redner [*warnt|lobt|räumt ein@wo-rede~auf eine Gefahr hinweisen] vor den Folgen."},
+  {l:1, t:"Die Mutter [*lobt|kritisiert|fordert@wo-rede~positiv bewerten] ihre Tochter für das Zeugnis."},
+  {l:2, t:"Der Minister [*bestreitet|räumt ein|bestätigt@wo-rede~etwas zurückweisen], von dem Skandal gewusst zu haben."},
+  {l:2, t:"Die Zeugin [*bestätigt|bestreitet|bezweifelt@wo-rede~als richtig bezeichnen] die Aussage des Opfers."},
+  {l:2, t:"Der Autor [*bezweifelt|behauptet|betont@wo-rede~Zweifel äußern], dass die Maßnahme wirkt."},
+  {l:2, t:"Die Kritikerin [*lobt|bemängelt|bestreitet@wo-rede~positive Bewertung] die Sprache des Romans."},
+  {l:2, t:"Der Politiker [*verspricht|bestreitet|bezweifelt@wo-rede~Zusage für die Zukunft], die Steuern zu senken."},
+  {l:2, t:"Die Lehrerin [*erinnert|entgegnet|räumt ein@wo-rede~auf etwas Vergessenes hinweisen] an die Abgabefrist."},
+  {l:2, t:"Das Ergebnis ist [*erfreulich|erfreut|freudig@wo-nuance~„erfreulich“ = Anlass zur Freude] für alle Beteiligten."},
+  {l:2, t:"Die Lösung ist [*effektiv|effizient|affektiv@wo-nuance~„effektiv“ = wirksam, das Ziel wird erreicht]: Das Problem ist behoben."},
+  {l:2, t:"Er ist ein [*sensibler|sensitiver|sentimentaler@wo-nuance~feinfühlig] Mensch, der Kritik schwer verträgt."},
+  {l:2, t:"Die Figur reagiert [*verärgert|verärgernd|ärgerlich gemacht@wo-adj~Partizip II: selbst geärgert] auf den Vorwurf."},
+  {l:3, t:"Der Abgeordnete [*unterstellt|unterstützt|untersucht@wo-rede~jemandem etwas Negatives zuschreiben] dem Gegner Lügen."},
+  {l:3, t:"Die Autorin [*relativiert|radikalisiert|realisiert@wo-rede~schwächt ab, schränkt ein] ihre Aussage im letzten Absatz."},
+  {l:3, t:"Er hat die Gefahr [*realisiert|relativiert|reflektiert@wo-nuance~„realisieren“ = erkennen, begreifen] erst spät."},
+  {l:3, t:"Die Entscheidung war [*fragwürdig|fraglich|fragend@wo-nuance~„fragwürdig“ = bedenklich, zweifelhaft im moralischen Sinn]."},
+  {l:3, t:"Ob der Plan gelingt, ist noch [*fraglich|fragwürdig|befragt@wo-nuance~„fraglich“ = ungewiss]."},
+  {l:3, t:"Der Vortrag war [*aufschlussreich|aufgeschlossen|aufschließend@wo-adj~informativ, erhellend]."},
+  /* Ergänzung: Feste Wendungen */
+  {l:1, t:"Er muss noch eine Prüfung [*ablegen|machen tun|geben@kl-fvg~feste Verbindung: eine Prüfung ablegen]."},
+  {l:1, t:"Sie hat ihm einen Rat [*gegeben|gemacht|gestellt@kl-fvg~einen Rat geben]."},
+  {l:1, t:"Wir müssen eine Lösung [*finden|machen|stellen@kl-fvg~eine Lösung finden]."},
+  {l:1, t:"Der Lehrer hat eine Ausnahme [*gemacht|gestellt|genommen@kl-fvg~eine Ausnahme machen]."},
+  {l:1, t:"Kannst du mir einen Gefallen [*tun|machen geben|stellen@kl-fvg~einen Gefallen tun]?"},
+  {l:2, t:"Die Regierung hat Maßnahmen [*ergriffen|gemacht|gestellt@kl-fvg~Maßnahmen ergreifen]."},
+  {l:2, t:"Der Autor zieht am Ende ein [*Fazit|Ergebnis machen|Urteil stellen@kl-fvg~ein Fazit ziehen]."},
+  {l:2, t:"Die Forscher haben eine Studie [*durchgeführt|gemacht getan|gestellt@kl-fvg~eine Studie durchführen]."},
+  {l:2, t:"Der Anwalt hat Einspruch [*erhoben|gemacht|gestellt@kl-fvg~Einspruch erheben]."},
+  {l:2, t:"Die Schülerin stellt einen [*Antrag|Entscheidung|Rücksicht@kl-fvg~einen Antrag stellen] auf Verlängerung."},
+  {l:2, t:"Der Roman hat großen Einfluss auf die Literatur [*genommen|gemacht|gestellt@kl-fvg~Einfluss nehmen]."},
+  {l:2, t:"Das kommt überhaupt nicht in [*Frage|Betracht ziehen|Rede@kl-red~nicht in Frage kommen]."},
+  {l:2, t:"Er hat sich die Sache sehr zu [*Herzen|Kopf|Seele@kl-red~sich etwas zu Herzen nehmen] genommen."},
+  {l:2, t:"Der Plan ist ins [*Wasser|Meer|Feuer@kl-red~ins Wasser fallen] gefallen."},
+  {l:3, t:"Die These steht [*auf wackligen Beinen|auf Messers Schneide|im Regen@kl-red~unsicher begründet]."},
+  {l:3, t:"Die Entscheidung steht [*auf Messers Schneide|auf wackligen Beinen|im Raum stehen@kl-red~es ist völlig offen]."},
+  {l:3, t:"Er hat den Nagel auf den [*Kopf|Punkt|Hammer@kl-red~genau das Richtige sagen] getroffen."},
+  {l:3, t:"Mit diesem Argument [*bringt sie den Kern der Sache auf den Punkt|bringt sie es auf den Kopf|trifft sie den Punkt auf den Nagel@kl-misch~nicht vermischen: „auf den Punkt bringen“ / „den Nagel auf den Kopf treffen“]."},
+  {l:3, t:"Diese Frage [*spielt eine untergeordnete Rolle|nimmt eine untergeordnete Rolle ein|macht eine untergeordnete Rolle@kl-misch~„eine Rolle spielen“; „eine Stellung einnehmen“]."},
+  {l:3, t:"Das Thema [*nimmt einen breiten Raum ein|spielt einen breiten Raum|macht einen breiten Raum@kl-fvg~Raum einnehmen] in der Debatte."},
+  {l:3, t:"Die Autorin [*leistet Widerstand|macht Widerstand|gibt Widerstand@kl-fvg~Widerstand leisten] gegen die Zensur."},
+  {l:3, t:"Ihr Vorschlag [*fand großen Anklang|machte großen Anklang|gab großen Anklang@kl-fvg~Anklang finden]."},
+  {l:3, t:"Das [*schlägt dem Fass den Boden aus|bringt das Fass zum Überlaufen|schlägt das Fass zum Überlaufen@kl-misch~nicht vermischen mit „der Tropfen, der das Fass zum Überlaufen bringt“]."},
+  {l:3, t:"Er [*zieht die Konsequenzen|macht die Konsequenzen|nimmt die Konsequenzen@kl-fvg~Konsequenzen ziehen] und tritt zurück."},
+  {l:3, t:"Die Schülerin [*nimmt Stellung|gibt Stellung|macht Stellung@kl-fvg~Stellung nehmen] zu der Frage."},
+  {l:3, t:"Der Vorfall [*erregte großes Aufsehen|machte großes Aufsehen|gab großes Aufsehen@kl-fvg~Aufsehen erregen]."},
+  /* Ergänzung: Verben mit Präposition */
+  {l:1, t:"Ich warte [*auf|für|an@pr-verb~warten auf] den Bus."},
+  {l:1, t:"Sie interessiert sich [*für|an|über@pr-verb~sich interessieren für] Musik."},
+  {l:1, t:"Er denkt oft [*an|über|von@pr-verb~denken an = sich erinnern] seine Großmutter."},
+  {l:1, t:"Wir sprechen [*über|von an|für@pr-verb~sprechen über] das Buch."},
+  {l:1, t:"Sie träumt [*von|über|an@pr-verb~träumen von] einer Weltreise."},
+  {l:1, t:"Er ärgert sich [*über|auf|an@pr-verb~sich ärgern über] den Fehler."},
+  {l:1, t:"Sie bittet [*um|für|nach@pr-verb~bitten um] Hilfe."},
+  {l:2, t:"Der Text handelt [*von|über|um@pr-verb~handeln von] einer Flucht."},
+  {l:2, t:"In dem Text geht es [*um|über|von@pr-verb~es geht um] eine Flucht."},
+  {l:2, t:"Der Patient leidet [*an|unter dem|von@pr-bed~leiden an = eine Krankheit haben] einer seltenen Krankheit."},
+  {l:2, t:"Die Studie beschäftigt sich [*mit|über|an@pr-verb~sich beschäftigen mit] dem Leseverhalten."},
+  {l:2, t:"Der Erfolg beruht [*auf|an|von@pr-verb~beruhen auf] harter Arbeit."},
+  {l:2, t:"Die Klasse nimmt [*an|bei|auf@pr-verb~teilnehmen an] dem Wettbewerb teil."},
+  {l:2, t:"Sie hat sich [*über|für|an@pr-verb~sich beschweren über] den Lärm beschwert."},
+  {l:2, t:"Er hat sich [*bei|an|für@pr-verb~sich bewerben bei (Firma)] einer Bank beworben."},
+  {l:2, t:"Er hat sich [*um|auf|für eine@pr-verb~sich bewerben um (Stelle)] eine Ausbildungsstelle beworben."},
+  {l:2, t:"Der Autor geht [*auf|an|über@pr-verb~eingehen auf] die Einwände ein."},
+  {l:3, t:"Die Ergebnisse deuten [*auf|an|nach@pr-verb~hindeuten auf] einen Messfehler hin."},
+  {l:3, t:"Die Figur sehnt sich [*nach|um|für@pr-verb~sich sehnen nach] Geborgenheit."},
+  {l:3, t:"Der Roman zeichnet sich [*durch|mit|von@pr-verb~sich auszeichnen durch] eine bildreiche Sprache aus."},
+  {l:3, t:"Die Kritik richtet sich [*gegen|auf|zu@pr-bed~sich richten gegen = ablehnen] die Regierung."},
+  {l:3, t:"Die Werbung richtet sich [*an|gegen|auf@pr-bed~sich richten an = Zielgruppe] Jugendliche."},
+  {l:3, t:"Sie hält wenig [*von|über|an@pr-verb~halten von = Meinung haben] dem Vorschlag."},
+  {l:3, t:"Er hält sie [*für|als|wie@pr-bed~halten für = einschätzen als] eine gute Lehrerin."},
+  {l:3, t:"Die Autorin grenzt sich [*von|gegen über|an@pr-verb~sich abgrenzen von] früheren Positionen ab."},
+  {l:3, t:"Die Frage zielt [*auf|an|nach@pr-verb~abzielen auf] die Motive der Figur ab."},
+  {l:3, t:"Er besteht [*auf|aus|in@pr-bed~bestehen auf = fordern] einer Erklärung."},
+  {l:3, t:"Das Problem besteht [*in|auf|aus@pr-bed~bestehen in = darin liegen] der fehlenden Zeit."},
+  {l:3, t:"Die Mannschaft besteht [*aus|auf|in@pr-bed~bestehen aus = sich zusammensetzen aus] elf Spielern."}
 ];
 const BUILD = [
   {l:1, tp:["fs"], p:"Formuliere den Analysesatz mit dem passenden Fachbegriff: Die Strophe hat das Reimschema abab.", s:["die Strophe weist einen Kreuzreim auf"], d:"Paarreim|hat", r:"fs-lyrik", x:"abab = Kreuzreim; „weist … auf“ ist präziser als „hat“."},
@@ -785,7 +1049,69 @@ const BUILD = [
   {l:1, tp:["pr"], p:"Bilde den Satz mit der passenden Präposition.", s:["die Autorin setzt sich mit der Digitalisierung auseinander"], d:"über|an", r:"pr-verb", x:"sich auseinandersetzen mit."},
   {l:1, tp:["pr"], p:"Bilde den Satz mit der passenden Präposition.", s:["der Erfolg hängt von vielen Faktoren ab"], d:"an|zu", r:"pr-verb", x:"abhängen von."},
   {l:2, tp:["pr"], p:"Bilde den Satz mit der passenden Präposition.", s:["der Redner appelliert an die Vernunft der Zuhörer"], d:"zu|für", r:"pr-verb", x:"appellieren an."},
-  {l:3, tp:["pr"], p:"Bilde den Satz (Bedeutung: nachdrücklich fordern).", s:["sie besteht auf einer Entschuldigung"], d:"aus", r:"pr-bed", x:"bestehen auf = fordern; bestehen aus = zusammengesetzt sein."}
+  {l:3, tp:["pr"], p:"Bilde den Satz (Bedeutung: nachdrücklich fordern).", s:["sie besteht auf einer Entschuldigung"], d:"aus", r:"pr-bed", x:"bestehen auf = fordern; bestehen aus = zusammengesetzt sein."},
+  {l:1, tp:["fs"], p:"Formuliere mit dem passenden Fachbegriff: Die Strophe hat das Reimschema aabb.", s:["die Strophe weist einen Paarreim auf"], d:"Kreuzreim|hat", r:"fs-lyrik", x:"aabb = Paarreim; „weist … auf“ ist präziser als „hat“."},
+  {l:1, tp:["fs"], p:"Formuliere fachsprachlich: Zwei Figuren unterhalten sich auf der Bühne.", s:["die Szene besteht aus einem Dialog"], d:"Monolog|hat", r:"fs-drama", x:"Gespräch zwischen Figuren = Dialog."},
+  {l:2, tp:["fs"], p:"Benenne das Erzählverhalten: Erzählt wird aus der Sicht einer Figur, ohne Kommentar des Erzählers.", s:["es liegt personales Erzählverhalten vor"], d:"auktoriales", r:"fs-erz", x:"Sicht einer Figur, kein Kommentar → personal."},
+  {l:2, tp:["fs"], p:"Formuliere fachsprachlich: Ein Satz geht über das Versende hinaus weiter.", s:["in Vers 3 liegt ein Enjambement vor"], d:"Refrain|ist", r:"fs-lyrik", x:"Zeilensprung = Enjambement."},
+  {l:2, tp:["fs"], p:"Formuliere fachsprachlich: Die Handlung springt in die Vergangenheit zurück.", s:["der Erzähler verwendet eine Rückblende"], d:"Vorausdeutung|macht", r:"fs-zeit", x:"Rückwendung in die Vergangenheit = Rückblende."},
+  {l:3, tp:["fs"], p:"Formuliere fachsprachlich: Die Gedanken der Figur stehen in der 1. Person Präsens, ohne Redeeinleitung.", s:["die Gedanken der Figur werden als innerer Monolog wiedergegeben"], d:"erlebte|Rede", r:"fs-rede", x:"1. Person, Präsens, ohne Einleitung → innerer Monolog."},
+  {l:3, tp:["fs"], p:"Formuliere fachsprachlich: Die Handlung nimmt im dritten Akt eine entscheidende Wende.", s:["im dritten Akt kommt es zur Peripetie"], d:"Exposition|Wende", r:"fs-drama", x:"Wendepunkt = Peripetie."},
+  {l:3, tp:["fs"], p:"Formuliere fachsprachlich: Das Gedicht hat vierzehn Verse in zwei Quartetten und zwei Terzetten.", s:["bei dem Gedicht handelt es sich um ein Sonett"], d:"Ballade|hat", r:"fs-lyrik", x:"4-4-3-3 = Sonett."},
+  {l:1, tp:["rh"], p:"Benenne und deute: „Ihre Augen strahlen wie Sterne.“ – Die Augen wirken schön.", s:["der Vergleich lässt die Augen besonders schön wirken"], d:"Metapher", r:"rh-vergleich", x:"„wie“ → Vergleich."},
+  {l:2, tp:["rh"], p:"Bilde einen Analysesatz: „Der Wind heult“ – der Wind wirkt bedrohlich.", s:["durch die Personifikation wirkt der Wind bedrohlich"], d:"Alliteration|ist", r:"rh-person", x:"Der Wind „heult“ wie ein Lebewesen → Personifikation."},
+  {l:2, tp:["rh"], p:"Bilde einen Analysesatz: Die Übertreibung „tausend Fragen“ betont die Verwirrung.", s:["die Hyperbel betont die Verwirrung des Sprechers"], d:"Ellipse|zeigt", r:"rh-hyperbel", x:"Übertreibung = Hyperbel; „betont“ ist ein Wirkungsverb."},
+  {l:2, tp:["rh"], p:"Bilde einen Analysesatz: „Krieg und Frieden“ werden als Gegensätze genannt.", s:["die Antithese verdeutlicht den Gegensatz von Krieg und Frieden"], d:"Klimax|zeigt", r:"rh-antith", x:"Gegenüberstellung = Antithese."},
+  {l:3, tp:["rh"], p:"Bilde einen Analysesatz: „Er zögerte, zweifelte, verzweifelte.“ – Die Not wird gesteigert.", s:["die Klimax steigert die innere Not der Figur"], d:"Anapher|macht", r:"rh-klimax", x:"Stufenweise Steigerung = Klimax."},
+  {l:3, tp:["rh"], p:"Bilde einen Analysesatz: Die Fragen am Ende sollen den Leser zum Nachdenken bringen.", s:["die rhetorischen Fragen regen den Leser zum Nachdenken an"], d:"Ellipsen|bringen", r:"rh-rhfrage", x:"„anregen“ ist präziser als „bringen“."},
+  {l:3, tp:["rh"], p:"Bilde einen Analysesatz: „sanfte Gewalt“ – zwei Gegensätze stehen in einem Ausdruck.", s:["das Oxymoron „sanfte Gewalt“ verweist auf die Widersprüchlichkeit der Situation"], d:"Pleonasmus|zeigt", r:"rh-oxym", x:"Widerspruch in einem Ausdruck = Oxymoron."},
+  {l:3, tp:["rh"], p:"Bilde einen Analysesatz: Der Euphemismus „freigestellt“ verharmlost die Entlassung.", s:["der Euphemismus „freigestellt“ verschleiert die Entlassung"], d:"Hyperbel|zeigt", r:"rh-euph", x:"Beschönigung verschleiert den Sachverhalt."},
+  {l:1, tp:["an"], p:"Gib den Inhalt im Präsens wieder: Die Figur ging in den Wald.", s:["die Figur geht in den Wald"], d:"ging", r:"an-praes", x:"Inhaltsangabe und Analyse stehen im Präsens."},
+  {l:2, tp:["an"], p:"Ersetze „Autor“ durch die richtige Sprechinstanz: Der Autor beklagt im Gedicht die Einsamkeit.", s:["das lyrische Ich beklagt die Einsamkeit"], d:"Autor|Erzähler", r:"an-autor", x:"Im Gedicht spricht das lyrische Ich."},
+  {l:2, tp:["an"], p:"Formuliere eine vorsichtige Deutung: Der Regen bedeutet Trauer.", s:["der Regen kann als Zeichen der Trauer gedeutet werden"], d:"bedeutet|sicher", r:"an-deut", x:"Vorsichtig deuten: „kann als … gedeutet werden“."},
+  {l:2, tp:["an"], p:"Formuliere mit Wirkungsverb: Die Wiederholung zeigt die Angst der Figur.", s:["die Wiederholung unterstreicht die Angst der Figur"], d:"zeigt|macht", r:"an-wirk", x:"„unterstreicht“ ist präziser als „zeigt“."},
+  {l:3, tp:["an"], p:"Verbinde Mittel, Beleg und Wirkung: Metapher „Mauer aus Schweigen“ (Z. 8), Isolation.", s:["die Metapher „Mauer aus Schweigen“ (Z. 8) veranschaulicht die Isolation der Figur"], d:"ist|schön", r:"an-mittel", x:"Mittel – Beleg – Wirkung in einem Satz."},
+  {l:3, tp:["an"], p:"Formuliere sachlich: Die Szene ist voll traurig.", s:["die Szene wirkt bedrückend"], d:"voll|traurig", r:"an-sachl", x:"Sachliche Wirkungsbeschreibung statt Umgangssprache."},
+  {l:3, tp:["an"], p:"Formuliere eine vorsichtige Deutung: Das Schweigen der Mutter ist ganz klar Desinteresse.", s:["das Schweigen der Mutter legt Desinteresse nahe"], d:"klar|ist", r:"an-deut", x:"„legt nahe“ statt Behauptung."},
+  {l:3, tp:["an"], p:"Formuliere mit Wirkung: Viele kurze Sätze.", s:["die Häufung kurzer Sätze erzeugt Spannung"], d:"viele|macht", r:"an-wirk", x:"Mittel + Wirkungsverb."},
+  {l:1, tp:["el"], p:"Formuliere bildungssprachlich: Er kriegt eine schlechte Note.", s:["er erhält eine schlechte Note"], d:"kriegt", r:"el-umg", x:"„erhalten“ statt „kriegen“."},
+  {l:1, tp:["el"], p:"Formuliere bildungssprachlich: Das Buch ist voll gut.", s:["das Buch ist sehr gelungen"], d:"voll|gut", r:"el-umg", x:"„voll gut“ ist umgangssprachlich."},
+  {l:2, tp:["el"], p:"Formuliere präzise: Der Text hat ein paar Sachen zum Thema Umwelt.", s:["der Text nennt mehrere Aspekte zum Thema Umwelt"], d:"hat|Sachen", r:"el-vage", x:"„Aspekte“ statt „Sachen“, präzises Verb."},
+  {l:2, tp:["el"], p:"Formuliere sachlich-unpersönlich: Ich finde, dass die Zahlen steigen.", s:["es lässt sich feststellen , dass die Zahlen steigen"], d:"ich|finde", r:"el-pass", x:"Unpersönliche Formulierung."},
+  {l:2, tp:["el"], p:"Formuliere abgestuft statt pauschal: Die Maßnahme ist total wirkungslos.", s:["die Maßnahme ist weitgehend wirkungslos"], d:"total", r:"el-modal", x:"„weitgehend“ statt „total“."},
+  {l:3, tp:["el"], p:"Formuliere bildungssprachlich: Die Figur checkt erst am Ende, was los ist.", s:["die Figur erkennt erst am Ende die Zusammenhänge"], d:"checkt|los", r:"el-umg", x:"„erkennen“ und „Zusammenhänge“ statt Umgangssprache."},
+  {l:3, tp:["el"], p:"Formuliere präzise: Die Argumentation hat irgendwie Probleme.", s:["die Argumentation weist Schwächen auf"], d:"irgendwie|Probleme", r:"el-verb", x:"„weist Schwächen auf“ ist präzise und sachlich."},
+  {l:3, tp:["el"], p:"Formuliere bildungssprachlich: Der Streit wird immer heftiger.", s:["der Konflikt spitzt sich zu"], d:"Streit|heftiger", r:"el-verb", x:"Präzise Wendung: „spitzt sich zu“."},
+  {l:1, tp:["fw"], p:"Formuliere mit Fremdwort: Die Darstellung ist sachlich und unparteiisch.", s:["die Darstellung ist objektiv"], d:"subjektiv", r:"fw-paar", x:"sachlich, unparteiisch = objektiv."},
+  {l:2, tp:["fw"], p:"Formuliere mit Fremdwort: Die Kritik wird ausdrücklich genannt.", s:["die Kritik wird explizit geäußert"], d:"implizit", r:"fw-paar", x:"ausdrücklich = explizit."},
+  {l:2, tp:["fw"], p:"Formuliere mit Fremdwort: Die Figur verändert sich nicht.", s:["die Figur ist statisch"], d:"dynamisch", r:"fw-paar", x:"unverändert = statisch."},
+  {l:2, tp:["fw"], p:"Formuliere mit Fremdwort: Das Argument ist für das Thema wichtig.", s:["das Argument ist relevant"], d:"redundant", r:"fw-bed", x:"bedeutsam für das Thema = relevant."},
+  {l:3, tp:["fw"], p:"Formuliere mit Fremdwort: Der Absatz wiederholt nur Bekanntes.", s:["der Absatz ist redundant"], d:"relevant", r:"fw-bed", x:"überflüssig, wiederholend = redundant."},
+  {l:3, tp:["fw"], p:"Formuliere mit Fremdwort: Das Wort „Bonze“ hat eine abwertende Nebenbedeutung.", s:["das Wort „Bonze“ ist pejorativ konnotiert"], d:"euphemistisch", r:"fw-bed", x:"abwertend = pejorativ; Nebenbedeutung = Konnotation."},
+  {l:3, tp:["fw"], p:"Formuliere mit Fremdwort: Die Absicht des Autors ist es, aufzurütteln.", s:["die Intention des Autors ist es , aufzurütteln"], d:"Konnotation", r:"fw-bed", x:"Absicht = Intention."},
+  {l:3, tp:["fw"], p:"Formuliere mit Fremdwort: Das Thema spielt nur am Rande eine Rolle.", s:["das Thema ist marginal"], d:"essenziell", r:"fw-paar", x:"am Rande = marginal."},
+  {l:1, tp:["wo"], p:"Wähle das passende Redeverb (Frage): Der Junge sagt, wann der Zug fahre.", s:["der Junge fragt , wann der Zug fahre"], d:"sagt|behauptet", r:"wo-rede", x:"Eine Frage → „fragt“."},
+  {l:2, tp:["wo"], p:"Wähle das passende Redeverb (Gefahr): Die Ärztin sagt, Rauchen schade der Gesundheit.", s:["die Ärztin warnt , Rauchen schade der Gesundheit"], d:"lobt|räumt", r:"wo-rede", x:"Hinweis auf eine Gefahr → „warnt“."},
+  {l:2, tp:["wo"], p:"Wähle das passende Redeverb (zurückweisen): Der Angeklagte sagt, er sei nicht am Tatort gewesen.", s:["der Angeklagte bestreitet , am Tatort gewesen zu sein"], d:"bestätigt|sagt", r:"wo-rede", x:"Zurückweisen → „bestreitet“."},
+  {l:3, tp:["wo"], p:"Wähle das passende Redeverb (abschwächen): Die Autorin sagt am Ende, ihre These gelte nicht immer.", s:["die Autorin relativiert ihre These am Ende"], d:"radikalisiert|sagt", r:"wo-rede", x:"Abschwächen, einschränken → „relativiert“."},
+  {l:3, tp:["wo"], p:"Wähle das treffende Wort: Die Lösung erreicht ihr Ziel (sie wirkt).", s:["die Lösung ist effektiv"], d:"effizient", r:"wo-nuance", x:"wirksam = effektiv; effizient = mit wenig Aufwand."},
+  {l:3, tp:["wo"], p:"Wähle das treffende Wort: Die Entscheidung ist moralisch bedenklich.", s:["die Entscheidung ist fragwürdig"], d:"fraglich", r:"wo-nuance", x:"bedenklich = fragwürdig; fraglich = ungewiss."},
+  {l:1, tp:["kl"], p:"Bilde den Satz mit der passenden festen Verbindung: eine Prüfung …", s:["sie legt eine Prüfung ab"], d:"macht|gibt", r:"kl-fvg", x:"eine Prüfung ablegen."},
+  {l:2, tp:["kl"], p:"Formuliere mit fester Verbindung: Die Regierung handelt jetzt.", s:["die Regierung ergreift Maßnahmen"], d:"macht|stellt", r:"kl-fvg", x:"Maßnahmen ergreifen."},
+  {l:2, tp:["kl"], p:"Formuliere mit fester Verbindung: Die Schülerin äußert ihre Meinung zur Frage.", s:["die Schülerin nimmt Stellung zur Frage"], d:"gibt|macht", r:"kl-fvg", x:"Stellung nehmen."},
+  {l:2, tp:["kl"], p:"Formuliere mit fester Verbindung: Der Vorschlag gefiel vielen.", s:["der Vorschlag fand großen Anklang"], d:"machte|gab", r:"kl-fvg", x:"Anklang finden."},
+  {l:3, tp:["kl"], p:"Formuliere mit fester Verbindung: Er tritt nach dem Skandal zurück.", s:["er zieht die Konsequenzen"], d:"macht|nimmt", r:"kl-fvg", x:"Konsequenzen ziehen."},
+  {l:3, tp:["kl"], p:"Formuliere mit fester Verbindung: Die Autorin wehrt sich gegen die Zensur.", s:["die Autorin leistet Widerstand gegen die Zensur"], d:"macht|gibt", r:"kl-fvg", x:"Widerstand leisten."},
+  {l:3, tp:["kl"], p:"Formuliere mit fester Verbindung: Am Ende fasst der Autor zusammen.", s:["am Ende zieht der Autor ein Fazit"], d:"macht|stellt", r:"kl-fvg", x:"ein Fazit ziehen."},
+  {l:1, tp:["pr"], p:"Bilde den Satz mit der passenden Präposition.", s:["sie interessiert sich für Kunst"], d:"an|über", r:"pr-verb", x:"sich interessieren für."},
+  {l:1, tp:["pr"], p:"Bilde den Satz mit der passenden Präposition.", s:["wir warten auf den Zug"], d:"für|an", r:"pr-verb", x:"warten auf."},
+  {l:2, tp:["pr"], p:"Bilde den Satz mit der passenden Präposition.", s:["die Erzählung handelt von einer Freundschaft"], d:"über|um", r:"pr-verb", x:"handeln von (es geht um)."},
+  {l:2, tp:["pr"], p:"Bilde den Satz mit der passenden Präposition.", s:["die Studie beschäftigt sich mit dem Medienkonsum"], d:"über|an", r:"pr-verb", x:"sich beschäftigen mit."},
+  {l:2, tp:["pr"], p:"Bilde den Satz mit der passenden Präposition.", s:["die Figur sehnt sich nach Anerkennung"], d:"um|für", r:"pr-verb", x:"sich sehnen nach."},
+  {l:3, tp:["pr"], p:"Bilde den Satz (Bedeutung: sich zusammensetzen aus).", s:["das Gedicht besteht aus vier Strophen"], d:"auf|in", r:"pr-bed", x:"bestehen aus = sich zusammensetzen."},
+  {l:3, tp:["pr"], p:"Bilde den Satz (Bedeutung: darin liegen).", s:["die Schwierigkeit besteht in der Kürze der Zeit"], d:"aus|auf", r:"pr-bed", x:"bestehen in = darin liegen."},
+  {l:3, tp:["pr"], p:"Bilde den Satz mit der passenden Präposition.", s:["der Roman zeichnet sich durch eine bildreiche Sprache aus"], d:"mit|von", r:"pr-verb", x:"sich auszeichnen durch."},
+  {l:3, tp:["pr"], p:"Bilde den Satz (Bedeutung: Zielgruppe).", s:["die Kampagne richtet sich an Jugendliche"], d:"gegen|auf", r:"pr-bed", x:"sich richten an = Zielgruppe ansprechen."}
 ];
 const MC = [
   {l:1, tp:["fs"], q:"Welcher Begriff bezeichnet das Reimschema aabb?", o:["Paarreim","Kreuzreim","umarmender Reim","Schweifreim"], a:0, r:"fs-lyrik", x:["Richtig: aabb.","Kreuzreim: abab.","Umarmender Reim: abba.","Schweifreim: aabccb."]},
@@ -839,7 +1165,112 @@ const MC = [
   {l:2, tp:["pr"], q:"Was bedeutet „bestehen auf“?", o:["etwas nachdrücklich fordern","aus etwas zusammengesetzt sein","etwas überstehen","etwas ablehnen"], a:0, r:"pr-bed", x:["Richtig.","Das ist „bestehen aus“.","Das ist „etwas bestehen“ (z. B. eine Prüfung).","Nein."]},
   {l:2, tp:["pr"], q:"„Ich freue mich     dein Geschenk, das gestern ankam.“", o:["über","auf"], a:0, r:"pr-bed", x:["Richtig: Das Geschenk ist schon da.","„auf“ steht bei Zukünftigem."]},
   {l:2, tp:["pr"], q:"Welche Verbindung ist korrekt?", o:["Kritik an der Regierung","Kritik über die Regierung","Kritik von der Regierung (gemeint: gegen sie)"], a:0, r:"pr-verb", x:["Richtig.","Falsche Präposition.","„von“ nennt, wer kritisiert – nicht, wer kritisiert wird."]},
-  {l:3, tp:["pr"], q:"Welcher Satz ist korrekt?", o:["Der Text bezieht sich auf eine Studie.","Der Text bezieht sich an eine Studie.","Der Text bezieht sich zu einer Studie."], a:0, r:"pr-verb", x:["Richtig: sich beziehen auf.","Falsche Präposition.","Falsche Präposition."]}
+  {l:3, tp:["pr"], q:"Welcher Satz ist korrekt?", o:["Der Text bezieht sich auf eine Studie.","Der Text bezieht sich an eine Studie.","Der Text bezieht sich zu einer Studie."], a:0, r:"pr-verb", x:["Richtig: sich beziehen auf.","Falsche Präposition.","Falsche Präposition."]},
+  {l:1, tp:["fs"], q:"Welcher Begriff bezeichnet das Reimschema abba?", o:["umarmender Reim","Kreuzreim","Paarreim","Schweifreim"], a:0, r:"fs-lyrik", x:["Richtig.","Kreuzreim: abab.","Paarreim: aabb.","Schweifreim: aabccb."]},
+  {l:1, tp:["fs"], q:"Wie heißt die Einführung in Figuren, Ort und Konflikt im Drama?", o:["Exposition","Peripetie","Katastrophe","Retardation"], a:0, r:"fs-drama", x:["Richtig.","Wendepunkt.","Schluss im Trauerspiel.","Verzögerung vor dem Ende."]},
+  {l:1, tp:["fs"], q:"Welche Textsorte hat typischerweise einen offenen Anfang und ein offenes Ende?", o:["Kurzgeschichte","Märchen","Fabel","Ballade"], a:0, r:"fs-gattung", x:["Richtig.","Märchen beginnen oft mit „Es war einmal“ und enden geschlossen.","Fabeln enden mit einer Lehre.","Balladen erzählen meist eine abgeschlossene Handlung."]},
+  {l:2, tp:["fs"], q:"Welcher Versfuß ist ein Trochäus?", o:["betont – unbetont","unbetont – betont","betont – unbetont – unbetont","unbetont – unbetont – betont"], a:0, r:"fs-lyrik", x:["Richtig: Xx.","Das ist ein Jambus.","Das ist ein Daktylus.","Das ist ein Anapäst."]},
+  {l:2, tp:["fs"], q:"Was beschreibt „Zeitdeckung“?", o:["Erzählzeit und erzählte Zeit sind etwa gleich lang.","Die Erzählzeit ist kürzer als die erzählte Zeit.","Die Erzählzeit ist länger als die erzählte Zeit.","Die Handlung springt in die Zukunft."], a:0, r:"fs-zeit", x:["Richtig, z. B. bei Dialogen.","Das ist Zeitraffung.","Das ist Zeitdehnung.","Das ist eine Vorausdeutung oder ein Zeitsprung."]},
+  {l:2, tp:["fs"], q:"Ein Erzähler kennt die Gedanken aller Figuren und kommentiert das Geschehen. Wie erzählt er?", o:["auktorial","personal","neutral","als Ich-Erzähler"], a:0, r:"fs-erz", x:["Richtig.","Personal: aus der Sicht einer Figur.","Neutral: ohne Innensicht und Kommentar.","Ein Ich-Erzähler ist selbst Figur."]},
+  {l:2, tp:["fs"], q:"Was ist ein retardierendes Moment?", o:["eine Verzögerung kurz vor dem Ende des Dramas","der Höhepunkt der Handlung","die Einführung","ein Monolog"], a:0, r:"fs-drama", x:["Richtig: Es weckt noch einmal Hoffnung auf eine Wendung.","Das ist der Höhepunkt/die Peripetie.","Das ist die Exposition.","Ein Monolog ist eine Redeform."]},
+  {l:2, tp:["fs"], q:"Welche Funktion hat ein Kommentar in der Zeitung?", o:["Er bewertet ein Ereignis und vertritt eine Meinung.","Er berichtet sachlich ohne Wertung.","Er gibt ein Gespräch wörtlich wieder.","Er erzählt eine erfundene Geschichte."], a:0, r:"fs-sach", x:["Richtig.","Das tut ein Bericht.","Das ist ein Interview.","Das ist ein literarischer Text."]},
+  {l:3, tp:["fs"], q:"Welcher Begriff bezeichnet einen unglaubwürdigen Erzähler?", o:["unzuverlässiger Erzähler","auktorialer Erzähler","neutraler Erzähler","lyrisches Ich"], a:0, r:"fs-erz", x:["Richtig.","Er ist allwissend, nicht unbedingt unglaubwürdig.","Er gibt das Geschehen von außen wieder.","Das ist die Sprechinstanz im Gedicht."]},
+  {l:3, tp:["fs"], q:"Welches Versmaß ist typisch für das barocke Sonett?", o:["Alexandriner","Blankvers","Knittelvers","freie Rhythmen"], a:0, r:"fs-lyrik", x:["Richtig: sechshebiger Jambus mit Zäsur.","Der Blankvers ist typisch für das klassische Drama.","Der Knittelvers ist volkstümlich.","Freie Rhythmen kennt man z. B. aus dem Sturm und Drang."]},
+  {l:3, tp:["fs"], q:"„Er würde es schaffen. Ganz bestimmt würde er es schaffen.“ – Welche Form der Gedankenwiedergabe liegt vor?", o:["erlebte Rede","innerer Monolog","direkte Rede","Bewusstseinsbericht"], a:0, r:"fs-rede", x:["Richtig: 3. Person, Konjunktiv/Präteritum, ohne Redeeinleitung.","Ein innerer Monolog stünde in der 1. Person.","Es fehlen Anführungszeichen.","Ein Bericht gäbe die Gedanken zusammenfassend wieder."]},
+  {l:3, tp:["fs"], q:"Was ist eine Dystopie?", o:["die Darstellung einer negativen Zukunftsgesellschaft","eine ideale Gesellschaft","eine heitere Komödie","ein Liebesgedicht"], a:0, r:"fs-gattung", x:["Richtig.","Das ist eine Utopie.","Das ist eine Gattung des Dramas.","Das ist ein lyrisches Thema."]},
+  {l:3, tp:["fs"], q:"Woran erkennt man ein Drama der offenen Form?", o:["viele Schauplätze, Zeitsprünge, lose verbundene Szenen","Einheit von Ort, Zeit und Handlung","fünf streng gebaute Akte","Verse im Alexandriner"], a:0, r:"fs-drama", x:["Richtig.","Das ist typisch für die geschlossene Form.","Das ist typisch für die geschlossene Form.","Das Versmaß ist kein Kriterium der Form."]},
+  {l:1, tp:["rh"], q:"„Er ist schlau wie ein Fuchs.“ – Welches Stilmittel liegt vor?", o:["Vergleich","Metapher","Personifikation","Hyperbel"], a:0, r:"rh-vergleich", x:["Richtig: mit „wie“.","Eine Metapher käme ohne „wie“ aus.","Kein Unbelebtes wird vermenschlicht.","Keine Übertreibung."]},
+  {l:1, tp:["rh"], q:"„Der Himmel weint.“ – Welches Stilmittel liegt vor?", o:["Personifikation","Vergleich","Antithese","Alliteration"], a:0, r:"rh-person", x:["Richtig.","Kein „wie“.","Keine Gegensätze.","Kein gleicher Anlaut."]},
+  {l:1, tp:["rh"], q:"„Bei Wind und Wetter“ – welches Stilmittel liegt vor?", o:["Alliteration","Anapher","Ellipse","Klimax"], a:0, r:"rh-allit", x:["Richtig: gleicher Anlaut W.","Keine Wiederholung am Satzanfang.","Nichts ist ausgelassen.","Keine Steigerung."]},
+  {l:2, tp:["rh"], q:"„Alle reden, keiner hört zu.“ – Welches Stilmittel liegt vor?", o:["Antithese","Klimax","Euphemismus","Alliteration"], a:0, r:"rh-antith", x:["Richtig: Gegensatz von „alle reden“ und „keiner hört zu“.","Keine Steigerung.","Keine Beschönigung.","Kein gleicher Anlaut."]},
+  {l:2, tp:["rh"], q:"„Ich weiß, dass ich nichts weiß.“ – Was ist das?", o:["ein Paradoxon","ein Euphemismus","eine Klimax","eine Ellipse"], a:0, r:"rh-oxym", x:["Richtig: scheinbarer Widerspruch mit tieferem Sinn.","Keine Beschönigung.","Keine Steigerung.","Es fehlt kein Satzteil, der ergänzt werden müsste."]},
+  {l:2, tp:["rh"], q:"Welche Wirkung hat eine Anapher meist?", o:["Sie betont und macht einprägsam.","Sie verkleinert die Aussage.","Sie verschleiert die Aussage.","Sie wirkt immer komisch."], a:0, r:"rh-wirkung", x:["Richtig.","Wiederholung verstärkt eher.","Sie macht die Aussage deutlicher.","Die Wirkung hängt vom Zusammenhang ab."]},
+  {l:2, tp:["rh"], q:"„Das Weiße Haus hat reagiert.“ – Welches Stilmittel liegt vor?", o:["Metonymie","Oxymoron","Klimax","Alliteration"], a:0, r:"rh-metapher", x:["Richtig: Das Gebäude steht für die US-Regierung (Ersetzung durch einen sachlich verwandten Begriff).","Kein Widerspruch.","Keine Steigerung.","Kein gleicher Anlaut."]},
+  {l:2, tp:["rh"], q:"„Ein Glück, dass du da bist!“ sagt jemand ernst gemeint. Liegt Ironie vor?", o:["Nein – Ironie meint das Gegenteil des Gesagten.","Ja – jeder Ausruf ist Ironie.","Ja – weil das Wort „Glück“ vorkommt.","Nein – Ironie gibt es nur in Gedichten."], a:0, r:"rh-ironie", x:["Richtig.","Ausrufe sind nicht automatisch ironisch.","Ein Wort allein macht keine Ironie.","Ironie gibt es in allen Textsorten."]},
+  {l:3, tp:["rh"], q:"„Der Mensch denkt, Gott lenkt.“ – Welche Stilmittel liegen vor?", o:["Antithese und Parallelismus","Klimax und Ellipse","Oxymoron und Euphemismus","Chiasmus und Hyperbel"], a:0, r:"rh-parall", x:["Richtig: gleicher Satzbau, gegensätzlicher Inhalt.","Keine Steigerung, kein fehlender Satzteil.","Kein Widerspruch in einem Ausdruck, keine Beschönigung.","Keine Überkreuzstellung, keine Übertreibung."]},
+  {l:3, tp:["rh"], q:"Welche Wirkung hat eine Akkumulation von Substantiven?", o:["Sie erzeugt den Eindruck von Fülle oder Überforderung.","Sie verlangsamt die Handlung immer.","Sie beschönigt die Aussage.","Sie drückt einen Widerspruch aus."], a:0, r:"rh-wirkung", x:["Richtig.","Die Wirkung hängt vom Zusammenhang ab.","Das tut ein Euphemismus.","Das tut ein Oxymoron."]},
+  {l:3, tp:["rh"], q:"„Die Bombe ist ein Friedensstifter.“ – Welches Stilmittel liegt am ehesten vor?", o:["Ironie bzw. Zynismus","Vergleich","Alliteration","Anapher"], a:0, r:"rh-ironie", x:["Richtig: Das Gesagte widerspricht offensichtlich dem Gemeinten.","Kein „wie“.","Kein gleicher Anlaut.","Keine Wiederholung."]},
+  {l:3, tp:["rh"], q:"Welcher Satz beschreibt die Wirkung einer Metapher am besten?", o:["Die Metapher „Käfig der Pflicht“ veranschaulicht, wie eingeengt sich die Figur fühlt.","Die Metapher ist ein Stilmittel.","In Zeile 5 steht eine Metapher.","Die Metapher ist schön gewählt."], a:0, r:"rh-wirkung", x:["Richtig: Mittel, Beleg und Wirkung.","Nur eine Definition.","Nur eine Fundstelle.","Ein Geschmacksurteil, keine Wirkung."]},
+  {l:3, tp:["rh"], q:"„Wo ist das Glück? Wo die Hoffnung? Wo die Liebe?“ – Welche Stilmittel liegen vor?", o:["Anapher, rhetorische Frage und Ellipse","Klimax und Oxymoron","Vergleich und Alliteration","Chiasmus und Euphemismus"], a:0, r:"rh-anapher", x:["Richtig: wiederholtes „Wo“, Fragen ohne erwartete Antwort, fehlendes Verb.","Keine Steigerung, kein Widerspruch.","Kein „wie“, kein gleicher Anlaut.","Keine Überkreuzstellung, keine Beschönigung."]},
+  {l:1, tp:["an"], q:"In welcher Zeitform schreibt man eine Analyse?", o:["Präsens","Präteritum","Perfekt","Futur"], a:0, r:"an-praes", x:["Richtig.","Präteritum ist die Erzählzeit literarischer Texte, nicht die der Analyse.","Perfekt nur für Vorzeitiges.","Futur ist unüblich."]},
+  {l:2, tp:["an"], q:"Welche Formulierung deutet vorsichtig?", o:["Das Ende lässt sich als Neuanfang deuten.","Das Ende ist ein Neuanfang.","Das Ende ist sicher ein Neuanfang.","Das Ende ist schön."], a:0, r:"an-deut", x:["Richtig.","Behauptung ohne Abschwächung.","Zu sicher formuliert.","Geschmacksurteil."]},
+  {l:2, tp:["an"], q:"Was verlangt der Operator „beschreiben“?", o:["Sachverhalte genau und sachlich darstellen","Sachverhalte bewerten","Ursachen erklären","eigene Beispiele erfinden"], a:0, r:"an-op", x:["Richtig.","Das verlangt „beurteilen“ oder „bewerten“.","Das verlangt „erklären“.","Das ist nicht gefordert."]},
+  {l:2, tp:["an"], q:"Welcher Satz verbindet Mittel, Beleg und Wirkung?", o:["Die Alliteration „wilde Wellen“ (V. 2) unterstreicht die Bedrohlichkeit des Meeres.","In Vers 2 steht eine Alliteration.","Das Meer ist bedrohlich.","Alliterationen sind häufig."], a:0, r:"an-mittel", x:["Richtig.","Nur Mittel und Ort, keine Wirkung.","Nur Deutung, ohne Mittel und Beleg.","Allgemeine Aussage."]},
+  {l:2, tp:["an"], q:"Welches Verb beschreibt eine Wirkung präzise?", o:["verdeutlicht","ist","hat","macht"], a:0, r:"an-wirk", x:["Richtig.","zu allgemein","zu allgemein","zu allgemein"]},
+  {l:2, tp:["an"], q:"Was verlangt der Operator „erläutern“?", o:["einen Sachverhalt mit Beispielen veranschaulichen","nur eine Meinung äußern","den Text zusammenfassen","die Rechtschreibung prüfen"], a:0, r:"an-op", x:["Richtig.","Eine Meinung ohne Erläuterung reicht nicht.","Das verlangt „zusammenfassen“.","Nicht gefordert."]},
+  {l:3, tp:["an"], q:"Welche Formulierung ist sachlich?", o:["Die Figur handelt rücksichtslos.","Die Figur ist voll fies.","Die Figur ist doof.","Die Figur nervt."], a:0, r:"an-sachl", x:["Richtig.","umgangssprachlich","wertend und umgangssprachlich","umgangssprachlich"]},
+  {l:3, tp:["an"], q:"Was verlangt der Operator „Stellung nehmen“?", o:["ein begründetes eigenes Urteil abgeben","den Inhalt wiedergeben","Fachbegriffe definieren","den Autor vorstellen"], a:0, r:"an-op", x:["Richtig.","Das ist nur eine Vorarbeit.","Nicht gefordert.","Nicht gefordert."]},
+  {l:3, tp:["an"], q:"Welche Deutung ist am besten am Text belegt?", o:["Da die Figur dreimal „ich kann nicht“ sagt (Z. 4, 9, 15), wirkt sie resigniert.","Die Figur ist resigniert, das merkt man.","Die Figur ist wohl einfach traurig.","Ich glaube, die Figur ist resigniert."], a:0, r:"an-deut", x:["Richtig: Deutung mit Beleg.","Behauptung ohne Beleg.","Vage und ohne Beleg.","Persönliche Meinung ohne Beleg."]},
+  {l:3, tp:["an"], q:"Welche Aussage über das Verhältnis von Autor und Erzähler ist richtig?", o:["Der Erzähler ist eine vom Autor geschaffene Instanz.","Autor und Erzähler sind immer dieselbe Person.","Der Erzähler schreibt das Buch.","Der Autor ist eine Figur der Handlung."], a:0, r:"an-autor", x:["Richtig.","Auch in Ich-Erzählungen ist der Erzähler fiktiv.","Der Autor schreibt das Buch.","Nur in Ausnahmefällen tritt der Autor als Figur auf."]},
+  {l:3, tp:["an"], q:"Welcher Satz beschreibt eine Entwicklung präzise?", o:["Anfangs wirkt die Figur zuversichtlich, im Verlauf der Szene zunehmend verzweifelt.","Die Figur ist mal so, mal so.","Die Figur ändert sich halt.","Die Figur ist verzweifelt."], a:0, r:"an-wirk", x:["Richtig.","vage","umgangssprachlich und vage","Die Entwicklung fehlt."]},
+  {l:1, tp:["el"], q:"Welche Formulierung ist bildungssprachlich?", o:["Die Figur erhält einen Brief.","Die Figur kriegt einen Brief.","Die Figur bekommt halt einen Brief."], a:0, r:"el-umg", x:["Richtig.","„kriegen“ ist umgangssprachlich.","„halt“ ist umgangssprachlich."]},
+  {l:1, tp:["el"], q:"Welche Formulierung passt in eine Analyse?", o:["Der Text ist sehr anschaulich.","Der Text ist mega anschaulich.","Der Text ist voll anschaulich."], a:0, r:"el-umg", x:["Richtig.","„mega“ ist umgangssprachlich.","„voll“ ist umgangssprachlich."]},
+  {l:2, tp:["el"], q:"Welche Formulierung ist präzise?", o:["Der Autor nennt drei Argumente.","Der Autor nennt so ein paar Sachen.","Der Autor sagt irgendwas."], a:0, r:"el-vage", x:["Richtig.","vage","vage und umgangssprachlich"]},
+  {l:2, tp:["el"], q:"Welche Formulierung ist abgestuft?", o:["Die Maßnahme ist teilweise erfolgreich.","Die Maßnahme ist total erfolgreich.","Die Maßnahme ist null erfolgreich."], a:0, r:"el-modal", x:["Richtig.","pauschal","umgangssprachlich und pauschal"]},
+  {l:2, tp:["el"], q:"Welche Formulierung ist sachlich-unpersönlich?", o:["Daraus ergibt sich, dass …","Ich sag mal, dass …","Also ich finde halt, dass …"], a:0, r:"el-pass", x:["Richtig.","umgangssprachlich und persönlich","umgangssprachlich und persönlich"]},
+  {l:2, tp:["el"], q:"Welches Verb ist präziser als „haben“ in „Das Gedicht hat vier Strophen“?", o:["besteht aus","macht","tut","kriegt"], a:0, r:"el-verb", x:["Richtig.","unpassend","unpassend","umgangssprachlich"]},
+  {l:3, tp:["el"], q:"Welche Formulierung ist am elaboriertesten?", o:["Die Argumentation weist erhebliche Schwächen auf.","Die Argumentation ist ziemlich schwach.","Die Argumentation ist voll schlecht."], a:0, r:"el-verb", x:["Richtig.","„ziemlich“ ist vage.","umgangssprachlich"]},
+  {l:3, tp:["el"], q:"Welche Formulierung ist bildungssprachlich?", o:["Der Konflikt spitzt sich zu.","Der Streit wird immer krasser.","Es geht immer mehr ab."], a:0, r:"el-umg", x:["Richtig.","„krass“ ist umgangssprachlich.","umgangssprachlich"]},
+  {l:3, tp:["el"], q:"Welcher Satz variiert den Satzbau sinnvoll?", o:["Nach kurzem Zögern stimmt die Figur zu.","Die Figur zögert. Die Figur stimmt zu.","Die Figur zögert und die Figur stimmt zu."], a:0, r:"el-satz", x:["Richtig.","Monotone Wiederholung.","Wiederholung des Subjekts."]},
+  {l:3, tp:["el"], q:"Welche Formulierung ist präzise?", o:["Die Folgen sind kaum absehbar.","Die Folgen sind irgendwie unklar.","Man weiß halt nicht, was passiert."], a:0, r:"el-vage", x:["Richtig.","vage","umgangssprachlich"]},
+  {l:1, tp:["fw"], q:"Was bedeutet „explizit“?", o:["ausdrücklich","angedeutet","unwichtig","widersprüchlich"], a:0, r:"fw-paar", x:["Richtig.","Das bedeutet „implizit“.","Das bedeutet „marginal“.","Das bedeutet „paradox“ oder „ambivalent“."]},
+  {l:1, tp:["fw"], q:"Was bedeutet „objektiv“?", o:["sachlich, unparteiisch","persönlich, gefühlsbetont","überflüssig","wichtig"], a:0, r:"fw-paar", x:["Richtig.","Das bedeutet „subjektiv“.","Das bedeutet „redundant“.","Das bedeutet „relevant“."]},
+  {l:2, tp:["fw"], q:"Was bedeutet „Denotation“?", o:["die Grundbedeutung eines Wortes","die Nebenbedeutung eines Wortes","die Absicht des Autors","ein Gegenargument"], a:0, r:"fw-paar", x:["Richtig.","Das ist die Konnotation.","Das ist die Intention.","Das ist ein Einwand."]},
+  {l:2, tp:["fw"], q:"Was bedeutet „pejorativ“?", o:["abwertend","beschönigend","neutral","ausdrücklich"], a:0, r:"fw-bed", x:["Richtig.","Das bedeutet „euphemistisch“.","Gegenteil von wertend.","Das bedeutet „explizit“."]},
+  {l:2, tp:["fw"], q:"Was bedeutet „temporär“?", o:["vorübergehend","dauerhaft","offensichtlich","überflüssig"], a:0, r:"fw-paar", x:["Richtig.","Das bedeutet „permanent“.","Das bedeutet „evident“.","Das bedeutet „redundant“."]},
+  {l:2, tp:["fw"], q:"Was ist ein Exkurs?", o:["eine Abschweifung vom Thema","eine Zusammenfassung","eine Einleitung","eine These"], a:0, r:"fw-bed", x:["Richtig.","Das ist ein Fazit.","Das ist eine Einleitung.","Das ist eine Behauptung."]},
+  {l:3, tp:["fw"], q:"Was ist eine Prämisse?", o:["eine Voraussetzung eines Arguments","eine Schlussfolgerung","ein Beispiel","ein Fazit"], a:0, r:"fw-bed", x:["Richtig.","Das ist die Konklusion.","Ein Beispiel stützt ein Argument.","Das ist die abschließende Zusammenfassung."]},
+  {l:3, tp:["fw"], q:"Was bedeutet „normativ“?", o:["vorschreibend, wie etwas sein soll","beschreibend, wie etwas ist","erzählend","abwertend"], a:0, r:"fw-paar", x:["Richtig.","Das bedeutet „deskriptiv“.","Das bedeutet „narrativ“.","Das bedeutet „pejorativ“."]},
+  {l:3, tp:["fw"], q:"Was bedeutet „marginal“?", o:["nebensächlich","zentral","wechselseitig","widersprüchlich"], a:0, r:"fw-paar", x:["Richtig.","Gegenteil.","Das bedeutet „reziprok“.","Das bedeutet „paradox“."]},
+  {l:3, tp:["fw"], q:"Welcher Satz verwendet „ambivalent“ richtig?", o:["Sie hat ambivalente Gefühle gegenüber ihrer Heimat: Sie liebt und hasst sie zugleich.","Das Argument ist ambivalent und daher völlig klar.","Er ist ambivalent pünktlich.","Der Text ist ambivalent, weil er kurz ist."], a:0, r:"fw-bed", x:["Richtig: zwiespältig.","Widerspruch: ambivalent heißt zwiespältig.","unsinnig","Die Länge hat nichts mit Ambivalenz zu tun."]},
+  {l:1, tp:["wo"], q:"Welches Redeverb passt? Der Minister gibt zu, einen Fehler gemacht zu haben.", o:["räumt ein","fordert","behauptet","entgegnet"], a:0, r:"wo-rede", x:["Richtig.","„fordern“ = verlangen.","„behaupten“ = ohne Beleg sagen.","„entgegnen“ = antworten, widersprechen."]},
+  {l:1, tp:["wo"], q:"Welches Redeverb passt? Die Autorin verlangt ein Verbot.", o:["fordert","räumt ein","bestreitet","bezweifelt"], a:0, r:"wo-rede", x:["Richtig.","zugeben","zurückweisen","Zweifel äußern"]},
+  {l:2, tp:["wo"], q:"Welches Wort passt? „Er ist nur ___ freundlich – in Wahrheit ist er wütend.“", o:["scheinbar","anscheinend"], a:0, r:"wo-nuance", x:["Richtig: Der Schein trügt.","„anscheinend“ = vermutlich wirklich so."]},
+  {l:2, tp:["wo"], q:"Was ist der Unterschied zwischen „effektiv“ und „effizient“?", o:["effektiv = wirksam; effizient = mit wenig Aufwand wirksam","beide bedeuten dasselbe","effektiv = langsam; effizient = schnell","effektiv = teuer; effizient = billig"], a:0, r:"wo-nuance", x:["Richtig.","Die Bedeutungen unterscheiden sich.","falsch","falsch"]},
+  {l:2, tp:["wo"], q:"Welches Redeverb drückt Widerspruch aus?", o:["widerspricht","bestätigt","erläutert","lobt"], a:0, r:"wo-rede", x:["Richtig.","Zustimmung","Erklärung","Anerkennung"]},
+  {l:3, tp:["wo"], q:"Welcher Satz verwendet „fraglich“ richtig?", o:["Ob das Konzert stattfindet, ist fraglich.","Sein Verhalten war moralisch fraglich.","Sie stellte eine fragliche Frage."], a:0, r:"wo-nuance", x:["Richtig: ungewiss.","Hier passt „fragwürdig“ (bedenklich).","unsinnig"]},
+  {l:3, tp:["wo"], q:"Welches Redeverb unterstellt eine negative Absicht?", o:["unterstellt","erläutert","bestätigt","erwähnt"], a:0, r:"wo-rede", x:["Richtig.","neutral","Zustimmung","neutral"]},
+  {l:3, tp:["wo"], q:"Welches Adjektiv beschreibt einen Vortrag, der viele neue Einsichten bietet?", o:["aufschlussreich","aufgeschlossen","aufwendig","aufdringlich"], a:0, r:"wo-adj", x:["Richtig.","„aufgeschlossen“ beschreibt Menschen (offen).","„aufwendig“ = mit viel Aufwand.","„aufdringlich“ = lästig."]},
+  {l:1, tp:["kl"], q:"Welches Verb passt? „eine Entscheidung ___“", o:["treffen","machen","stellen","geben"], a:0, r:"kl-fvg", x:["Richtig.","umgangssprachlich","unpassend","unpassend"]},
+  {l:1, tp:["kl"], q:"Welches Verb passt? „eine Frage ___“", o:["stellen","machen","treffen","nehmen"], a:0, r:"kl-fvg", x:["Richtig.","unpassend","unpassend","unpassend"]},
+  {l:2, tp:["kl"], q:"Welches Verb passt? „Maßnahmen ___“", o:["ergreifen","machen","stellen","tun"], a:0, r:"kl-fvg", x:["Richtig.","umgangssprachlich","unpassend","unpassend"]},
+  {l:2, tp:["kl"], q:"Welches Verb passt? „Anklang ___“", o:["finden","machen","geben","stellen"], a:0, r:"kl-fvg", x:["Richtig.","unpassend","unpassend","unpassend"]},
+  {l:2, tp:["kl"], q:"Was bedeutet „etwas liegt auf der Hand“?", o:["Es ist offensichtlich.","Es ist schwer zu tragen.","Es ist verloren.","Es ist unwichtig."], a:0, r:"kl-red", x:["Richtig.","wörtliches Missverständnis","falsch","falsch"]},
+  {l:2, tp:["kl"], q:"Welches Verb passt? „Einfluss ___“", o:["nehmen","machen","stellen","geben"], a:0, r:"kl-fvg", x:["Richtig.","unpassend","unpassend","unpassend"]},
+  {l:3, tp:["kl"], q:"Welche Wendung ist vermischt (Kontamination)?", o:["Das ist ein Tropfen auf den heißen Kopf.","Das ist ein Tropfen auf den heißen Stein.","Er hat den Nagel auf den Kopf getroffen.","Das bringt das Fass zum Überlaufen."], a:0, r:"kl-misch", x:["Richtig: vermischt aus „heißer Stein“ und „Nagel auf den Kopf“.","korrekt","korrekt","korrekt"]},
+  {l:3, tp:["kl"], q:"Welche Formulierung ist korrekt?", o:["Das Thema spielt eine wichtige Rolle.","Das Thema nimmt eine wichtige Rolle.","Das Thema macht eine wichtige Rolle.","Das Thema stellt eine wichtige Rolle."], a:0, r:"kl-misch", x:["Richtig: „eine Rolle spielen“.","vermischt mit „einen Platz einnehmen“","falsch","falsch"]},
+  {l:3, tp:["kl"], q:"Was bedeutet „etwas steht auf wackligen Beinen“?", o:["Es ist unsicher begründet.","Es läuft schnell.","Es ist alt.","Es ist besonders stabil."], a:0, r:"kl-red", x:["Richtig.","falsch","falsch","Gegenteil"]},
+  {l:3, tp:["kl"], q:"Welches Verb passt? „Konsequenzen ___“", o:["ziehen","machen","nehmen","stellen"], a:0, r:"kl-fvg", x:["Richtig.","unpassend","unpassend","unpassend"]},
+  {l:3, tp:["kl"], q:"Welches Verb passt? „Aufsehen ___“", o:["erregen","machen","stellen","geben"], a:0, r:"kl-fvg", x:["Richtig.","umgangssprachlich","unpassend","unpassend"]},
+  {l:1, tp:["pr"], q:"Welche Präposition passt? „Sie interessiert sich ___ Geschichte.“", o:["für","an","über","auf"], a:0, r:"pr-verb", x:["Richtig.","Falsch (aber: „Interesse an“).","falsch","falsch"]},
+  {l:1, tp:["pr"], q:"Welche Präposition passt? „Er ärgert sich ___ den Lärm.“", o:["über","auf","an","von"], a:0, r:"pr-verb", x:["Richtig.","falsch","falsch","falsch"]},
+  {l:2, tp:["pr"], q:"Welche Präposition passt? „Der Text handelt ___ einer Reise.“", o:["von","über","um","an"], a:0, r:"pr-verb", x:["Richtig.","umgangssprachlich verbreitet, aber nicht standardsprachlich","„es geht um“, aber „handelt von“","falsch"]},
+  {l:2, tp:["pr"], q:"Welche Präposition passt? „Sie nimmt ___ dem Wettbewerb teil.“", o:["an","bei","in","auf"], a:0, r:"pr-verb", x:["Richtig.","falsch","falsch","falsch"]},
+  {l:2, tp:["pr"], q:"Was bedeutet „leiden an“ im Unterschied zu „leiden unter“?", o:["„an“: eine Krankheit haben; „unter“: durch etwas belastet sein","beides bedeutet immer dasselbe","„an“: Freude empfinden","„unter“: eine Krankheit haben"], a:0, r:"pr-bed", x:["Richtig.","Es gibt einen Bedeutungsunterschied.","falsch","vertauscht"]},
+  {l:2, tp:["pr"], q:"Welche Präposition passt? „Der Erfolg beruht ___ Fleiß.“", o:["auf","an","von","aus"], a:0, r:"pr-verb", x:["Richtig.","falsch","falsch","falsch"]},
+  {l:3, tp:["pr"], q:"Welcher Satz ist richtig?", o:["Das Problem besteht in der fehlenden Zeit.","Das Problem besteht aus der fehlenden Zeit.","Das Problem besteht auf der fehlenden Zeit."], a:0, r:"pr-bed", x:["Richtig: bestehen in = darin liegen.","bestehen aus = sich zusammensetzen","bestehen auf = fordern"]},
+  {l:3, tp:["pr"], q:"Welche Präposition passt? „Der Roman zeichnet sich ___ seine Sprache aus.“", o:["durch","mit","von","an"], a:0, r:"pr-verb", x:["Richtig.","falsch","falsch","falsch"]},
+  {l:3, tp:["pr"], q:"Welcher Satz ist richtig?", o:["Die Kampagne richtet sich an junge Wähler.","Die Kampagne richtet sich gegen junge Wähler (gemeint: Zielgruppe).","Die Kampagne richtet sich auf junge Wähler."], a:0, r:"pr-bed", x:["Richtig: Zielgruppe.","„gegen“ bedeutet Ablehnung.","falsch"]},
+  {l:3, tp:["pr"], q:"Welche Präposition passt? „Er hält sie ___ eine gute Trainerin.“", o:["für","als","wie","von"], a:0, r:"pr-bed", x:["Richtig: halten für = einschätzen.","falsch","falsch","„halten von“ = Meinung haben"]},
+  {l:3, tp:["pr"], q:"Welche Präposition passt? „Die Frage zielt ___ die Motive ab.“", o:["auf","an","nach","zu"], a:0, r:"pr-verb", x:["Richtig.","falsch","falsch","falsch"]},
+  {l:1, tp:["fs"], q:"Wie nennt man eine Gedichtzeile?", o:["Vers","Strophe","Reim","Kadenz"], a:0, r:"fs-lyrik", x:["Richtig.","Eine Strophe besteht aus mehreren Versen.","Ein Reim ist ein Gleichklang.","Die Kadenz ist das Versende."]},
+  {l:2, tp:["fs"], q:"Was ist eine Pointe?", o:["ein überraschender, zugespitzter Schluss","die Einleitung eines Textes","ein Fachbegriff für den Reim","die Hauptfigur"], a:0, r:"fs-gattung", x:["Richtig.","Das ist die Einleitung.","falsch","Das ist der Protagonist."]},
+  {l:3, tp:["fs"], q:"Welche Funktion hat ein Botenbericht im Drama?", o:["Er berichtet Ereignisse, die nicht auf der Bühne gezeigt werden.","Er leitet das Drama ein.","Er ist ein Liedeinschub.","Er beendet jede Szene."], a:0, r:"fs-drama", x:["Richtig, z. B. Schlachten oder Todesfälle.","Das leistet die Exposition oder ein Prolog.","falsch","falsch"]},
+  {l:1, tp:["rh"], q:"„Ich habe dich hundertmal angerufen.“ – Welches Stilmittel liegt vor?", o:["Hyperbel","Euphemismus","Antithese","Chiasmus"], a:0, r:"rh-hyperbel", x:["Richtig: Übertreibung.","keine Beschönigung","keine Gegensätze","keine Überkreuzstellung"]},
+  {l:2, tp:["rh"], q:"„Aus den Augen, aus dem Sinn.“ – Welches Stilmittel liegt vor?", o:["Ellipse und Parallelismus","Klimax","Oxymoron","Vergleich"], a:0, r:"rh-ellipse", x:["Richtig: kein Verb, gleicher Bau.","keine Steigerung","kein Widerspruch","kein „wie“"]},
+  {l:3, tp:["rh"], q:"„Ich liebe den Verrat und hasse den Verräter.“ – Welches Stilmittel liegt vor?", o:["Antithese mit Parallelismus","Euphemismus","Klimax","Alliteration"], a:0, r:"rh-antith", x:["Richtig: lieben/hassen, gleicher Satzbau.","keine Beschönigung","keine Steigerung","kein gleicher Anlaut"]},
+  {l:2, tp:["an"], q:"Welcher Satz trennt Autor und Sprecher korrekt?", o:["Das lyrische Ich beschreibt seine Sehnsucht nach dem Meer.","Goethe beschreibt im Gedicht seine Sehnsucht.","Der Dichter fühlt sich im Gedicht einsam.","Der Autor ist das lyrische Ich."], a:0, r:"an-autor", x:["Richtig.","Der Autor wird mit dem Sprecher gleichgesetzt.","Der Dichter wird mit dem Sprecher gleichgesetzt.","Autor und lyrisches Ich sind zu unterscheiden."]},
+  {l:3, tp:["an"], q:"Welcher Satz beschreibt die Funktion eines Mittels?", o:["Die Ellipsen spiegeln die Atemlosigkeit der Flucht wider.","Im Text gibt es Ellipsen.","Ellipsen sind unvollständige Sätze.","Die Ellipsen stehen in Z. 4–7."], a:0, r:"an-mittel", x:["Richtig.","nur Feststellung","nur Definition","nur Fundstelle"]},
+  {l:2, tp:["el"], q:"Welche Formulierung ersetzt „Man sieht, dass …“ sachlich?", o:["Es wird deutlich, dass …","Man checkt, dass …","Man merkt halt, dass …"], a:0, r:"el-pass", x:["Richtig.","umgangssprachlich","umgangssprachlich"]},
+  {l:3, tp:["el"], q:"Welche Formulierung ist präzise und sachlich?", o:["Die Studie belegt einen Zusammenhang zwischen Schlaf und Leistung.","Die Studie sagt so, dass Schlaf irgendwie hilft.","Schlaf ist halt wichtig, sagt die Studie."], a:0, r:"el-vage", x:["Richtig.","vage und umgangssprachlich","umgangssprachlich"]},
+  {l:2, tp:["fw"], q:"Was bedeutet „redundant“?", o:["überflüssig, weil wiederholend","besonders wichtig","widersprüchlich","neu"], a:0, r:"fw-bed", x:["Richtig.","Das bedeutet „essenziell“ oder „relevant“.","Das bedeutet „paradox“.","falsch"]},
+  {l:3, tp:["fw"], q:"Was bedeutet „Konklusion“?", o:["Schlussfolgerung","Voraussetzung","Nebenbedeutung","Abschweifung"], a:0, r:"fw-bed", x:["Richtig.","Das ist die Prämisse.","Das ist die Konnotation.","Das ist ein Exkurs."]},
+  {l:2, tp:["wo"], q:"Welches Redeverb passt? Der Zeuge sagt, die Aussage sei richtig.", o:["bestätigt","bestreitet","bezweifelt","unterstellt"], a:0, r:"wo-rede", x:["Richtig.","Gegenteil","Zweifel","negative Zuschreibung"]},
+  {l:3, tp:["wo"], q:"Welches Wort passt? „Der Plan war ___: Er erreichte das Ziel mit minimalem Aufwand.“", o:["effizient","effektiv","affektiv","defizitär"], a:0, r:"wo-nuance", x:["Richtig: wenig Aufwand.","„effektiv“ betont nur die Wirksamkeit.","gefühlsbetont","mangelhaft"]},
+  {l:2, tp:["kl"], q:"Welches Verb passt? „Stellung ___“", o:["nehmen","geben","machen","stellen"], a:0, r:"kl-fvg", x:["Richtig.","unpassend","unpassend","unpassend"]},
+  {l:3, tp:["kl"], q:"Welches Verb passt? „Widerstand ___“", o:["leisten","machen","geben","tun"], a:0, r:"kl-fvg", x:["Richtig.","umgangssprachlich","unpassend","unpassend"]},
+  {l:2, tp:["pr"], q:"Welche Präposition passt? „Die Figur sehnt sich ___ Ruhe.“", o:["nach","um","für","auf"], a:0, r:"pr-verb", x:["Richtig.","falsch","falsch","falsch"]},
+  {l:3, tp:["pr"], q:"Welche Präposition passt? „Die Autorin grenzt sich ___ ihren früheren Thesen ab.“", o:["von","gegen","an","mit"], a:0, r:"pr-verb", x:["Richtig.","falsch","falsch","falsch"]}
 ];
 /*DATA-END*/
 
@@ -849,7 +1280,8 @@ const MC = [
   const ri = (a,b) => a + Math.floor(Math.random()*(b-a+1));
   const shuffleArr = a => { for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
   const LEVEL_NAMES = ["gemischt","leicht","mittel","schwer"];
-  const FORM_NAMES = {fill:"Auswählen", build:"Satz bauen", korr:"Korrigieren", mc:"Beurteilen"};
+  const FORM_NAMES = {fill:"Auswählen", build:"Satz bauen", korr:"Korrigieren", mc:"Beurteilen", frei:"Frei formulieren"};
+  const FR_STRICT = false;
   const plural = (n, one, many) => n + " " + (n===1 ? one : many);
   const ucf = s => s.charAt(0).toUpperCase()+s.slice(1);
 
@@ -893,8 +1325,8 @@ const MC = [
   }
   function tpInfo(it){ const present = new Set(it.tp.filter(k=>topics.has(k))); return {present, ok: present.size>0}; }
   function chooseItem(f){
-    const src = f==="build" ? BI : f==="mc" ? MI : PI;
-    const info = f==="build"||f==="mc" ? tpInfo : gapInfo;
+    const src = f==="build"||f==="frei" ? BI : f==="mc" ? MI : PI;
+    const info = f==="build"||f==="mc"||f==="frei" ? tpInfo : gapInfo;
     let c = src.map((p,i)=>({p,i,a:info(p)})).filter(x=>x.a.ok);
     if(!c.length) return null;
     let byLvl = level ? c.filter(x=>x.p.l===level) : c;
@@ -926,6 +1358,9 @@ const MC = [
       const words = p.sols[0].map(w=>({w, d:false})).concat(p.dis.map(w=>({w, d:true})));
       task.tiles = shuffleArr(words.map((t,i)=>Object.assign({id:i}, t)));
       task.built = []; task.off = new Set(); task.badT = new Set();
+    } else if(form==="frei"){
+      task.txt = ""; task.crit = null; task.rub = FR_RUB.map(()=>false);
+      task.mat = frMaterial(p) ? shuffleArr(p.sols[0].filter(w=>w!==",").concat(p.dis)) : null;
     } else {
       task.perm = shuffleArr(p.o.map((o,i)=>i));
       task.bad = new Set(); task.elim = new Set();
@@ -957,9 +1392,10 @@ const MC = [
     const ctx = {fill:"Wähle in jeder Lücke den treffenden Ausdruck.",
       korr:"Tippe jedes falsche Wort an. Ein zweiter Tipp hebt die Markierung auf.",
       build:t.p.p || "",
+      frei:(t.p.p || "") + " – Schreibe den Satz selbst.",
       mc:"Wähle die richtige Antwort."}[t.form];
     $("taskCtx").textContent = ctx;
-    $("sentLbl").textContent = t.done ? "Lösung" : {fill:"Satz zum Ergänzen", korr:"Satz zum Korrigieren", build:"Dein Satz", mc:"Frage"}[t.form];
+    $("sentLbl").textContent = t.done ? "Lösung" : {fill:"Satz zum Ergänzen", korr:"Satz zum Korrigieren", build:"Dein Satz", mc:"Frage", frei:"Deine Formulierung"}[t.form];
     renderBody();
     $("btnCheck").disabled = t.done || t.form==="mc";
     $("btnCheck").parentNode.hidden = t.form==="mc";
@@ -974,6 +1410,7 @@ const MC = [
     const t = task;
     if(t.form==="fill" || t.form==="korr"){ renderSentence(); $("extra").innerHTML = ""; return; }
     if(t.form==="build"){ renderBuild(); return; }
+    if(t.form==="frei"){ renderFrei(); return; }
     renderMc();
   }
   function renderSentence(){
@@ -1062,6 +1499,7 @@ const MC = [
   function fb(type, html){ return `<div class="fb ${type}">${html}</div>`; }
   function check(){
     const t = task; if(!t || t.done || t.form==="mc") return;
+    if(t.form==="frei"){ checkFrei(); return; }
     const p = t.p, lines = [];
     let ok = true;
     if(t.form==="fill"){
@@ -1119,6 +1557,7 @@ const MC = [
   }
   function showSolution(){
     const t = task; if(!t || t.done) return;
+    if(t.form==="frei" && $("frTxt")) t.txt = $("frTxt").value;
     t.done = true; t.shown = true; t.touched = true;
     stats.shown++; stats.streak = 0;
     logHistory(t, "shown");
@@ -1141,6 +1580,7 @@ const MC = [
     const t = task; if(!t || t.done) return;
     t.hint = Math.min(3, t.hint+1); t.touched = true;
     const p = t.p, msgs = [];
+    if(t.form==="frei"){ hintFrei(); return; }
     if(t.form==="fill" || t.form==="korr"){
       const actG = p.gaps.map((g,gi)=>gi).filter(gi=>t.gAct[gi]);
       if(t.hint===1){
@@ -1181,6 +1621,7 @@ const MC = [
   // ---------- Erklärung ----------
   function solutionHTML(t, tag){
     const T = tag || "mark", p = t.p;
+    if(t.form==="frei") return (t.txt.trim() ? `<span class="alt" style="margin:0 0 4px">Dein Satz: ${esc(t.txt.trim())}</span>` : "") + p.sols.map(s=>esc(sentOf(s))).join(`<span class="alt">Ebenfalls richtig:</span>`);
     if(t.form==="build") return esc(sentOf(p.sols[0])) + (p.sols.length>1 ? `<span class="alt">Ebenfalls richtig: ${p.sols.slice(1).map(s=>esc(sentOf(s))).join(" · ")}</span>` : "");
     if(t.form==="mc") return esc(p.q) + `<span class="alt">Richtig: ${esc(p.o[p.a])}</span>`;
     const n = p.tokens.length; let h = "";
@@ -1192,12 +1633,22 @@ const MC = [
   }
   function plainText(t){
     const p = t.p;
+    if(t.form==="frei") return t.txt.trim() || sentOf(p.sols[0]);
     if(t.form==="build") return sentOf(p.sols[0]);
     if(t.form==="mc") return p.q;
     return p.tokens.map(tk=>tk.parts.map(x=>x.g!=null?corrOpt(p.gaps[x.g]):x.t).join("")).join(" ");
   }
   function explainList(t){
     const p = t.p, rows = [];
+    if(t.form==="frei"){
+      const r = R[p.r];
+      rows.push({cls:"", n:1, h:`<em>${esc(TOPICS[topicOf(p.r)].s)}</em><small>Regel</small>`, b:`<b>${esc(r.n)}</b> – ${esc(p.x)}<span class="x">${esc(r.x)}</span>`, plain:r.n});
+      if(p.dis.length) rows.push({cls:" no", n:2, h:`vermeiden<small>unpassend</small>`, b:esc(p.dis.map(w=>"„"+w+"“").join(", ")), plain:""});
+      if(t.crit) rows.push({cls:"", n:"✓", h:`Prüfung<small>automatisch</small>`, b:critHTML(t.crit), plain:""});
+      const done = t.rub.filter(Boolean).length;
+      rows.push({cls:"", n:"◎", h:`Selbst&shy;einschätzung<small>${done} von ${FR_RUB.length}</small>`, b:FR_RUB.map((x,i)=>(t.rub[i]?"☑ ":"☐ ")+esc(x)).join("<br>"), plain:""});
+      return rows;
+    }
     if(t.form==="build"){
       const r = R[p.r];
       rows.push({cls:"", n:1, h:`<em>${esc(TOPICS[topicOf(p.r)].s)}</em><small>Regel</small>`, b:`<b>${esc(r.n)}</b> – ${esc(p.x)}<span class="x">${esc(r.x)}</span>`, plain:r.n});
@@ -1231,6 +1682,7 @@ const MC = [
   // ---------- Verlauf ----------
   function printTask(t){
     const p = t.p;
+    if(t.form==="frei") return `<div class="rs-what">${esc(p.p)}</div>${t.mat?`<div class="rs-s">Wortmaterial: ${t.mat.map(w=>esc(w)).join(" · ")}</div>`:""}<div class="rs-s">Eigene Formulierung: ${t.txt.trim()?esc(t.txt.trim()):"—"}</div>${t.crit?`<div class="rs-s">Automatische Prüfung: ${t.crit.map(c=>(c.s==="ok"?"✓ ":c.s==="bad"?"✗ ":"! ")+c.t.replace(/<[^>]+>/g,"")).join(" · ")}</div>`:""}<div class="rs-s">Selbsteinschätzung: ${FR_RUB.map((x,i)=>(t.rub[i]?"☑ ":"☐ ")+esc(x)).join(" ")}</div>`;
     if(t.form==="build") return `<div class="rs-what">${esc(p.p)}</div><div class="rs-s">Wortkarten: ${t.tiles.map(x=>esc(x.w)).join(" · ")}</div>`;
     if(t.form==="mc") return `<div class="rs-what">Wähle die richtige Antwort.</div><div class="rs-s">${esc(p.q)}<br>${t.perm.map((oi,k)=>`${String.fromCharCode(97+k)}) ${esc(p.o[oi])}`).join("<br>")}</div>`;
     let h = ""; const n = p.tokens.length;
@@ -1262,6 +1714,179 @@ const MC = [
     $("roStreak").textContent = stats.streak; $("roShown").textContent = stats.shown;
   }
 
+  // ---------- Frei formulieren ----------
+  const FR_STOP = new Set("der die das den dem des ein eine einen einem einer eines und oder aber doch sondern denn als wie auch nicht nur noch schon sehr so zu im in an am auf aus bei mit nach von vor zum zur um für über unter durch gegen ohne bis ist sind war waren wird werden wurde wurden hat haben hatte hatten sein seine seiner seinen seinem ihr ihre ihren ihrem ihrer er sie es wir ihr man sich ich du mir mich dir dich uns euch dass ob wenn weil da dies diese dieser dieses diesen diesem jener jene was wer wo hier dort dann damit sowie bzw".split(" "));
+  const FR_COLL = [
+    [/\b(halt|voll|krass|mega|echt|irgendwie|irgendwas|irgendwo|quasi|sozusagen|super|cool|geil|doof|blöd|okay|ok|kriegen|kriegt|kriegte|gekriegt|kapieren|kapiert|gucken|guckt|kucken|kuckt|zeug|ding|dinge|ne|nen|'n|eh)\b/i, "Umgangssprache"],
+    [/\b(total|ziemlich|bisschen|eigentlich|einfach mal|und so)\b/i, "vage oder umgangssprachliche Verstärkung"],
+    [/\b(geht es um|es geht um|man sieht|macht deutlich, dass|tut|tun|tat)\b/i, "unpräziser Ausdruck"]
+  ];
+  const frWords = s => (s.match(/[A-Za-zÄÖÜäöüß0-9]+(?:-[A-Za-zÄÖÜäöüß0-9]+)*/g) || []);
+  const frStem = w => { let s = w.toLowerCase(); const m = s.match(/^(.{4,}?)(innen|ungen|ung|en|er|es|em|e|n|s|t|st)$/); return m ? m[1] : s; };
+  const frSame = (a, b) => { const x = frStem(a), y = frStem(b); if(x===y) return true; const n = Math.min(x.length, y.length); return n>=5 && (x.startsWith(y) || y.startsWith(x)); };
+  const frNorm = s => s.replace(/\s+/g, "").replace(/[.!?]+$/, "");
+  function frQuoted(p){ const q = []; (p.p.match(/„([^“]+)“/g) || []).forEach(m => { const w = frWords(m); if(w.length<=2) w.forEach(x => q.push(x.toLowerCase())); }); return q; }
+  const FR_ADJ = /(al|ale|ales|alen|aler|iv|ive|iven|ives|el|ent|ente|enten|isch|ische|ischen|it|il|ell|elle|ant|ante)$/i;
+  const FR_SUB = ["weil","obwohl","dass","da","wenn","nachdem","sodass","damit","indem","ob","als","während","falls","bevor","sobald","obgleich"];
+  function frContent(p){ const i = p.p.indexOf(":"); return i>=0 ? p.p.slice(i+1) : ""; }
+  function frMaterial(p){ return !/:/.test(p.p) || /Original/.test(p.p); }
+  function frAnalyse(p){
+    // Je Musterlösung: must = muss vorkommen, soft = Ausdruck der Musterlösung (gleichwertiger Ersatz möglich), opt = Inhalt aus der Vorgabe
+    const promptW = frWords(p.p), quoted = frQuoted(p);
+    const softTopic = p.tp.every(k => k==="el" || k==="wo");
+    return p.sols.map(sol => {
+      const sw = frWords(sol.join(" "));
+      const seen = new Set(), must = [], soft = [], opt = [];
+      sw.forEach((w, i) => {
+        const lw = w.toLowerCase(); if(seen.has(lw)) return; seen.add(lw);
+        if(quoted.includes(lw)){ must.push(w); return; }
+        if(w.length < 4 || FR_STOP.has(lw)) return;
+        const inPrompt = promptW.some(x => frSame(x, w));
+        const noun = i>0 && /^[A-ZÄÖÜ]/.test(w);
+        if(noun) (inPrompt || !softTopic ? must : soft).push(w);
+        else if(inPrompt) opt.push(w);
+        else (FR_STRICT || FR_ADJ.test(w) ? must : soft).push(w);
+      });
+      const subs = [];
+      sol.forEach((w, i) => {
+        if(!FR_SUB.includes(w.toLowerCase())) return;
+        const cl = []; for(let k=i+1; k<sol.length && sol[k]!==","; k++) cl.push(sol[k]);
+        const last = frWords(cl.join(" ")).pop();
+        if(cl.length>=2 && last) subs.push({c:w.toLowerCase(), v:last.toLowerCase()});
+      });
+      return {sol, must, soft, opt, subs, commas: sol.map((w,i)=>w===","&&sol[i+1] ? sol[i+1] : null).filter(Boolean)};
+    });
+  }
+  function frCheck(p, text){
+    const txt = text.trim(), uw = frWords(txt), crit = [];
+    const has = w => uw.some(u => frSame(u, w));
+    const exact = p.sols.some(s => frNorm(sentOf(s))===frNorm(txt));
+    if(exact){ crit.push({s:"ok", t:"Entspricht einer Musterlösung."}); return {crit, exact, ok:true}; }
+    // 1. Schlüsselwörter: am besten passende Musterlösung suchen
+    const an = frAnalyse(p);
+    let best = null;
+    an.forEach(a => {
+      const miss = a.must.filter(w => !has(w)), sMiss = a.soft.filter(w => !has(w));
+      const optHit = a.opt.filter(w => has(w)).length;
+      const score = miss.length*10 + sMiss.length*3 - optHit;
+      if(!best || score < best.score) best = {a, miss, sMiss, optHit, score};
+    });
+    const a = best.a, cut = w => w.length>5 ? w.slice(0, Math.max(3, Math.ceil(w.length/3))) + "…" : w;
+    if(!best.miss.length) crit.push({s:"ok", t:"Die nötigen Schlüsselwörter sind verwendet" + (a.must.length ? ": " + a.must.map(w=>"„"+esc(w)+"“").join(", ") + "." : ".")});
+    else crit.push({s:"bad", t:`${best.miss.length===1?"Es fehlt ein Schlüsselwort":"Es fehlen Schlüsselwörter"}: ${best.miss.map(w=>"„"+esc(cut(w))+"“").join(", ")}`});
+    if(best.sMiss.length) crit.push({s:"warn", t:`Die Musterlösung verwendet ${best.sMiss.map(w=>"„"+esc(w)+"“").join(", ")}. Prüfe, ob dein Ausdruck gleichwertig und ebenso präzise ist.`});
+    if(a.opt.length){
+      if(best.optHit >= Math.ceil(a.opt.length*0.6)) crit.push({s:"ok", t:"Der Inhalt der Vorgabe ist aufgegriffen."});
+      else crit.push({s:"warn", t:"Prüfe, ob der Inhalt der Vorgabe vollständig aufgegriffen ist."});
+    }
+    // 2. Großschreibung der Nomen
+    const nouns = [...new Set(p.sols.flatMap(s => frWords(s.join(" ")).filter((w,i)=>i>0 && /^[A-ZÄÖÜ]/.test(w))))];
+    const small = nouns.filter(w => uw.some((u,i) => i>0 && u.toLowerCase()===w.toLowerCase() && u!==w));
+    if(small.length) crit.push({s:"bad", t:"Großschreibung: " + small.map(w=>"„"+esc(w)+"“").join(", ")});
+    // 3. Unpassende Ausdrücke (Distraktoren), ersetzte Wörter, Umgangssprache
+    const solW = new Set(p.sols.flat().join(" ").toLowerCase().split(/[^a-zäöüß]+/));
+    const dHit = p.dis.filter(d => frWords(d).length && frWords(d).every(dw => !solW.has(dw.toLowerCase()) && uw.some(u => u.toLowerCase()===dw.toLowerCase())));
+    if(dHit.length) crit.push({s:"bad", t:`${dHit.map(w=>"„"+esc(w)+"“").join(", ")} ${dHit.length===1?"passt":"passen"} hier nicht.`});
+    let repl = [];
+    if(p.tp.some(k => k==="el" || k==="wo")){
+      repl = [...new Set(frWords(frContent(p)).map(w=>w.toLowerCase()).filter(w => w.length>=3 && !FR_STOP.has(w) && !solW.has(w) && !p.sols.some(s=>frWords(s.join(" ")).some(x=>frSame(x,w)))))]
+        .filter(w => uw.some(u => u.toLowerCase()===w) && !dHit.some(d=>d.toLowerCase()===w));
+      if(repl.length) crit.push({s:"bad", t:`${repl.map(w=>"„"+esc(w)+"“").join(", ")} ${repl.length===1?"stammt":"stammen"} aus der Vorgabe und ${repl.length===1?"soll":"sollen"} ersetzt werden.`});
+    }
+    const coll = [];
+    FR_COLL.forEach(([re, lab]) => { const m = txt.match(new RegExp(re.source, "gi")); if(m) m.forEach(x => { const lx = x.toLowerCase(); if(!solW.has(lx) && !repl.includes(lx) && !dHit.some(d=>d.toLowerCase()===lx) && !coll.some(c=>c.w.toLowerCase()===lx)) coll.push({w:x, lab}); }); });
+    if(coll.length) crit.push({s:"bad", t:"Wortwahl: " + coll.map(c=>`„${esc(c.w)}“ (${c.lab})`).join(", ")});
+    if(!dHit.length && !coll.length && !repl.length) crit.push({s:"ok", t:"Keine unpassenden oder umgangssprachlichen Ausdrücke gefunden."});
+    // 4. Kommas und Verbstellung im Nebensatz (aus der Musterlösung abgeleitet)
+    const rx = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const noComma = [...new Set(a.commas.map(c=>c.toLowerCase()))].filter(c => new RegExp("[^,\\s]\\s+" + rx(c) + "\\b", "i").test(txt) && !new RegExp("\\b(je|mehr|weniger|so|eher|lieber|anders)\\s+" + rx(c) + "\\b", "i").test(txt));
+    if(noComma.length) crit.push({s:"bad", t:"Komma fehlt vor " + noComma.map(w=>"„"+esc(w)+"“").join(", ") + "."});
+    const vBad = [];
+    a.subs.forEach(sb => {
+      const m = txt.match(new RegExp("(?:^|[\\s,„])" + rx(sb.c) + "\\s+([^,.;:!?]+)", "i"));
+      if(!m) return;
+      const cw = frWords(m[1]).map(w=>w.toLowerCase());
+      const k = cw.indexOf(sb.v);
+      if(k>=0 && k<cw.length-1 && !vBad.includes(sb.c)) vBad.push(sb.c);
+    });
+    if(vBad.length) crit.push({s:"bad", t:`Im Nebensatz mit ${vBad.map(c=>"„"+esc(c)+"“").join(", ")} steht das gebeugte Verb am Ende.`});
+    // 5. Form
+    const form = [];
+    if(!/^[„"(]?[A-ZÄÖÜ0-9]/.test(txt)) form.push("Großbuchstabe am Satzanfang");
+    if(!/[.!?][“"»)]?$/.test(txt)) form.push("Satzzeichen am Ende");
+    if(form.length) crit.push({s:"bad", t:"Form: " + form.join(", ") + " fehlt."});
+    const lens = p.sols.map(s=>frWords(s.join(" ")).length), minL = Math.min(...lens), maxL = Math.max(...lens);
+    if(uw.length < Math.max(3, Math.floor(minL*0.6))) crit.push({s:"bad", t:"Der Satz ist zu kurz – formuliere einen vollständigen Satz."});
+    else if(uw.length > maxL*2.2 + 6) crit.push({s:"warn", t:"Der Satz ist deutlich länger als nötig – geht es knapper?"});
+    // 6. Gleiche Wörter, andere Reihenfolge
+    const bag = s => frWords(s).map(w=>w.toLowerCase()).sort().join(" ");
+    if(!vBad.length && p.sols.some(s => bag(s.join(" "))===bag(txt))) crit.push({s:"bad", t:"Die Wörter stimmen, aber die Wortstellung weicht von allen Musterlösungen ab. Prüfe die Stellung des gebeugten Verbs."});
+    return {crit, exact:false, ok: !crit.some(c=>c.s==="bad")};
+  }
+  const FR_RUB = ["Die Aussage stimmt inhaltlich mit der Vorgabe überein.", "Fachbegriff bzw. Konnektor ist treffend gewählt.", "Der Satz ist grammatisch vollständig (Verbstellung, Kongruenz, Kommas).", "Die Formulierung ist sachlich und präzise."];
+  const FR_NOTE = `<p class="fr-note">Die automatische Prüfung hakt nur prüfbare Kriterien ab (Schlüsselwörter, Wortwahl, Kommas, Form). Sie ersetzt keine Bewertung – vergleiche deinen Satz mit der Musterlösung.</p>`;
+  const critHTML = crit => `<ul class="fr-crit">${crit.map(c=>`<li class="${c.s}"><span class="i">${c.s==="ok"?"✓":c.s==="bad"?"✗":"!"}</span>${c.t}</li>`).join("")}</ul>`;
+  function renderFrei(){
+    const t = task, p = t.p;
+    if(t.done){
+      $("sent").innerHTML = t.txt.trim() ? `<div class="fr-mine">${esc(t.txt.trim())}</div>` : `<div class="fr-mine empty">(kein eigener Satz)</div>`;
+      const sols = p.sols.map(s=>`<div class="fr-sol">${esc(sentOf(s))}</div>`).join("");
+      $("extra").innerHTML = `<div class="bank-lbl">MUSTERLÖSUNG${p.sols.length>1?"EN":""}</div>${sols}
+        <div class="bank-lbl" style="margin-top:12px">SELBSTEINSCHÄTZUNG – vergleiche mit der Musterlösung</div>
+        <div class="fr-rub">${FR_RUB.map((r,i)=>`<label><input type="checkbox" data-rub="${i}"${t.rub[i]?" checked":""}><span>${r}</span></label>`).join("")}</div>${FR_NOTE}`;
+      return;
+    }
+    const cur = document.activeElement && document.activeElement.id==="frTxt";
+    if(!$("frTxt") || $("frTxt").dataset.num!=t.num){
+      $("sent").innerHTML = (t.mat ? `<div class="fr-mat"><span class="bank-lbl">WORTMATERIAL</span> ${t.mat.map(w=>`<span>${esc(w)}</span>`).join("")}<small>Nicht jedes Wort passt; Formen dürfen angepasst werden.</small></div>` : "") + `<textarea id="frTxt" data-num="${t.num}" rows="3" spellcheck="true" placeholder="Schreibe hier deinen Satz …" aria-label="Deine Formulierung"></textarea><div class="fr-keys">Strg + Enter: Prüfen</div>`;
+      $("frTxt").value = t.txt;
+    }
+    $("frTxt").classList.toggle("bad", !!t.wrong);
+    $("extra").innerHTML = FR_NOTE;
+    if(cur) $("frTxt").focus();
+  }
+  function checkFrei(){
+    const t = task, p = t.p;
+    t.txt = $("frTxt") ? $("frTxt").value : t.txt;
+    if(frWords(t.txt).length < 2){ $("feedback").innerHTML = fb("info","Schreibe zuerst einen vollständigen Satz in das Eingabefeld."); return; }
+    t.touched = true;
+    const r = frCheck(p, t.txt);
+    t.crit = r.crit;
+    if(r.ok){
+      solved();
+      $("feedback").innerHTML = fb("good", r.exact ? (t.wrong||t.hint ? "Richtig – entspricht der Musterlösung." : "Richtig – entspricht der Musterlösung, im ersten Versuch!") : "Alle prüfbaren Kriterien sind erfüllt.") + critHTML(r.crit) + fb("info", r.exact ? "Die Begründung steht im Tab „Erklärung“." : "Vergleiche deinen Satz jetzt mit der Musterlösung und schätze ihn unten selbst ein.");
+      return;
+    }
+    t.wrong = true; stats.streak = 0;
+    $("feedback").innerHTML = fb("bad","Noch nicht alle Kriterien erfüllt. Überarbeite deinen Satz.") + critHTML(r.crit);
+    renderFrei(); renderStats();
+  }
+  function hintFrei(){
+    const t = task, p = t.p, msgs = [];
+    if(t.hint===1) msgs.push(esc(R[p.r].q));
+    else if(t.hint===2){
+      const a = frAnalyse(p)[0];
+      msgs.push(a.must.length ? "Diese Wörter sollten vorkommen: " + a.must.map(w=>"„"+esc(w)+"“").join(", ") + "." : esc(R[p.r].n) + ": " + esc(p.x));
+      if(p.dis.length) msgs.push("Vermeide: " + p.dis.map(w=>"„"+esc(w)+"“").join(", ") + ".");
+    } else {
+      const sol = p.sols[0], half = Math.ceil(sol.length/2);
+      msgs.push(`So kann der Satz beginnen: „${esc(ucf(joinTok(sol.slice(0,half))))} …“`);
+    }
+    $("feedback").innerHTML = msgs.map(x=>fb("hint",x)).join("");
+  }
+  function onFrInput(e){
+    const t = task; if(!t || t.form!=="frei") return;
+    if(e.target.id==="frTxt" && !t.done){ t.txt = e.target.value; if(t.txt.trim()) t.touched = true; }
+    if(e.target.dataset && e.target.dataset.rub!=null && t.done){
+      t.rub[+e.target.dataset.rub] = e.target.checked;
+      const h = history.find(x=>x.num===t.num); if(h) logHistory(t, h.status);
+    }
+  }
+  $("sent").addEventListener("input", onFrInput);
+  $("extra").addEventListener("change", onFrInput);
+  $("sent").addEventListener("keydown", e => { if(e.target.id==="frTxt" && e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); check(); } });
+
+
   // ---------- Bedienung ----------
   function setupToggle(id, attr, cb){
     $(id).querySelectorAll("button").forEach(bt=>bt.addEventListener("click",()=>{
@@ -1280,7 +1905,7 @@ const MC = [
   function syncTopics(){ $("topicToggle").querySelectorAll("button").forEach(b=>{ const on=topics.has(b.dataset.tp); b.classList.toggle("active",on); b.setAttribute("aria-pressed",on); }); }
   $("btnAll").addEventListener("click", ()=>{ topics = new Set(Object.keys(TOPICS)); syncTopics(); newTask(); });
   setupToggle("levelToggle","level", v=>{ level=+v; newTask(); });
-  const formBtns = [...document.querySelectorAll("#formToggle button, #formToggle2 button")];
+  const formBtns = [...document.querySelectorAll("#formToggle button, #formToggle2 button, #formToggle3 button")];
   formBtns.forEach(bt=>bt.addEventListener("click",()=>{ formBtns.forEach(x=>x.classList.toggle("active", x===bt)); form = bt.dataset.form; newTask(); }));
   $("btnNew").addEventListener("click", ()=>newTask());
   $("btnCheck").addEventListener("click", check);
